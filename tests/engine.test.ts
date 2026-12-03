@@ -103,3 +103,27 @@ test("room: when every other friend has left, the last bidder is sold the player
   const d1 = s.lot!.deadline; assert.ok(apply(d, s, { k: "bid", team: "RR", lot: l.id, amt: s.lot!.ask }, t0 + 900), "a friend who left can still change their mind"); assert.ok(s.lot!.deadline > d1);
 });
 test("run the rest is quick: a whole full-length auction in under a minute", () => { for (const y of [2022, 2025, 2026]) { const d = load(y); const s = createGame(d, cfg({ season: y, pace: "quick", seats: { CSK: { kind: "human" } } }), 0); apply(d, s, { k: "speed", v: FAST }, 10); let t = 10; while (s.phase !== "done" && t < 200000) { t += 33; advance(d, s, t); } assert.equal(s.phase, "done"); assert.ok(t < 60000, `${y} took ${t}`); check(d, s); } });
+
+/* ---------- two minutes for Right to Match ---------- */
+/** Plays a 2025 auction until a person holding `stage` has to choose. */
+function toRtm(stage: "ask" | "raise", extra: Partial<GameConfig> = {}) {
+  const d = load(2025); const codes = Object.keys(d.teams) as Code[]; const seats: GameConfig["seats"] = {}; for (const c of codes) seats[c] = { kind: "human", pid: c, name: c };
+  for (let seed = 1; seed < 30; seed++) { const s = createGame(d, cfg({ seed, seats: stage === "ask" ? seats : seats, rtmMs: 120000, ...extra }), 0); let g = 0;
+    while (s.phase !== "done" && g++ < 40000) { advance(d, s, s.t + 200); const l = s.lot; if (s.phase === "lot" && l) { const p = d.players[l.id]; if (!p.rtm) { for (const c of codes) if (!l.passed.includes(c)) apply(d, s, { k: "pass", team: c, lot: l.id }, s.t); } else if (!l.leader) { const c = codes.find(x => x !== p.rtm && !canBid(d, s, x)); if (c) apply(d, s, { k: "bid", team: c, lot: l.id, amt: l.ask }, s.t); } }
+      if (s.phase === "rtm" && s.rtm) { if (stage === "ask") return { d, s }; apply(d, s, { k: "rtm", team: s.rtm.team, lot: s.lot!.id, yes: true }, s.t + 5); if (s.rtm?.stage === "raise") return { d, s }; } } }
+  throw new Error("no Right to Match came up");
+}
+test("a person gets two minutes for each Right to Match choice, at every pace and speed", () => {
+  for (const pace of ["real", "brisk", "quick"] as const) { const { d, s } = toRtm("ask", { pace }); const id = s.lot!.id; const t0 = s.until - 120000; advance(d, s, t0 + 119900); assert.equal(s.phase, "rtm"); assert.ok(apply(d, s, { k: "rtm", team: s.rtm!.team, lot: id, yes: true }, t0 + 119950), "a late yes still counts"); assert.equal(s.rtm!.stage, "raise"); const t1 = s.t; advance(d, s, t1 + 119900); assert.equal(s.rtm?.stage, "raise"); const buyer = s.rtm!.buyer, price = s.rtm!.price; const amt = price + 50; assert.ok(apply(d, s, { k: "rtm", team: buyer, lot: id, yes: true, amt }, t1 + 119950)); assert.equal(s.rtm!.stage, "match"); assert.equal(s.rtm!.finalPrice, amt); assert.equal(s.until - s.t, 120000); const team = s.rtm!.team; advance(d, s, s.t + 121000); assert.equal(s.results[id].team, buyer, "no answer in two minutes means no match"); assert.notEqual(team, buyer); }
+  const { d, s } = toRtm("raise"); const left = s.until; apply(d, s, { k: "speed", v: 4 }, s.t + 1000); assert.equal(s.until, left, "4x does not shorten it");
+});
+test("Right to Match ends the moment a person decides", () => { const { d, s } = toRtm("ask"); const id = s.lot!.id; assert.ok(apply(d, s, { k: "rtm", team: s.rtm!.team, lot: id, yes: false }, s.t + 300)); assert.equal(s.phase, "result"); assert.equal(s.results[id].s, "sold"); });
+test("pause stops the two minutes, fast-forward skips them", () => {
+  const { d, s } = toRtm("ask"); const left = s.until - s.t; apply(d, s, { k: "pause" }, s.t); const at = s.t; advance(d, s, at + 900000); assert.equal(s.phase, "rtm"); apply(d, s, { k: "resume" }, at + 900000); assert.equal(s.until - s.t, left);
+  apply(d, s, { k: "speed", v: FAST }, s.t + 1); assert.ok(s.until - s.t < 100); apply(d, s, { k: "speed", v: 1 }, s.t + 1); assert.equal(s.until - s.t, 120000); apply(d, s, { k: "speed", v: FAST }, s.t + 1); advance(d, s, s.t + 1e9); assert.equal(s.phase, "done"); check(d, s);
+});
+test("handing a table to a bot during Right to Match settles it in seconds, and a friend taking over gets two minutes", () => {
+  for (const stage of ["ask", "raise"] as const) { const { d, s } = toRtm(stage); const turn = stage === "ask" ? s.rtm!.team : s.rtm!.buyer; const id = s.lot!.id; apply(d, s, { k: "seat", team: turn, seat: { kind: "bot" } }, s.t + 10); const t = s.t; advance(d, s, t + 7000); assert.ok(s.phase !== "rtm" || s.rtm!.stage !== stage || s.lot!.id !== id, stage + " answered by the bot"); }
+  const { d, s } = toRtm("ask"); const c = s.rtm!.team; apply(d, s, { k: "seat", team: c, seat: { kind: "bot" } }, s.t + 10); apply(d, s, { k: "seat", team: c, seat: { kind: "human", pid: "x", name: "X" } }, s.t + 10); assert.equal(s.until - s.t, 120000); assert.equal(s.rtm!.botAt, null); advance(d, s, s.t + 60000); assert.equal(s.phase, "rtm");
+});
+test("rooms started before the change keep the old timer", () => { const { s } = toRtm("ask", { rtmMs: undefined }); assert.ok(s.until - s.t <= 14000); });

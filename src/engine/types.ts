@@ -26,6 +26,8 @@ export interface Seat { kind: "human" | "bot"; pid?: string; name?: string }
 export interface GameConfig {
   season: number; seed: number; format: Format; pace: Pace; bots: BotLevel; online: boolean;
   seats: Partial<Record<Code, Seat>>;
+  /** How long a person gets for each Right to Match choice. Games started before this existed have none and keep the short timer, so a room in play never goes out of step. */
+  rtmMs?: number;
 }
 export interface Bought { id: string; price: number | null; how: "kept" | "bid" | "rtm" | "desk" }
 export interface TeamState { code: Code; purse: number; squad: Bought[]; os: number; rtm: number; keptC: number; keptU: number }

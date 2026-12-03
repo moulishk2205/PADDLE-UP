@@ -9,6 +9,8 @@ export const PACE = {
   quick: { open: 5600, once: 2100, twice: 3400, sold: 4700, result: 2400, setcard: 2000, bot: .5, nom: 30000, rtm: 9000 },
 } as const;
 const GRACE = 450;
+/** Two minutes for a person to settle a Right to Match, whatever the pace. */
+export const RTM_SECONDS = 120;
 const FORMAT = {
   blitz: { lots: 32, accel: [18], nom: 4 },
   highlights: { lots: 64, accel: [36, 14], nom: 6 },
@@ -155,16 +157,29 @@ function rtmAllowed(data: SeasonData, s: GameState, p: Player, buyer: Code, pric
   if (p.cat === "U" ? t.keptU >= 2 : t.keptC >= 5) return null;
   return c;
 }
+/** Whose choice it is right now. */
+export const rtmTurn = (s: GameState): Code | null => s.rtm ? s.rtm.stage === "raise" ? s.rtm.buyer : s.rtm.team : null;
+/** How long they get. Bots and fast-forward use the short timer. */
+export function rtmWait(s: GameState, c: Code): number { return s.cfg.rtmMs && isHuman(s, c) && s.speed <= 4 ? s.cfg.rtmMs : dur(s, PACE[s.cfg.pace].rtm); }
+/** Decides what a bot will say at this stage, and when. */
+function rtmBot(data: SeasonData, s: GameState, q: number) {
+  const r = s.rtm!; const l = s.lot!; const p = data.players[l.id];
+  if (r.stage === "ask") { const ce = botCeiling(data, s, r.team, p); r.botAt = s.t + dur(s, (2200 + roll(s) * 2200) * q); r.botSays = ce * 1.05 >= l.price ? 1 : 0; }
+  else if (r.stage === "raise") {
+    const ce = Math.max(l.ceil[r.buyer] ?? 0, 0) * (1.02 + roll(s) * .16); const mb = maxBid(data, s.teams[r.buyer]!);
+    let a = Math.min(Math.round(ce), mb); a = Math.floor(a / 25) * 25; r.botSays = a > r.price ? a : r.price; r.botAt = s.t + dur(s, (2600 + roll(s) * 2600) * q);
+  } else { const ce = botCeiling(data, s, r.team, p); r.botSays = ce * 1.08 >= r.finalPrice && maxBid(data, s.teams[r.team]!) >= r.finalPrice ? 1 : 0; r.botAt = s.t + dur(s, (2400 + roll(s) * 2400) * q); }
+}
 function hammer(data: SeasonData, s: GameState) {
   const l = s.lot!; const p = data.players[l.id];
   if (!l.leader) { const res: Result = { s: "unsold", round: s.round, bids: 0 }; s.results[p.id] = res; s.unsold.push(p.id); s.last = { id: p.id, res }; s.phase = "result"; s.until = s.t + (l.rush ? Math.round(RUSH.result * .7 / Math.max(1, s.speed)) : dur(s, PACE[s.cfg.pace].result * .6)); emit(s, { k: "unsold", pid: p.id }); return; }
   const rt = rtmAllowed(data, s, p, l.leader, l.price);
   if (rt) {
     if (l.rush && isHuman(s, rt)) l.rush = 0; const q = l.rush ? .12 : 1;
-    s.phase = "rtm"; s.until = s.t + dur(s, PACE[s.cfg.pace].rtm);
+    s.phase = "rtm"; s.until = s.t + rtmWait(s, rt);
     s.rtm = { team: rt, buyer: l.leader, price: l.price, stage: "ask", until: s.until, finalPrice: l.price, botAt: null, botSays: null };
     emit(s, { k: "rtmAsk", team: rt, pid: p.id, amt: l.price });
-    if (!isHuman(s, rt)) { const ce = botCeiling(data, s, rt, p); s.rtm.botAt = s.t + dur(s, (2200 + roll(s) * 2200) * q); s.rtm.botSays = ce * 1.05 >= l.price ? 1 : 0; }
+    if (!isHuman(s, rt)) rtmBot(data, s, q);
     return;
   }
   sell(data, s, l.leader, l.price, "bid");
@@ -181,20 +196,17 @@ function sell(data: SeasonData, s: GameState, team: Code, price: number, how: "b
   if (t.squad.length >= data.maxSquad) emit(s, { k: "full", team });
 }
 function rtmSay(data: SeasonData, s: GameState, yes: boolean, amt?: number) {
-  const r = s.rtm!; const l = s.lot!; const p = data.players[l.id]; const pc = PACE[s.cfg.pace]; const q = l.rush ? .1 : 1;
+  const r = s.rtm!; const l = s.lot!; const p = data.players[l.id]; const q = l.rush ? .1 : 1;
   if (r.stage === "ask") {
     if (!yes) { emit(s, { k: "rtmNo", team: r.team, pid: p.id }); return sell(data, s, r.buyer, r.price, "bid"); }
-    r.stage = "raise"; r.until = s.until = s.t + dur(s, pc.rtm); r.botAt = null; emit(s, { k: "rtmYes", team: r.team, pid: p.id, amt: r.price });
-    if (!isHuman(s, r.buyer)) {
-      const ce = Math.max(l.ceil[r.buyer] ?? 0, 0) * (1.02 + roll(s) * .16); const mb = maxBid(data, s.teams[r.buyer]!);
-      let a = Math.min(Math.round(ce), mb); a = Math.floor(a / 25) * 25; r.botSays = a > r.price ? a : r.price; r.botAt = s.t + dur(s, (2600 + roll(s) * 2600) * q);
-    }
+    r.stage = "raise"; r.until = s.until = s.t + rtmWait(s, r.buyer); r.botAt = null; emit(s, { k: "rtmYes", team: r.team, pid: p.id, amt: r.price });
+    if (!isHuman(s, r.buyer)) rtmBot(data, s, q);
   } else if (r.stage === "raise") {
     const a = yes && amt ? Math.min(Math.max(Math.round(amt / 5) * 5, r.price), maxBid(data, s.teams[r.buyer]!)) : r.price;
-    r.finalPrice = Math.max(a, r.price); r.stage = "match"; r.until = s.until = s.t + dur(s, pc.rtm); r.botAt = null;
+    r.finalPrice = Math.max(a, r.price); r.stage = "match"; r.until = s.until = s.t + rtmWait(s, r.team); r.botAt = null;
     emit(s, { k: "rtmRaise", team: r.buyer, pid: p.id, amt: r.finalPrice });
     if (r.finalPrice === r.price) return rtmSay(data, s, true);
-    if (!isHuman(s, r.team)) { const ce = botCeiling(data, s, r.team, p); r.botSays = ce * 1.08 >= r.finalPrice && maxBid(data, s.teams[r.team]!) >= r.finalPrice ? 1 : 0; r.botAt = s.t + dur(s, (2400 + roll(s) * 2400) * q); }
+    if (!isHuman(s, r.team)) rtmBot(data, s, q);
   } else {
     if (yes && maxBid(data, s.teams[r.team]!) >= r.finalPrice) { emit(s, { k: "rtmMatch", team: r.team, pid: p.id, amt: r.finalPrice }); return sell(data, s, r.team, r.finalPrice, "rtm"); }
     emit(s, { k: "rtmNo", team: r.team, pid: p.id }); sell(data, s, r.buyer, r.finalPrice, "bid");
@@ -305,15 +317,20 @@ export function apply(data: SeasonData, s: GameState, a: Action, ts: number): bo
     case "pause": if (s.paused || s.phase === "done") return false; s.paused = true; s.pausedAt = ts; emit(s, { k: "pause" }); return true;
     case "resume": if (!s.paused) return false; shift(s, ts - s.pausedAt); s.paused = false; s.t = ts; emit(s, { k: "resume" }); return true;
     case "speed": {
-      const v = [1, 2, 4, FAST].includes(a.v) ? a.v : 1; if (v === s.speed) return false; const ratio = s.speed / v; s.speed = v;
+      const v = [1, 2, 4, FAST].includes(a.v) ? a.v : 1; if (v === s.speed) return false; const ratio = s.speed / v; const was = s.speed; s.speed = v;
       const sq = (t: number) => t === Infinity ? t : Math.round(ts + Math.max(0, t - ts) * ratio);
-      s.until = sq(s.until); const l = s.lot; if (l) { l.deadline = sq(l.deadline); if (l.plan) l.plan.at = sq(l.plan.at); } if (s.rtm) { s.rtm.until = s.until; if (s.rtm.botAt != null) s.rtm.botAt = sq(s.rtm.botAt); }
+      const turn = s.cfg.rtmMs ? rtmTurn(s) : null; // a person's two minutes do not shrink at 2x or 4x
+      if (turn && isHuman(s, turn)) { if (was > 4 || v > 4) s.until = ts + rtmWait(s, turn); } else s.until = sq(s.until);
+      const l = s.lot; if (l) { l.deadline = sq(l.deadline); if (l.plan) l.plan.at = sq(l.plan.at); } if (s.rtm) { s.rtm.until = s.until; if (s.rtm.botAt != null) s.rtm.botAt = sq(s.rtm.botAt); }
       return true;
     }
     case "skipbreak": if (["intro", "setcard", "result"].includes(s.phase)) { s.until = ts; return true; } return false;
     case "seat": {
       if (!s.teams[a.team]) return false; s.cfg.seats = { ...s.cfg.seats, [a.team]: a.seat };
       const l = s.lot; if (l && s.phase === "lot") { if (a.seat.kind === "bot") { l.ceil[a.team] = botCeiling(data, s, a.team, data.players[l.id]); const i = l.passed.indexOf(a.team); if (i >= 0 && canTake(data, s.teams[a.team]!, data.players[l.id])) l.passed.splice(i, 1); } else delete l.ceil[a.team]; if (!l.plan || l.plan.team === a.team) planBot(data, s); startRush(data, s); }
+      if (s.cfg.rtmMs && s.phase === "rtm" && s.rtm && l && rtmTurn(s) === a.team) { // the table changed hands while it had to choose
+        s.rtm.botAt = null; s.rtm.until = s.until = s.t + rtmWait(s, a.team); if (a.seat.kind === "bot") { l.ceil[a.team] = botCeiling(data, s, a.team, data.players[l.id]); rtmBot(data, s, 1); }
+      }
       emit(s, { k: "seat", team: a.team, text: a.seat.kind === "bot" ? "bot" : a.seat.name }); return true;
     }
   }
