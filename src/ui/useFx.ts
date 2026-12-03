@@ -3,12 +3,14 @@ import { useEffect, useRef } from "react";
 import type { GameState, SeasonData } from "@/engine/types";
 import type { Table } from "@/net/game";
 import { sound } from "@/audio/sound";
-import { TEAMS } from "@/lib/teams";
+import { SAY } from "@/lib/teams";
+import { isRecord, warOf } from "./moment";
+import { kindOf } from "@/engine/bots";
 import { catName, COUNTRY, money, roleName, seasonDate, setName, splitName, spoken } from "@/lib/format";
 import type { HallT } from "./HallView";
 /** Turns game events into what you see and hear in the hall. */
 export function useFx(table: Table, hall: HallT | null, starred: Set<string>) {
-  const seen = useRef(new Set<string>()); const call = useRef(""); const s = table.game, d = table.data; const version = table.version;
+  const seen = useRef(new Set<string>()); const call = useRef(""); const fight = useRef(""); const s = table.game, d = table.data; const version = table.version;
   useEffect(() => { if (s && d && hall) wall(hall, s, d); }, [hall, version, s, d]);
   useEffect(() => {
     if (!s || !d) return; const fast = s.speed > 4; const fresh = s.ev.filter(e => !seen.current.has(key(e)) && s.t - e.t < 1600); for (const e of s.ev) seen.current.add(key(e)); if (seen.current.size > 4000) seen.current = new Set(s.ev.map(key));
@@ -19,11 +21,11 @@ export function useFx(table: Table, hall: HallT | null, starred: Set<string>) {
         case "start": sound.say(`Good afternoon, and welcome to the IPL ${d.season} player auction in ${d.venue}.`); break;
         case "set": hall?.rest(); sound.set(); sound.say(`We move to ${setName(e.text || "").toLowerCase()}.`); break;
         case "open": { hall?.rest(); sound.open(); if (p) sound.say(`${p.n}. ${p.os ? COUNTRY[p.c] + ". " : ""}${roleName(p)}. Base price, ${spoken(p.b!)}.`, { rate: 1 }); if (p && starred.has(p.id)) setTimeout(() => sound.set(), 260); break; }
-        case "bid": { const n = s.lot?.id === e.pid ? s.lot!.bids.length : 1; hall?.bid(e.team!, n); if (s.lot?.rush) { sound.flick(); break; } sound.paddle(e.team === table.me); if (e.jump || n === 14) sound.gasp(); const pv = s.lot?.bids.at(-2)?.team ?? null; sound.bidCall(e.team!, e.amt!, n, pv); break; }
-        case "sold": { const big = (e.amt || 0) >= 1000; const cut = !s.lot?.rush; hall?.hammer(e.team!, cut && (big || e.team === table.me && (e.amt || 0) >= 500)); hall?.setTint(e.team!); sound.gavel(big); sound.say(`${e.text === "rtm" ? "Matched, and sold" : "Sold"}! ${TEAMS[e.team!].name}. ${spoken(e.amt!)}.`, { rate: 1.02 }); setTimeout(() => sound.clap(Math.min(1, (e.amt || 0) / 1800)), 240); break; }
-        case "unsold": hall?.hammer(null, false); sound.gavel(); sound.say("Unsold.", { rate: 1 }); break;
-        case "rtmAsk": hall?.call(0); sound.gasp(); sound.say(`${TEAMS[e.team!].city}, would you like to use your right to match?`, { rate: 1 }); break;
-        case "rtmYes": hall?.leader(e.team!); sound.say("They will match. One final raise is allowed."); break;
+        case "bid": { const n = s.lot?.id === e.pid ? s.lot!.bids.length : 1; hall?.bid(e.team!, n); if (s.lot?.rush) { sound.flick(); break; } sound.still(); sound.paddle(e.team === table.me); if (e.jump || n === 14) sound.gasp(); const pv = s.lot?.bids.at(-2)?.team ?? null; const w = s.lot?.id === e.pid ? warOf(s.lot) : null; if (pv && pv === table.me && e.team !== table.me) { setTimeout(() => sound.lost(), 90); buzz([40, 50, 40]); } else if (e.team === table.me) buzz(25); sound.heat(Math.min(1, n / 26 + (w ? .3 : 0))); const wk = w ? `${e.pid}|${w.a}|${w.b}` : ""; if (w && wk !== fight.current) { fight.current = wk; sound.swell(); hall?.war([w.a, w.b]); sound.say(`${SAY[w.a]} against ${SAY[w.b]}!`, { kind: "bid", rate: 1.12, pitch: 1.04 }); break; } if (!w && fight.current) { fight.current = ""; hall?.war(null); } sound.bidCall(e.team!, e.amt!, n, !!w); break; }
+        case "sold": { const big = (e.amt || 0) >= 1000; const cut = !s.lot?.rush; hall?.hammer(e.team!, cut && (big || e.team === table.me && (e.amt || 0) >= 500)); hall?.setTint(e.team!); hall?.war(null); fight.current = ""; sound.still(); sound.heat(0); sound.gavel(big); const rec = isRecord(s, e.pid!); if (e.team === table.me) buzz([60, 40, 120]); if (rec) setTimeout(() => sound.record(), 420); sound.say(`${e.text === "rtm" ? "Matched, and sold" : "Sold"}! To ${SAY[e.team!]}, for ${spoken(e.amt!)}.${rec ? " The highest price of the day!" : ""}`, { rate: 1.04, pitch: big ? 1.06 : .97 }); setTimeout(() => sound.clap(Math.min(1, (e.amt || 0) / 1800)), 240); break; }
+        case "unsold": sound.still(); sound.heat(0); hall?.war(null); hall?.hammer(null, false); sound.gavel(); sound.say("Unsold.", { rate: 1 }); break;
+        case "rtmAsk": hall?.call(0); sound.gasp(); sound.still(); if (e.team === table.me) buzz([80, 60, 80]); sound.say(`${SAY[e.team!]}, will you use your right to match?`, { rate: 1 }); break;
+        case "rtmYes": hall?.leader(e.team!); sound.say(`${SAY[e.team!]} will match. One final raise is allowed.`); break;
         case "rtmRaise": hall?.bid(e.team!, 12); sound.say(`Final price, ${spoken(e.amt!)}.`); break;
         case "rtmNo": sound.say("No match."); break;
         case "nominate": hall?.rest(); sound.set(); sound.say("Please submit your names for the accelerated round."); break;
@@ -32,10 +34,12 @@ export function useFx(table: Table, hall: HallT | null, starred: Set<string>) {
       }
     }
   }, [version, s, d, hall, table, starred]);
-  useEffect(() => { const l = s?.lot; if (!s || !l || s.phase !== "lot" || s.speed > 4) return; const k = `${l.id}|${l.bids.length}|${l.call}`; if (k === call.current) return; call.current = k; hall?.call(l.call); if (l.rush) { if (l.call) sound.tick(l.call); return; } if (l.call === 1) { sound.tick(1); if (l.leader) sound.say(`Going once, at ${spoken(l.price)}.`, { rate: 1.04 }); else sound.say("Any interest?", { rate: 1 }); } if (l.call === 2) { sound.tick(2); sound.say(l.leader ? `Going twice. ${TEAMS[l.leader].city}.` : "Last chance.", { rate: 1 }); } });
+  useEffect(() => { const l = s?.lot; if (!s || !l || s.phase !== "lot" || s.speed > 4) return; const k = `${l.id}|${l.bids.length}|${l.call}`; if (k === call.current) return; call.current = k; hall?.call(l.call); if (l.rush) { if (l.call) sound.tick(l.call); return; } if (l.call === 1) { sound.tick(1); if (l.leader) sound.say(`Going once, ${spoken(l.price)}.`, { rate: 1.04, kind: "count" }); else sound.say("Any interest?", { rate: 1, kind: "count" }); } if (l.call === 2) { sound.tick(2); sound.say(l.leader ? `Going twice. ${SAY[l.leader]}.` : "Last chance.", { rate: 1, kind: "count" }); if (l.leader && table.me && (l.leader === table.me || l.bids.some(b => b.team === table.me))) sound.heart(); } });
   const rushing = !!s?.lot?.rush && s.phase === "lot"; useEffect(() => { if (rushing) { sound.hush(); sound.whoosh(); } }, [rushing]);
-  useEffect(() => () => sound.hush(), []);
+  useEffect(() => () => { sound.hush(); sound.still(); sound.heat(0); }, []);
 }
+/** A short shake on phones that allow it. */
+function buzz(p: number | number[]) { try { if (matchMedia("(pointer: coarse)").matches) navigator.vibrate?.(p); } catch { /* not supported */ } }
 const key = (e: GameState["ev"][number]) => `${e.id}|${e.k}|${e.team}|${e.amt}|${e.pid}`;
 function wall(h: HallT, s: GameState, d: SeasonData) {
   const l = s.lot; const p = l ? d.players[l.id] : null;
@@ -45,5 +49,5 @@ function wall(h: HallT, s: GameState, d: SeasonData) {
   else if (s.phase === "nominate") h.setWall({ kind: "nominate", top: "Accelerated round", big: "Submit your names", sub: "Only named players will be called" });
   else if (s.phase === "done") h.setWall({ kind: "done", top: `IPL ${d.season}`, big: "Auction complete", sub: "Thank you, and good luck for the season" });
   else if (s.phase === "result" && s.last) { const q = d.players[s.last.id]; const [a, b] = splitName(q.n); if (s.last.res.s === "sold") h.setWall({ kind: "sold", big: b, sub: a, team: s.last.res.team, price: money(s.last.res.price!) }); else h.setWall({ kind: "unsold", top: q.n, big: "Unsold", sub: "May return in the accelerated round" }); }
-  else if (p && l) { const [a, b] = splitName(p.n); h.setWall({ kind: s.phase === "rtm" ? "rtm" : "lot", top: a || " ", big: b, sub: `${roleName(p)}, ${COUNTRY[p.c]}`, note: s.phase === "rtm" ? "Right to Match in play" : catName(p), price: money(s.rtm?.finalPrice || l.price || l.ask), team: l.leader }); }
+  else if (p && l) { const [a, b] = splitName(p.n); h.setWall({ kind: s.phase === "rtm" ? "rtm" : "lot", icon: kindOf(p), top: a || " ", big: b, sub: `${roleName(p)}, ${COUNTRY[p.c]}`, note: s.phase === "rtm" ? "Right to Match in play" : catName(p), price: money(s.rtm?.finalPrice || l.price || l.ask), team: l.leader }); }
 }

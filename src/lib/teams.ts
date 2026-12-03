@@ -1,5 +1,7 @@
 import type { Code } from "@/engine/types";
 export interface TeamLook { name: string; city: string; main: string; second: string; ink: string; lift: string }
+/** How each short name is spoken. Some voices turn "KKR" into the full franchise name, so letters are spaced; "P B K S" is the one that only works unspaced. */
+export const SAY: Record<Code, string> = { CSK: "C S K", MI: "M I", RCB: "R C B", KKR: "K K R", DC: "D C", PBKS: "PBKS", RR: "R R", SRH: "S R H", GT: "G T", LSG: "L S G" };
 /** `lift` is the team colour in a version that reads on dark green. Logos live in public/logos. */
 export const TEAMS: Record<Code, TeamLook> = {
   CSK: { name: "Chennai Super Kings", city: "Chennai", main: "#FFCB05", second: "#0F4C9A", ink: "#10182B", lift: "#FFD53A" },

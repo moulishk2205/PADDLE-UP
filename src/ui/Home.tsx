@@ -11,7 +11,8 @@ import { createRoom, loadSolo, myName, store } from "@/net/game";
 import { loadSeason } from "@/net/data";
 import { sound } from "@/audio/sound";
 import HallView, { type HallT } from "./HallView";
-import { Paddle, Pick, teamVars, useWide } from "./bits";
+import { Paddle, Pick, Sheet, teamVars, useWide } from "./bits";
+import HowTo from "./HowTo";
 
 export const FORMATS: { v: Format; t: string; d: string }[] = [{ v: "blitz", t: "Blitz", d: "15 to 40 min" }, { v: "highlights", t: "Highlights", d: "20 to 60 min" }, { v: "full", t: "Full day", d: "an hour or more" }];
 export const PACES: { v: Pace; t: string; d: string }[] = [{ v: "quick", t: "Quick", d: "5 sec a bid" }, { v: "brisk", t: "Brisk", d: "7 sec a bid" }, { v: "real", t: "Like TV", d: "11 sec a bid" }];
@@ -20,7 +21,7 @@ const YEARS = Object.keys(SEASONS).map(Number);
 const EALL: Code[] = TEAM_ORDER;
 
 export default function Home() {
-  const go = useRouter(); const [year, setYear] = useState(2025); const [team, setTeam] = useState<Code>("CSK"); const [format, setFormat] = useState<Format>("highlights"); const [pace, setPace] = useState<Pace>("brisk"); const [bots, setBots] = useState<BotLevel>("sharp"); const [join, setJoin] = useState(""); const [name, setName] = useState(""); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false); const [saved, setSaved] = useState<string | null>(null); const hall = useRef<HallT | null>(null); const wide = useWide(1000); const s = SEASONS[year]; const codes = useMemo(() => EALL.filter(c => s.teams[c]), [s]); const t = s.teams[team];
+  const go = useRouter(); const [year, setYear] = useState(2025); const [team, setTeam] = useState<Code>("CSK"); const [format, setFormat] = useState<Format>("highlights"); const [pace, setPace] = useState<Pace>("brisk"); const [bots, setBots] = useState<BotLevel>("sharp"); const [join, setJoin] = useState(""); const [name, setName] = useState(""); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false); const [saved, setSaved] = useState<string | null>(null); const [how, setHow] = useState(false); const hall = useRef<HallT | null>(null); const wide = useWide(1000); const s = SEASONS[year]; const codes = useMemo(() => EALL.filter(c => s.teams[c]), [s]); const t = s.teams[team];
   useEffect(() => { try { const p = JSON.parse(store.get("paddle-up:prefs") || "{}"); if (p.year && SEASONS[p.year]) setYear(p.year); if (p.team) setTeam(p.team); if (p.format) setFormat(p.format); if (p.pace) setPace(p.pace); if (p.bots) setBots(p.bots); } catch { /* first visit */ } setName(myName.get()); const sv = loadSolo(); if (sv) setSaved(`${sv.cfg.season} with ${sv.me}`); }, []);
   useEffect(() => { if (!s.teams[team]) setTeam("CSK"); if (s.open) loadSeason(year).catch(() => {}); }, [year, s, team]);
   const paint = (h: HallT | null) => { if (!h) return; h.setWall({ kind: "title", top: s.open ? `${s.venue}, ${seasonDate(s.dates)}` : "Squads are in. The player list is not.", big: `IPL ${year}`, sub: s.open ? `${s.pool} players for ${codes.length} teams` : "Preview only until the shortlist is published" }); h.leader(team); };
@@ -32,7 +33,7 @@ export default function Home() {
   return <main className="home">
     <HallView codes={EALL} me={null} orbit className="home-hall" onReady={h => { hall.current = h; paint(h); }} insets={wide ? { l: 620, r: 0, t: 0, b: 0 } : { l: 0, r: 0, t: 0, b: 0 }} />
     <div className="home-panel">
-      <header className="brand"><h1>Paddle Up</h1><p>Take a seat at an IPL table, raise your paddle, and build the squad you always said you could.</p></header>
+      <header className="brand"><h1>Paddle Up</h1><p>Take a seat at an IPL table, raise your paddle, and build the squad you always said you could.</p><button className="linkish" onClick={() => setHow(true)}>How to play</button></header>
       {saved && <button className="resume" onClick={() => { sound.unlock(); go.push("/play?resume=1"); }}><b>Carry on your {saved} auction</b><span>Saved on this device</span></button>}
       <section aria-labelledby="h-season"><h2 id="h-season">Which auction?</h2><div className="years" role="radiogroup" aria-label="Season">{YEARS.map(y => <button key={y} role="radio" aria-checked={y === year} className={`${y === year ? "on" : ""}${SEASONS[y].open ? "" : " locked"}`} onClick={() => setYear(y)}>{y}</button>)}</div>
         <p className="hint">{s.open ? <>{seasonDate(s.dates)} in {s.venue}. A {s.type} auction with {s.pool} players. In real life the top buy was {s.top!.n}, {money(s.top!.p)} to {s.top!.t}.</> : <>Set for {seasonDate(s.dates)} in {s.venue}. The IPL has not published the player list yet, so you can look at the squads but not bid.</>}</p></section>
@@ -43,6 +44,7 @@ export default function Home() {
         <div className="rooms"><label>Your name<input value={name} maxLength={18} onChange={e => setName(e.target.value)} placeholder="What friends call you" autoComplete="nickname" /></label><button className="ghost" disabled={busy} onClick={room}>{busy ? "Creating room" : "Create a room for friends"}</button></div></> : <p className="notice">Bidding for 2027 opens when the official shortlist is added. Pick any season from 2021 to 2026 to play now.</p>}
         <form className="join" onSubmit={e => { e.preventDefault(); enter(); }}><label>Have a room code?<input value={join} onChange={e => setJoin(e.target.value.toUpperCase().slice(0, 5))} placeholder="ABCDE" autoCapitalize="characters" autoComplete="off" spellCheck={false} /></label><button className="ghost">Join room</button></form>
         {err && <p className="err" role="alert">{err}</p>}</section>
+      <Sheet open={how} onClose={() => setHow(false)} title="How to play"><HowTo /></Sheet>
       <footer className="foot">A fan-made game. Not connected to the IPL, the BCCI or any franchise. Team names and logos belong to their owners. Pools, purses and reserve prices come from published IPL lists. Final prices come from Wikipedia. Player ratings are our own opinion.</footer>
     </div>
   </main>;

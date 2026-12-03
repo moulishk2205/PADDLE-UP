@@ -5,6 +5,10 @@ export const money = (l: number) => l >= 100 ? `₹${trim(l / 100)} cr` : `₹${
 export const crore = (l: number) => `${trim(l / 100)}`;
 export const step = (l: number) => l >= 100 ? `${l / 100} cr` : `${l} lakh`;
 export const spoken = (l: number) => { const c = Math.floor(l / 100), k = l % 100; return c ? `${c} crore${k ? ` ${k} lakh` : ""}` : `${k} lakh`; };
+const ONES = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"], TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+const word = (n: number) => n < 20 ? ONES[n] : TENS[Math.floor(n / 10)] + (n % 10 ? "-" + ONES[n % 10] : "");
+/** The clipped way prices are called when paddles are flying: "ten seventy-five". */
+export const quickSpoken = (l: number) => { const c = Math.floor(l / 100), k = l % 100; return !c ? `${word(k)} lakh` : !k ? `${word(c)} crore` : k < 10 || c > 99 ? spoken(l) : `${word(c)} ${word(k)}`; };
 export const roleName = (p: Player) => p.role === "BAT" ? "Batter" : p.role === "WK" ? "Wicketkeeper" : p.role === "AR" ? (p.st === "P" ? "Pace all-rounder" : p.st === "S" ? "Spin all-rounder" : "All-rounder") : p.st === "S" ? "Spin bowler" : p.st === "P" ? "Fast bowler" : "Bowler";
 export const shortRole = (p: Player) => p.role === "BAT" ? "Bat" : p.role === "WK" ? "Keep" : p.role === "AR" ? "All-r" : p.st === "S" ? "Spin" : "Pace";
 export const catName = (p: Player) => p.cat === "C" ? "Capped" : p.cat === "U" ? "Uncapped" : p.cat === "A" ? "Associate" : "";
