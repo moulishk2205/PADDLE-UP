@@ -1,0 +1,16 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import type { Code } from "@/engine/types";
+import type { Hall as HallT, Insets } from "@/three/hall";
+export type { HallT };
+export default function HallView({ codes, me, orbit, onReady, insets, className }: { codes: Code[]; me: Code | null; orbit?: boolean; onReady?: (h: HallT | null) => void; insets?: Insets; className?: string }) {
+  const ref = useRef<HTMLCanvasElement>(null); const hall = useRef<HallT | null>(null); const [fail, setFail] = useState(false); const key = codes.join() + me; const cb = useRef(onReady); cb.current = onReady; const ins = useRef(insets); ins.current = insets;
+  useEffect(() => {
+    let stop = false; let ro: ResizeObserver | null = null; const cv = ref.current!;
+    import("@/three/hall").then(({ Hall }) => { if (stop) return; try { const h = new Hall(cv, { codes, me, orbit, low: matchMedia("(max-width: 820px)").matches || (navigator.hardwareConcurrency || 8) <= 4 }); hall.current = h; const fit = () => h.resize(cv.clientWidth, cv.clientHeight); ro = new ResizeObserver(fit); ro.observe(cv); if (ins.current) h.setInsets(ins.current); fit(); cb.current?.(h); } catch { setFail(true); cb.current?.(null); } }).catch(() => setFail(true));
+    return () => { stop = true; ro?.disconnect(); hall.current?.stop(); hall.current = null; cb.current?.(null); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, orbit]);
+  useEffect(() => { if (insets) hall.current?.setInsets(insets); }, [insets]);
+  return <canvas key={key + orbit} ref={ref} className={`hall ${className ?? ""}${fail ? " hall-flat" : ""}`} aria-hidden />;
+}

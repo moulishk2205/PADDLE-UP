@@ -1,0 +1,436 @@
+# name | role | style | rating (or step ratings by season, e.g. 21:84 24:90)
+# role BAT WK AR BOWL · style P pace S spin - none · trailing letter = batting slot O opener M middle F finisher
+Virat Kohli|BAT|-O|21:88 23:91 24:94 26:93
+Rohit Sharma|BAT|-O|21:87 23:83 25:84 27:83
+MS Dhoni|WK|-F|21:78 23:79 25:74 26:68
+Jasprit Bumrah|BOWL|P|21:93 22:92 24:96
+Suryakumar Yadav|BAT|-M|21:87 23:93 24:91 25:90 26:92 27:87
+Hardik Pandya|AR|PF|21:86 22:89 24:84 25:88 27:88
+Ravindra Jadeja|AR|SM|21:90 23:88 24:85 26:85 27:82
+KL Rahul|WK|-O|21:90 23:86 24:84 25:85 26:88
+Rishabh Pant|WK|-M|21:90 22:86 24:84 25:87 26:80 27:80
+Sanju Samson|WK|-O|21:82 22:86 25:88 26:86 27:90
+Shubman Gill|BAT|-O|21:78 22:86 23:91 24:89 26:90
+Ruturaj Gaikwad|BAT|-O|21:72 22:88 24:89 26:85
+Yashasvi Jaiswal|BAT|-O|21:62 22:76 23:84 24:90 27:91
+Rashid Khan|BOWL|S|21:94 22:93 24:91 25:88 26:82
+Andre Russell|AR|PF|21:88 22:87 25:87
+Sunil Narine|AR|SO|21:85 24:88 25:92 27:86
+Varun Chakravarthy|BOWL|S|21:80 22:84 23:81 24:84 25:89 26:92 27:90
+Kuldeep Yadav|BOWL|S|21:68 22:70 23:84 24:87 25:90
+Axar Patel|AR|SM|21:80 23:85 25:88
+Mohammed Shami|BOWL|P|21:84 22:84 24:88 25:83 26:73 27:76
+Mohammed Siraj|BOWL|P|21:76 22:83 24:84 25:83 26:86
+Arshdeep Singh|BOWL|P|21:68 22:80 24:84 25:88 26:88
+Yuzvendra Chahal|BOWL|S|21:86 23:88 25:87 26:83 27:78
+Ravichandran Ashwin|AR|S|21:80 23:80 25:79 26:70
+Bhuvneshwar Kumar|BOWL|P|21:81 23:79 25:82 26:83 27:85
+Harshal Patel|BOWL|P|21:68 22:87 23:81 24:81 25:84 27:76
+Deepak Chahar|BOWL|P|21:80 22:85 23:77 25:77 27:72
+Shardul Thakur|AR|P|21:79 22:82 24:75 25:73 26:75
+T Natarajan|BOWL|P|21:81 22:80 24:80 25:84 26:74
+Avesh Khan|BOWL|P|21:68 22:83 24:79 25:81 27:76
+Prasidh Krishna|BOWL|P|21:73 22:81 25:83 26:88 27:85
+Khaleel Ahmed|BOWL|P|21:72 22:77 25:80 26:81
+Umran Malik|BOWL|P|22:79 23:81 24:73 25:69
+Washington Sundar|AR|S|21:78 22:79 25:77 27:78
+Krunal Pandya|AR|SM|21:79 22:80 25:79 26:84
+Nitish Rana|BAT|-M|21:79 22:79 24:76 25:73
+Shreyas Iyer|BAT|-M|21:85 22:85 24:84 25:91 26:93
+Ishan Kishan|WK|-O|21:81 22:86 24:80 25:82 26:81 27:87
+Shikhar Dhawan|BAT|-O|21:86 22:85 23:81 24:76
+Ajinkya Rahane|BAT|-O|21:68 22:66 24:75 25:73 26:78
+Mayank Agarwal|BAT|-O|21:80 22:79 23:75 24:70 25:62
+Prithvi Shaw|BAT|-O|21:79 22:81 23:76 24:71 25:66
+Devdutt Padikkal|BAT|-O|21:80 22:81 23:75 25:73 26:79 27:83
+Abhishek Sharma|AR|SO|21:66 22:74 23:78 24:80 25:90 26:93
+Rahul Tripathi|BAT|-M|21:80 22:82 24:75 25:70
+Nicholas Pooran|WK|-M|21:80 22:78 23:82 24:88 25:91 27:85
+Heinrich Klaasen|WK|-M|22:72 23:78 24:90 25:92 26:89 27:88
+Jos Buttler|WK|-O|21:86 22:88 23:92 24:86 25:88 27:85
+Quinton de Kock|WK|-O|21:85 22:85 24:80 25:79 26:79 27:80
+Jonny Bairstow|WK|-O|21:84 22:84 24:80 25:76
+David Warner|BAT|-O|21:88 22:87 24:84 25:74
+Faf du Plessis|BAT|-O|21:83 22:87 23:87 25:78 26:72
+Glenn Maxwell|AR|SM|21:78 22:88 24:85 25:77 26:70
+AB de Villiers|WK|-M|21:90
+Chris Gayle|BAT|-O|21:78
+Kieron Pollard|AR|PF|21:85 22:79
+Dwayne Bravo|AR|P|21:79 22:79
+Pat Cummins|AR|P|21:80 22:80 24:84 25:87
+Mitchell Starc|BOWL|P|24:87 25:86 26:85
+Trent Boult|BOWL|P|21:88 23:88 24:87 25:86 26:83 27:76
+Kagiso Rabada|BOWL|P|21:91 22:88 24:83 25:83 27:85
+Jofra Archer|BOWL|P|21:92 22:80 23:80 25:79 26:83 27:88
+Josh Hazlewood|BOWL|P|21:76 22:84 24:78 25:87 26:91
+Anrich Nortje|BOWL|P|21:88 23:83 24:78 25:75 26:72
+Lockie Ferguson|BOWL|P|21:79 22:82 24:78 25:77 27:75
+Mark Wood|BOWL|P|21:76 22:80 23:84 25:76
+Ben Stokes|AR|PM|21:87 23:85
+Sam Curran|AR|PM|21:82 23:86 24:82 25:78 26:79
+Liam Livingstone|AR|SM|21:72 22:86 23:87 24:82 25:80 26:74 27:76
+Marcus Stoinis|AR|PF|21:82 23:83 24:84 25:80 27:78
+Mitchell Marsh|AR|PO|21:72 22:79 23:81 25:78 26:87 27:88
+Cameron Green|AR|PM|23:83 24:83 26:83 27:79
+Travis Head|BAT|-O|24:83 25:92 26:89 27:86
+Aiden Markram|BAT|-O|21:68 22:77 23:81 25:75 26:84 27:83
+David Miller|BAT|-F|21:76 22:79 23:86 25:82 26:75 27:75
+Shimron Hetmyer|BAT|-F|21:77 22:80 23:82 25:78 26:74
+Tim David|BAT|-F|22:75 23:81 25:79 26:86 27:87
+Tristan Stubbs|BAT|-F|23:70 24:71 25:85 26:81 27:83
+Jake Fraser-McGurk|BAT|-O|24:65 25:84 26:66
+Phil Salt|WK|-O|23:75 24:80 25:87 26:89
+Will Jacks|AR|SO|23:77 24:79 25:80 26:80
+Harry Brook|BAT|-M|23:83 24:79 25:78
+Devon Conway|BAT|-O|22:74 23:85 24:86 25:79 26:72
+Rachin Ravindra|AR|SO|24:79 25:79 26:75 27:76
+Daryl Mitchell|AR|PM|22:70 24:81 25:74 26:73
+Glenn Phillips|BAT|-M|21:65 22:74 23:76 25:75 26:78
+Kane Williamson|BAT|-O|21:82 22:81 23:75 24:73
+Finn Allen|BAT|-O|22:70 23:72 26:78 27:84
+Mitchell Santner|AR|S|21:70 23:75 25:76 26:83
+Wanindu Hasaranga|AR|S|21:75 22:86 23:87 24:82 25:80 26:75
+Maheesh Theekshana|BOWL|S|22:74 23:80 25:79 26:74
+Matheesha Pathirana|BOWL|P|23:76 24:86 25:88 26:83 27:79
+Noor Ahmad|BOWL|S|22:65 23:72 24:81 25:81 26:89 27:89
+Mujeeb Ur Rahman|BOWL|S|21:79 22:78 24:74 25:72
+Mohammad Nabi|AR|S|21:76 23:72 24:72 25:68
+Azmatullah Omarzai|AR|P|24:70 25:72 26:76
+Fazalhaq Farooqi|BOWL|P|22:70 23:75 25:74 26:70
+Naveen-ul-Haq|BOWL|P|22:68 23:72 24:78 25:78
+Rahmanullah Gurbaz|WK|-O|22:68 23:74 25:74 26:73
+Allah Ghazanfar|BOWL|S|24:58 25:74 26:75 27:76
+Mustafizur Rahman|BOWL|P|21:75 22:77 23:74 24:73 25:73 26:79
+Shakib Al Hasan|AR|S|21:77 22:73 23:70
+Marco Jansen|AR|P|21:63 22:75 23:81 25:83 26:86 27:87
+Gerald Coetzee|BOWL|P|23:68 24:81 25:78 26:75
+Lungi Ngidi|BOWL|P|21:76 23:76 25:73 26:75 27:79
+Nandre Burger|BOWL|P|24:72 25:74 26:75 27:78
+Kwena Maphaka|BOWL|P|25:70 26:71
+Dewald Brevis|BAT|-M|22:72 23:73 25:70 26:84 27:85
+Ryan Rickelton|WK|-O|25:74 26:82 27:84
+Donovan Ferreira|BAT|-F|23:66 24:66 26:74 27:80
+Lhuan-dre Pretorius|WK|-O|26:73 27:75
+Matthew Breetzke|BAT|-O|25:70 26:73
+Corbin Bosch|AR|P|25:68 26:73 27:74
+Dwaine Pretorius|AR|P|21:70 22:74 24:68
+Romario Shepherd|AR|PF|22:75 24:75 25:78 26:80
+Jason Holder|AR|P|21:78 22:82 23:79 25:72 26:79 27:83
+Alzarri Joseph|BOWL|P|22:72 23:77 24:79 25:74 26:73
+Akeal Hosein|BOWL|S|23:70 24:70 26:76 27:78
+Sherfane Rutherford|BAT|-F|21:68 22:70 24:72 25:77 26:78
+Rovman Powell|BAT|-F|22:74 23:76 24:78 25:75 26:74 27:75
+Kyle Mayers|AR|PO|22:68 23:72 24:82 25:74 26:68
+Evin Lewis|BAT|-O|21:74 22:74 23:68
+Obed McCoy|BOWL|P|22:74 23:77 24:70
+Shamar Joseph|BOWL|P|25:70 26:71
+Nathan Ellis|BOWL|P|22:74 23:77 24:78 26:83
+Josh Inglis|WK|-M|24:74 25:75 26:84 27:83
+Adam Zampa|BOWL|S|21:76 22:75 23:78 24:80 25:82 26:78
+Daniel Sams|AR|P|21:72 22:74 23:72
+Jhye Richardson|BOWL|P|21:80 22:74 24:74 25:70
+Riley Meredith|BOWL|P|21:76 22:72 25:70
+Chris Morris|AR|P|21:85
+Steve Smith|BAT|-M|21:76 22:72 24:70 25:70 26:71
+Aaron Finch|BAT|-O|21:74 22:70
+Matthew Wade|WK|-F|21:70 22:79 24:74
+Spencer Johnson|BOWL|P|24:77 25:73 26:70
+Xavier Bartlett|BOWL|P|25:70 26:75 27:78
+Mitchell Owen|AR|PO|26:77
+Cooper Connolly|AR|SM|26:71 27:79
+Ben Dwarshuis|BOWL|P|21:65 22:66 24:68 25:68 26:72 27:76
+Jason Behrendorff|BOWL|P|21:70 22:74 23:76 24:79
+Sean Abbott|AR|P|21:70 23:70 25:70
+Jason Roy|BAT|-O|21:76 22:77 23:76 24:78
+Eoin Morgan|BAT|-M|21:73 22:68
+Moeen Ali|AR|SM|21:80 22:84 24:80 25:74
+Chris Woakes|BOWL|P|21:76 24:77
+David Willey|AR|P|21:70 22:75 23:76 24:75
+Reece Topley|BOWL|P|22:72 23:77 24:78 25:73
+Chris Jordan|BOWL|P|21:73 22:73 23:68 24:68
+Tom Curran|AR|P|21:75 23:70 24:71 26:72
+Dawid Malan|BAT|-O|21:76 22:73 23:70 24:68
+Alex Hales|BAT|-O|21:74 22:76
+Adil Rashid|BOWL|S|21:75 22:75 23:77 24:77 25:76
+Jamie Overton|AR|P|24:68 25:73 26:75 27:80
+Brydon Carse|BOWL|P|24:65 25:73 26:75
+Jacob Bethell|AR|SM|25:75 26:79 27:84
+Tom Banton|WK|-O|21:70 22:70 26:76 27:77
+Jordan Cox|WK|-M|25:69 26:73 27:75
+Gus Atkinson|BOWL|P|24:74 25:72 26:72
+Rehan Ahmed|AR|S|23:66 25:68 26:70
+Ben Duckett|BAT|-O|25:72 26:76
+Tim Seifert|WK|-O|21:70 22:74 25:71 26:75 27:78
+Tim Southee|BOWL|P|21:71 22:75 23:75 24:72
+Kyle Jamieson|BOWL|P|21:79 22:74 23:74 24:73 25:71 26:74 27:76
+Adam Milne|BOWL|P|21:72 22:74 23:71 24:71
+Matt Henry|BOWL|P|21:68 24:74 25:75 26:78
+Will O'Rourke|BOWL|P|25:71 26:75
+Jacob Duffy|BOWL|P|25:65 26:79 27:80
+Michael Bracewell|AR|S|23:72 24:72 25:70 26:74
+James Neesham|AR|P|21:72 22:74 23:72 24:71
+Joshua Little|BOWL|P|22:70 23:79 24:77 25:72
+Sikandar Raza|AR|SM|23:78 24:80 25:77 26:76
+Dushmantha Chameera|BOWL|P|21:74 22:79 23:74 24:75 25:73 26:75
+Nuwan Thushara|BOWL|P|24:77 25:74 26:75
+Eshan Malinga|BOWL|P|25:68 26:78 27:81
+Kamindu Mendis|AR|SM|25:73 26:74
+Dasun Shanaka|AR|P|21:68 22:72 23:78 24:76 25:72 26:74
+Bhanuka Rajapaksa|BAT|-M|22:75 23:76
+Pathum Nissanka|BAT|-O|22:70 23:70 25:72 26:83
+Dilshan Madushanka|BOWL|P|24:78 25:70
+Imran Tahir|BOWL|S|21:78 22:72
+Andrew Tye|BOWL|P|21:72 22:71 23:70
+Kane Richardson|BOWL|P|21:74 22:74
+Chris Lynn|BAT|-O|21:74 22:73 23:70
+Josh Philippe|WK|-O|21:72 22:71
+Litton Das|WK|-O|23:74
+Suresh Raina|BAT|-M|21:77 22:70
+Ambati Rayudu|BAT|-M|21:79 22:79 23:74
+Robin Uthappa|BAT|-O|21:73 22:75
+Dinesh Karthik|WK|-F|21:79 22:81 23:84 24:79
+Wriddhiman Saha|WK|-O|21:77 22:74 23:80 25:68
+Manish Pandey|BAT|-M|21:79 22:77 23:71 25:66
+Kedar Jadhav|BAT|-M|21:68 22:62
+Amit Mishra|BOWL|S|21:77 22:72 23:71 24:73
+Ishant Sharma|BOWL|P|21:74 22:69 23:71 24:73 25:71
+Umesh Yadav|BOWL|P|21:71 22:76 23:81 24:76 25:70
+Navdeep Saini|BOWL|P|21:73 22:74 24:71 25:66
+Jaydev Unadkat|BOWL|P|21:73 22:73 24:73 25:76 26:75
+Sandeep Sharma|BOWL|P|21:77 22:76 23:73 24:81 25:82 26:78
+Mohit Sharma|BOWL|P|21:68 23:66 24:83 25:76
+Siddarth Kaul|BOWL|P|21:73 22:72 24:68
+Rahul Chahar|BOWL|S|21:82 22:80 24:75 25:73 26:75
+Ravi Bishnoi|BOWL|S|21:79 22:81 24:83 25:83 26:78 27:79
+Shreyas Gopal|BOWL|S|21:75 22:73 24:69
+Piyush Chawla|BOWL|S|21:73 23:70 24:79 25:75
+Karn Sharma|BOWL|S|21:73 22:73 24:76 25:74 26:73
+M Ashwin|BOWL|S|21:74 22:74 23:72 24:68
+Shahbaz Nadeem|BOWL|S|21:68 22:66
+R Sai Kishore|BOWL|S|21:66 22:75 24:78 25:79 26:82
+Harpreet Brar|BOWL|S|21:66 22:74 24:76 25:78
+Shahbaz Ahmed|AR|S|21:69 22:76 24:76 25:75
+Mayank Markande|BOWL|S|21:68 22:69 24:79 25:74
+Suyash Sharma|BOWL|S|23:58 24:76 25:73 26:77
+Digvesh Rathi|BOWL|S|23:52 24:52 25:58 26:82 27:77
+Vipraj Nigam|AR|S|25:57 26:77
+Zeeshan Ansari|BOWL|S|25:60 26:72
+Harsh Dubey|AR|S|25:63 26:75 27:78
+Manimaran Siddharth|BOWL|S|21:60 22:60 24:70 25:68 27:71
+Kumar Kartikeya|BOWL|S|23:74 25:68 26:69
+Rinku Singh|BAT|-F|21:60 22:70 23:75 24:87 25:85 27:84
+Tilak Varma|BAT|-M|21:62 22:72 23:84 24:85 25:88 27:88
+Sai Sudharsan|BAT|-O|22:62 23:73 24:80 25:86 26:92 27:92
+Shivam Dube|AR|PF|21:72 22:76 23:80 24:87 25:87 27:85
+Riyan Parag|AR|SM|21:69 22:72 24:75 25:86 26:84 27:83
+Rajat Patidar|BAT|-M|21:62 22:68 23:83 25:84 26:86
+Dhruv Jurel|WK|-F|22:60 23:66 24:78 25:81 26:81
+Jitesh Sharma|WK|-F|22:65 23:79 24:81 25:79 26:86
+Prabhsimran Singh|WK|-O|21:62 22:66 23:70 24:79 25:81 26:87
+Shashank Singh|BAT|-F|22:63 23:64 25:83 26:84
+Ashutosh Sharma|BAT|-F|23:57 24:60 25:76 26:78
+Naman Dhir|AR|SF|24:58 25:71 26:78
+Nehal Wadhera|BAT|-M|23:62 24:75 25:73 26:81
+Ayush Badoni|BAT|-M|21:54 22:60 23:72 24:75 26:79
+Abdul Samad|BAT|-F|21:71 22:75 24:75 25:74 26:75
+Abhinav Manohar|BAT|-F|22:66 23:73 25:74 26:69
+Rahul Tewatia|AR|SF|21:79 22:82 23:80 25:77
+Shahrukh Khan|BAT|-F|21:70 22:78 24:76 26:76
+Deepak Hooda|AR|SM|21:74 22:79 23:81 24:74 25:70
+Venkatesh Iyer|AR|PO|22:85 24:82 25:84 26:75 27:75
+Nitish Kumar Reddy|AR|PM|22:55 24:63 25:84 26:77 27:79
+Priyansh Arya|BAT|-O|24:55 25:67 26:84 27:85
+Vaibhav Sooryavanshi|BAT|-O|25:64 26:83 27:93
+Ayush Mhatre|BAT|-O|25:57 26:79 27:83
+Angkrish Raghuvanshi|BAT|-M|24:60 25:74 26:79 27:81
+Sameer Rizvi|BAT|-F|24:65 25:70 26:74 27:78
+Abhishek Porel|WK|-O|23:58 24:65 25:79 26:79
+Kumar Kushagra|WK|-M|23:57 24:64 25:63 26:66
+Aniket Verma|BAT|-F|25:58 26:76
+Suryansh Shedge|AR|PF|24:54 25:58 26:68
+Musheer Khan|AR|SM|25:64 26:66
+Harnoor Singh|BAT|-O|22:58 25:56 26:60
+Pyla Avinash|BAT|-O|25:56 26:60
+Urvil Patel|WK|-O|23:58 25:62 26:73 27:77
+Shaik Rasheed|BAT|-O|23:60 25:62
+Ramakrishna Ghosh|AR|P|25:56 26:60
+Anshul Kamboj|AR|P|24:60 25:72 26:77 27:82
+Gurjapneet Singh|BOWL|P|25:63 26:64
+Mukesh Choudhary|BOWL|P|22:60 23:76 25:68
+Tushar Deshpande|BOWL|P|21:63 22:63 24:79 25:81 26:75
+Simarjeet Singh|BOWL|P|22:63 24:68 25:71
+Rajvardhan Hangargekar|AR|P|22:66 23:67 25:61
+Prashant Solanki|BOWL|S|22:62 23:64 27:60
+Vicky Ostwal|AR|S|22:61 27:61
+Yash Dhull|BAT|-M|22:65 23:65 25:58
+Mukesh Kumar|BOWL|P|22:60 23:73 24:78 25:80 26:77
+Chetan Sakariya|BOWL|P|21:65 22:77 23:74 24:68
+Yash Dayal|BOWL|P|22:65 23:74 24:77 25:80 26:81 27:72
+Darshan Nalkande|BOWL|P|21:63 22:68
+Vijay Shankar|AR|PM|21:72 22:70 24:75 25:72
+Jayant Yadav|AR|S|21:69 22:70
+Harshit Rana|BOWL|P|22:56 23:64 24:74 25:84 26:81 27:80
+Vaibhav Arora|BOWL|P|21:58 22:67 24:72 25:78 26:81
+Ramandeep Singh|AR|PF|22:58 23:68 25:79 26:76
+Anukul Roy|AR|S|21:62 24:63 26:66 27:73
+Kamlesh Nagarkoti|BOWL|P|21:73 22:70 24:66
+Shivam Mavi|BOWL|P|21:73 22:76 23:76 24:74 25:68
+Kartik Tyagi|BOWL|P|21:74 22:74 24:68 25:65 26:70 27:79
+Mohsin Khan|BOWL|P|21:58 22:62 23:82 24:79 25:79
+Mayank Yadav|BOWL|P|22:60 24:68 25:83 26:78 27:74
+Yash Thakur|BOWL|P|22:58 23:63 24:76 25:73 26:71
+Yudhvir Singh|AR|P|21:54 23:60 24:63 26:66
+Prince Yadav|BOWL|P|25:58 26:67 27:81
+Arshin Kulkarni|AR|PO|24:64 25:65 26:65
+Himmat Singh|BAT|-M|21:58 25:62 26:63
+Akash Singh|BOWL|P|21:58 25:66 26:68
+Prerak Mankad|AR|PO|22:60 23:69 24:69
+Krishnappa Gowtham|AR|S|21:74 22:71 24:68
+Karan Sharma|AR|S|22:60 23:62
+Akash Madhwal|BOWL|P|22:57 23:65 24:78 25:74 26:68
+Arjun Tendulkar|AR|P|21:57 22:58 24:61
+Arshad Khan|AR|P|22:60 23:63 25:67 26:72
+Hrithik Shokeen|AR|S|22:60 23:66 25:62
+Raj Angad Bawa|AR|PM|22:66 23:64 25:62 26:64
+Robin Minz|WK|-F|23:56 24:64 25:64 26:63
+Vishnu Vinod|WK|-M|21:64 22:64 24:67 25:65
+Shams Mulani|AR|S|24:64
+Ashwani Kumar|BOWL|P|25:58 26:75
+Raghu Sharma|BOWL|S|26:59 27:62
+Rishi Dhawan|AR|P|22:70 24:68
+Baltej Singh|BOWL|P|22:56 23:60
+Atharva Taide|BAT|-O|22:62 23:66 24:71 25:66
+Harpreet Singh Bhatia|BAT|-M|22:57 24:63
+Vidwath Kaverappa|BOWL|P|23:62 24:66
+Kuldeep Sen|BOWL|P|22:65 23:76 24:74 25:70
+Kuldip Yadav|BOWL|P|23:60
+KC Cariappa|BOWL|S|21:64 22:65 24:64
+KM Asif|BOWL|P|21:63 22:60
+Kunal Rathore|WK|-M|23:56 24:57 26:58
+Shubham Dubey|BAT|-F|24:63 25:66 26:68
+Yash Raj Punja|BOWL|S|26:58 27:69
+Akash Deep|BOWL|P|22:66 23:70 25:79 26:74
+Suyash Prabhudessai|BAT|-M|21:62 24:66
+Mahipal Lomror|AR|SM|21:70 22:70 24:77 25:72
+Anuj Rawat|WK|-O|21:62 22:67 24:73 25:67
+Manoj Bhandage|AR|PF|23:56 25:61
+Mayank Dagar|AR|S|23:66 24:66 25:60
+Rajan Kumar|BOWL|P|23:58 24:59
+Himanshu Sharma|BOWL|S|23:58 24:59
+Vyshak Vijaykumar|BOWL|P|22:58 24:73 25:72 26:77
+Swapnil Singh|AR|S|23:60 24:62 25:70 26:68
+Rasikh Salam|BOWL|P|22:61 24:63 25:75 26:73 27:80
+Abhinandan Singh|BOWL|P|25:58 26:61 27:64
+Sanvir Singh|AR|P|23:60 24:61
+Upendra Yadav|WK|-M|23:57 24:57
+Smaran Ravichandran|BAT|-M|25:62 26:68 27:75
+Anmolpreet Singh|BAT|-M|21:66 22:64 24:67
+Priyam Garg|BAT|-M|21:70 22:69 23:65
+Virat Singh|BAT|-M|21:65 22:63
+Shreevats Goswami|WK|-O|21:67 22:63
+Basil Thampi|BOWL|P|21:71 22:71 24:64
+Saurabh Tiwary|BAT|-M|21:69 22:68
+Aditya Tare|WK|-O|21:62
+Dhawal Kulkarni|BOWL|P|21:68 22:64
+Mandeep Singh|BAT|-O|21:71 22:70 23:68
+Ishan Porel|BOWL|P|21:63 22:62
+Sarfaraz Khan|BAT|-M|21:70 22:71 24:68 26:69 27:77
+Pravin Dubey|BOWL|S|21:62 24:62
+Lalit Yadav|AR|SM|21:68 22:74 24:71 25:66
+Sandeep Warrier|BOWL|P|21:69 22:66 24:69
+Manan Vohra|BAT|-O|21:66 23:62
+Ripal Patel|BAT|-F|21:62 23:64
+Aman Khan|AR|P|22:58 23:66 26:63
+Pradeep Sangwan|BOWL|P|23:67
+Sandeep Lamichhane|BOWL|S|21:72 22:70 23:68
+Subhranshu Senapati|BAT|-O|22:60 23:58
+N Jagadeesan|WK|-O|21:62 22:63 23:72 24:66
+Pavan Deshpande|AR|S|21:57
+Ajay Mandal|AR|S|23:58 24:60 26:60
+Nishant Sindhu|AR|S|23:64 24:64 26:66
+Madhav Tiwari|AR|P|25:56 26:60 27:67
+Tripurana Vijay|AR|S|25:57 26:59
+Gurnoor Brar|BOWL|P|24:62 26:63 27:66
+Manav Suthar|BOWL|S|24:62 25:66 26:69 27:74
+Karun Nair|BAT|-M|21:66 22:66 25:67 26:72
+Auqib Nabi|BOWL|P|22:56 25:58 26:74 27:74
+Kartik Sharma|WK|-F|26:72 27:75
+Prashant Veer|AR|SM|26:71 27:74
+Jack Edwards|AR|P|26:69 27:73
+Ashok Sharma|BOWL|P|23:57 26:65 27:72
+Sarthak Ranjan|BAT|-O|26:57 27:59
+Saurabh Dubey|BOWL|P|22:57 27:66
+Akshat Raghuwanshi|BAT|-M|26:63 27:68
+Mukul Choudhary|WK|-F|26:65 27:79
+Aman Rao Perala|BAT|-O|26:60 27:63
+Brijesh Sharma|BOWL|P|26:58 27:68
+Sushant Mishra|BOWL|P|22:60 24:65 26:63
+Kanishk Chouhan|AR|S|26:61 27:63
+Krains Fuletra|BOWL|S|26:57 27:60
+Praful Hinge|BOWL|P|26:58 27:73
+Sakib Hussain|BOWL|P|24:58 26:60 27:75
+Salil Arora|WK|-M|26:63 27:73
+Shivang Kumar|AR|S|26:60 27:71
+Cheteshwar Pujara|BAT|-M|62
+Hanuma Vihari|BAT|-M|62
+Murali Vijay|BAT|-O|63
+Harbhajan Singh|BOWL|S|21:71
+Parthiv Patel|WK|-O|66
+Jason Sangha|BAT|-M|62
+Marnus Labuschagne|BAT|-M|21:70 22:68 24:68
+Alex Carey|WK|-M|21:73 22:71 24:71 25:72
+Ben McDermott|WK|-O|22:71 23:70
+Ben Cutting|AR|PF|21:72 22:68
+Moises Henriques|AR|P|21:76 22:71 23:68
+Nathan Coulter-Nile|BOWL|P|21:78 22:74
+Dan Christian|AR|PF|21:75
+Rilee Rossouw|BAT|-M|23:80 24:79 25:72
+Reeza Hendricks|BAT|-O|21:70 22:68 23:71 24:71 25:70
+Temba Bavuma|BAT|-O|66
+Keshav Maharaj|BOWL|S|22:71 23:72 24:74 25:72 26:74
+Tabraiz Shamsi|BOWL|S|21:75 22:77 23:75 24:72 25:72
+Wayne Parnell|AR|P|22:68 23:74 24:69
+Wiaan Mulder|AR|P|21:68 22:68 25:73 26:76
+Gulbadin Naib|AR|P|24:70 25:72 26:71
+Najibullah Zadran|BAT|-F|22:71 23:72
+Ibrahim Zadran|BAT|-O|24:72 25:74 26:75
+Taskin Ahmed|BOWL|P|21:70 22:71 23:73 25:73 26:75
+Rishad Hossain|AR|S|25:72 26:73
+Shai Hope|WK|-O|21:70 24:74 25:74 26:76
+Brandon King|BAT|-O|22:71 24:73 25:72 26:72
+Fabian Allen|AR|S|21:73 22:73 24:68
+Odean Smith|AR|PF|22:76 23:73 24:70
+Keemo Paul|AR|P|21:71 22:69 24:69
+Hayden Walsh|BOWL|S|22:70
+Oshane Thomas|BOWL|P|21:71 24:70
+Carlos Brathwaite|AR|P|21:71 22:68
+Sheldon Cottrell|BOWL|P|21:75 22:71
+Charith Asalanka|BAT|-M|22:71 23:72 25:73 26:74
+Kusal Mendis|WK|-O|22:71 23:73 24:75 25:75 26:78
+Kusal Perera|WK|-O|21:72 22:71 25:73 26:75
+Matthew Short|AR|SO|24:74 25:74 26:73
+Ashton Agar|AR|S|21:73 22:72 23:71 24:72
+Ashton Turner|BAT|-F|21:70 24:70 25:71
+Chris Lynn|BAT|-O|21:74 22:73 23:69
+Colin Munro|BAT|-O|21:72 22:72 24:70
+Martin Guptill|BAT|-O|21:74 22:74
+Ish Sodhi|BOWL|S|21:74 22:74 23:73 24:73 25:71
+Mitchell McClenaghan|BOWL|P|21:72
+Mark Chapman|BAT|-M|22:69 24:73 25:74 26:74
+Will Young|BAT|-O|23:68 25:69
+Colin de Grandhomme|AR|P|21:73 22:70
+Luke Wood|BOWL|P|22:68 24:73 25:72 26:73
+Saqib Mahmood|BOWL|P|21:71 22:73 25:72 26:73
+Sam Billings|WK|-F|21:75 22:75 24:71
+Tymal Mills|BOWL|P|21:74 22:77 24:72
+Laurie Evans|BAT|-O|24:70
+Liam Plunkett|BOWL|P|70
+Craig Overton|AR|P|68
+Dan Lawrence|BAT|-M|22:69 24:70 25:70
+Jamie Smith|WK|-O|26:76
+Jonny Bairstow|WK|-O|21:84 22:84 24:80 25:75
+Sam Hain|BAT|-M|70
+Kyle Verreynne|WK|-M|66
+Chris Green|AR|S|21:70 22:69
+Ben Laughlin|BOWL|P|68
+Prayas Ray Barman|BOWL|S|58
