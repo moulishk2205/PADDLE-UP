@@ -1,32 +1,27 @@
 import type { Code, GameState, Player, SeasonData } from "./types.ts";
 import { gauss, hash, mulberry } from "./rng.ts";
-import { kindOf } from "./bots.ts";
+import { batSkill, bowlSkill, isPace, pickXI, type XiPlan } from "./xi.ts";
 
-export interface Strength { xi: Player[]; bat: number; pace: number; spin: number; depth: number; total: number; osInXi: number; notes: string[] }
-const bowls = (p: Player) => p.role === "BOWL" || p.role === "AR";
-/** Best legal eleven: a keeper, five bowling options, four overseas at most. */
-export function bestXI(players: Player[]): Player[] {
-  const sorted = [...players].sort((a, b) => b.r - a.r || (a.id < b.id ? -1 : 1)); const xi: Player[] = []; let os = 0;
-  const take = (f: (p: Player) => boolean, n: number) => { for (const p of sorted) { if (n <= 0 || xi.length >= 11) return; if (xi.includes(p) || !f(p) || (p.os && os >= 4)) continue; xi.push(p); if (p.os) os++; n--; } };
-  take(p => p.role === "WK", 1); take(p => p.role === "BOWL" && p.st !== "S", 2); take(p => kindOf(p) === "S" || (p.role === "AR" && p.st === "S"), 1);
-  take(p => p.role === "BAT" || p.role === "WK", 4); take(p => p.role === "AR", 1); take(p => p.role === "BOWL", 1);
-  take(p => xi.filter(q => q.role === "BAT" || q.role === "WK").length < 6 || p.role === "AR" || p.role === "BOWL", 11 - xi.length); take(() => true, 11 - xi.length);
-  return xi;
-}
+export interface Strength { xi: Player[]; plan: XiPlan; bat: number; pace: number; spin: number; depth: number; total: number; osInXi: number; notes: string[] }
+/** The playing eleven, picked the way a real IPL side is (see xi.ts). */
+export function bestXI(players: Player[]): Player[] { return pickXI(players).xi; }
 const avg = (a: number[]) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 45;
 const top = (a: number[], n: number) => { const s = [...a].sort((x, y) => y - x).slice(0, n); while (s.length < n) s.push(48); return s; };
+const memo = new Map<string, Strength>();
+/** Squad strength: the best eleven's runs above par, plus a little for the bench. Cached, since the squad panel asks often. */
 export function strength(data: SeasonData, ids: string[]): Strength {
-  const ps = ids.map(i => data.players[i]); const xi = bestXI(ps); const bench = ps.filter(p => !xi.includes(p));
-  const bat = avg([...top(xi.filter(p => p.role === "BAT" || p.role === "WK").map(p => p.r), 5), ...top(xi.filter(p => p.role === "AR").map(p => p.r - 4), 2)]);
-  const paceList = xi.filter(p => p.role === "BOWL" && p.st !== "S").map(p => p.r).concat(xi.filter(p => p.role === "AR" && p.st === "P").map(p => p.r - 6));
-  const spinList = xi.filter(p => kindOf(p) === "S").map(p => p.r).concat(xi.filter(p => p.role === "AR" && p.st === "S").map(p => p.r - 5));
-  const pace = avg(top(paceList, 3)), spin = avg(top(spinList, 2)), depth = avg(top(bench.map(p => p.r), 7));
-  let total = bat * .43 + pace * .25 + spin * .17 + depth * .15; const notes: string[] = [];
-  if (xi.length < 11) { total -= (11 - xi.length) * 4; notes.push("Not enough players for a legal eleven"); }
+  const key = data.season + ":" + [...ids].sort().join(","); const hit = memo.get(key); if (hit) return hit;
+  const ps = ids.map(i => data.players[i]); const plan = pickXI(ps); const xi = plan.xi; const bench = ps.filter(p => !xi.includes(p) && p !== plan.impact?.p);
+  const bowlers = plan.bowling.map(b => b.p);
+  const bat = avg(top(plan.order.slice(0, 7).map(o => batSkill(o.p)), 7));
+  const pace = avg(top(bowlers.filter(p => isPace(p) && p.role !== "BAT" && p.role !== "WK").map(bowlSkill), 3)), spin = avg(top(bowlers.filter(p => !isPace(p)).map(bowlSkill), 2));
+  const depth = avg(top(bench.map(p => p.r), 5));
+  let total = 66 + plan.runs.total * .3 + (depth - 65) * .08; const notes = [...plan.notes];
+  if (xi.length < 11) total -= (11 - xi.length) * 4;
   if (!xi.some(p => p.role === "WK")) { total -= 4; notes.push("No wicketkeeper"); }
-  if (xi.filter(bowls).length < 5) { total -= 3; notes.push("Short of five bowling options"); }
-  if (pace < 70) notes.push("Thin fast bowling"); if (spin < 68) notes.push("Thin spin"); if (bat < 74) notes.push("Batting needs a star"); if (depth < 62) notes.push("Weak bench");
-  return { xi, bat, pace, spin, depth, total, osInXi: xi.filter(p => p.os).length, notes };
+  if (bat < 74 && xi.length >= 11) notes.push("Batting needs a star"); if (depth < 62 && ps.length >= 15) notes.push("Weak bench");
+  const out = { xi, plan, bat, pace, spin, depth, total, osInXi: plan.overseas, notes };
+  if (memo.size > 300) memo.clear(); memo.set(key, out); return out;
 }
 export interface Row { code: Code; p: number; w: number; l: number; pts: number; nrr: number; total: number }
 export interface SeasonSim { table: Row[]; playoffs: { name: string; a: Code; b: Code; win: Code; text: string }[]; champion: Code }

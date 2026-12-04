@@ -12,5 +12,10 @@ export default function HallView({ codes, me, orbit, season, onReady, insets, cl
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, orbit]);
   useEffect(() => { if (insets) hall.current?.setInsets(insets); }, [insets]);
-  return <canvas key={key + orbit} ref={ref} className={`hall ${className ?? ""}${shown === key + orbit ? " on" : ""}${fail ? " hall-flat" : ""}`} aria-hidden />;
+  // Drag (or swipe) to look around from your chair; double-click to face the stage again.
+  const drag = useRef<{ id: number; x: number; y: number } | null>(null);
+  const down = (e: React.PointerEvent<HTMLCanvasElement>) => { if (orbit || (e.pointerType === "mouse" && e.button !== 0)) return; drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId); };
+  const move = (e: React.PointerEvent<HTMLCanvasElement>) => { const d = drag.current; if (!d || d.id !== e.pointerId) return; hall.current?.turn(e.clientX - d.x, e.clientY - d.y); d.x = e.clientX; d.y = e.clientY; };
+  const up = (e: React.PointerEvent<HTMLCanvasElement>) => { if (drag.current?.id === e.pointerId) drag.current = null; };
+  return <canvas key={key + orbit} ref={ref} className={`hall ${className ?? ""}${shown === key + orbit ? " on" : ""}${fail ? " hall-flat" : ""}${orbit ? "" : " grab"}`} aria-hidden onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onDoubleClick={() => hall.current?.faceStage()} />;
 }

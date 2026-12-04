@@ -4,11 +4,12 @@ import type { Code } from "@/engine/types";
 import { grades, simulateSeason } from "@/engine/squad";
 import type { Table } from "@/net/game";
 import { TEAMS } from "@/lib/teams";
-import { crore, money, shortRole } from "@/lib/format";
+import { money } from "@/lib/format";
 import { Paddle, teamVars } from "./bits";
 import { lookVars } from "@/lib/looks";
 import { card } from "./card";
 import { awards } from "./moment";
+import TeamSheet from "./TeamSheet";
 const ord = (n: number) => n + (n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th");
 export default function Results({ table, onAgain, onHome }: { table: Table; onAgain: () => void; onHome: () => void }) {
   const s = table.game!, d = table.data!; const me = table.me; const g = useMemo(() => grades(d, s), [d, s]); const sim = useMemo(() => simulateSeason(d, s), [d, s]); const [team, setTeam] = useState<Code>(me ?? g[0].code); const [played, setPlayed] = useState(false); const [busy, setBusy] = useState(false); const cur = g.find(x => x.code === team)!; const t = s.teams[team]!; const pos = sim.table.findIndex(r => r.code === team) + 1; const price = new Map(t.squad.map(b => [b.id, b]));
@@ -17,7 +18,7 @@ export default function Results({ table, onAgain, onHome }: { table: Table; onAg
   return <main className="res" style={{ ...lookVars(d.season), ...teamVars(team) }}><header className="res-hero"><Paddle code={team} size="xl" /><div><h1>{cur.rank === 1 ? "Strongest squad in the room" : `${ord(cur.rank)} strongest squad of ${g.length}`}</h1><p>{TEAMS[team].name}, IPL {d.season}. {t.squad.length} players, {t.os} overseas, {money(t.purse)} left over.{cur.st.notes.length ? ` Worry: ${cur.st.notes[0].toLowerCase()}.` : ""}</p></div><div className="res-cta"><button className="cta" onClick={save} disabled={busy}>{busy ? "Drawing card" : "Save squad card"}</button>{table.isHost && <button className="ghost" onClick={onAgain}>{table.mode === "room" ? "Back to lobby" : "Play again"}</button>}<button className="ghost" onClick={onHome}>Home</button></div></header>
     <nav className="res-teams" aria-label="Teams">{g.map(x => <button key={x.code} className={x.code === team ? "on" : ""} style={teamVars(x.code)} onClick={() => setTeam(x.code)}><Paddle code={x.code} size="m" /><span>{ord(x.rank)}</span></button>)}</nav>
     <Awards table={table} />
-    <div className="res-grid"><section className="r-xi"><h2>Best eleven</h2><ol>{cur.st.xi.map(p => { const b = price.get(p.id)!; return <li key={p.id}><i>{shortRole(p)}</i><span>{p.n}{p.os ? <em>{p.c}</em> : null}</span><b>{b.price == null ? "kept" : crore(b.price)}</b></li>; })}</ol><h3>Bench</h3><p className="bench">{t.squad.map(b => d.players[b.id]).filter(p => !cur.st.xi.includes(p)).sort((a, b) => b.r - a.r).map(p => p.n).join(", ")}</p></section>
+    <div className="res-grid"><TeamSheet plan={cur.st.plan} price={price} />
       <section className="r-parts"><h2>Where the strength is</h2>{([["Batting", cur.st.bat], ["Fast bowling", cur.st.pace], ["Spin", cur.st.spin], ["Bench", cur.st.depth]] as [string, number][]).map(([n, v]) => <div key={n} className="part"><span>{n}</span><i><u style={{ width: `${Math.max(4, (v - 48) / 47 * 100)}%` }} /></i><b>{Math.round(v)}</b></div>)}
         <h2>Your market day</h2><dl className="day">{steal && gap(steal) > 0 && <div><dt>Best bargain</dt><dd>{d.players[steal[0]].n} at {money(steal[1].price!)}. Real price {money(d.players[steal[0]].rp!)}.</dd></div>}{dear && gap(dear) < 0 && <div><dt>Paid over</dt><dd>{d.players[dear[0]].n} at {money(dear[1].price!)}. Real price {money(d.players[dear[0]].rp!)}.</dd></div>}{war && <div><dt>Longest fight</dt><dd>{d.players[war[0]].n}, {war[1].bids} bids{war[1].under ? `, ${war[1].team} over ${war[1].under}` : ""}.</dd></div>}</dl>
         <h2>Biggest buys</h2><ul className="tops">{tops.map(([id, r]) => <li key={id}><Paddle code={r.team!} size="s" /><span>{d.players[id].n}</span><b>{money(r.price!)}</b></li>)}</ul></section>

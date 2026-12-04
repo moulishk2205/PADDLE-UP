@@ -4,7 +4,7 @@ import { botCeiling, botNominations, canTake, foldChance, kindOf, market, maxBid
 import { brainOf, ceilNow, foldChance2, makeMind, readRoom, remember, saleWhy, think2, type Room } from "./brain.ts";
 
 /** Bump whenever a change could make two copies of the same room play differently. A tab still running older code is asked to refresh. */
-export const ENGINE = 2;
+export const ENGINE = 3;
 export const TEAM_ORDER: Code[] = ["CSK", "MI", "RCB", "KKR", "DC", "PBKS", "RR", "SRH", "GT", "LSG"];
 export const PACE = {
   real: { open: 13000, once: 5200, twice: 8400, sold: 11500, result: 4800, setcard: 4200, bot: 1.35, nom: 60000, rtm: 14000 },
@@ -48,7 +48,7 @@ export function createGame(data: SeasonData, cfg: GameConfig, now: number): Game
   }
   const rng = hash(cfg.seed, "game", cfg.season);
   const s: GameState = {
-    cfg, t: now, phase: "intro", until: now + 5200, paused: false, pausedAt: 0, speed: 1, rng, teams, codes,
+    cfg, t: now, phase: "intro", until: now + (cfg.introMs ?? 5200), paused: false, pausedAt: 0, speed: 1, rng, teams, codes,
     queue: main, qi: 0, round: 0, maxRounds: f.accel.length, setNow: -1, setLabel: "", lot: null, rtm: null, last: null,
     results: {}, unsold: [], noms: {}, nomDone: [], ev: [], evId: 0, vLeft: 0, vStart: 0, purseStart: 0,
   };
@@ -109,7 +109,7 @@ function openNext(data: SeasonData, s: GameState) {
     return startNominations(data, s);
   }
   const q = s.queue[s.qi];
-  if (q.set !== s.setNow) { s.setNow = q.set; s.setLabel = q.label; s.phase = "setcard"; s.until = s.t + dur(s, PACE[s.cfg.pace].setcard); emit(s, { k: "set", text: q.label }); return; }
+  if (q.set !== s.setNow) { endSkip(s); s.setNow = q.set; s.setLabel = q.label; s.phase = "setcard"; s.until = s.t + dur(s, PACE[s.cfg.pace].setcard); emit(s, { k: "set", text: q.label }); return; }
   openLot(data, s);
 }
 function openLot(data: SeasonData, s: GameState) {
@@ -117,7 +117,7 @@ function openLot(data: SeasonData, s: GameState) {
   const lot: Lot = { id: p.id, round: s.round, ask: p.b!, price: 0, leader: null, bids: [], openedAt: s.t, lastAt: s.t, deadline: 0, call: 0, passed: [], ceil: {}, plan: null };
   s.lot = lot; s.phase = "lot"; const two = brainOf(s) >= 2; const mk = two ? readRoom(data, s) : market(data, s);
   if (two) { s.mind!.n++; lot.why = {}; lot.aim = {}; }
-  for (const c of s.codes) { if (!canTake(data, s.teams[c]!, p) || maxBid(data, s.teams[c]!) < p.b!) lot.passed.push(c); else if (!isHuman(s, c)) { if (two) setMind(data, s, c, mk as Room); else lot.ceil[c] = botCeiling(data, s, c, p, mk); } }
+  for (const c of s.codes) { if (!canTake(data, s.teams[c]!, p) || maxBid(data, s.teams[c]!) < p.b! || (isHuman(s, c) && s.skipSet?.[c] === q.set)) lot.passed.push(c); else if (!isHuman(s, c)) { if (two) setMind(data, s, c, mk as Room); else lot.ceil[c] = botCeiling(data, s, c, p, mk); } }
   s.vLeft = Math.max(0, s.vLeft - expect(p));
   lot.deadline = s.t + dur(s, pc.open); s.until = lot.deadline;
   emit(s, { k: "open", pid: p.id, amt: p.b });
@@ -230,7 +230,7 @@ export function poolLeft(data: SeasonData, s: GameState): string[] {
   return out;
 }
 function startNominations(data: SeasonData, s: GameState) {
-  s.round++; s.phase = "nominate"; s.noms = {}; s.nomDone = []; s.lot = null; s.last = null;
+  endSkip(s); s.round++; s.phase = "nominate"; s.noms = {}; s.nomDone = []; s.lot = null; s.last = null;
   const hum = s.codes.some(c => isHuman(s, c) && s.teams[c]!.squad.length < data.maxSquad);
   s.until = s.t + Math.round((hum ? PACE[s.cfg.pace].nom : 2500) / s.speed); emit(s, { k: "nominate", text: String(s.round) });
 }
@@ -251,7 +251,7 @@ function closeNominations(data: SeasonData, s: GameState) {
 }
 /** Teams below the minimum are completed from the remaining pool at reserve price. */
 function finish(data: SeasonData, s: GameState) {
-  s.lot = null; s.rtm = null; const pool = poolLeft(data, s).map(i => data.players[i]).sort((a, b) => b.r - a.r || (a.id < b.id ? -1 : 1)); const used = new Set<string>();
+  endSkip(s); s.lot = null; s.rtm = null; const pool = poolLeft(data, s).map(i => data.players[i]).sort((a, b) => b.r - a.r || (a.id < b.id ? -1 : 1)); const used = new Set<string>();
   let guard = 0;
   for (let again = true; again && guard++ < 30;) {
     again = false;
@@ -264,6 +264,20 @@ function finish(data: SeasonData, s: GameState) {
   }
   s.phase = "done"; s.until = Infinity; emit(s, { k: "done" });
 }
+
+/** Changes the auction speed at `ts`, stretching or squeezing every timer still running. */
+function setSpeed(s: GameState, to: number, ts: number) {
+  const v = [1, 2, 4, FAST].includes(to) ? to : 1; if (v === s.speed) return false; const ratio = s.speed / v; const was = s.speed; s.speed = v;
+  const sq = (t: number) => t === Infinity ? t : Math.round(ts + Math.max(0, t - ts) * ratio);
+  const turn = s.cfg.rtmMs ? rtmTurn(s) : null; // a person's two minutes do not shrink at 2x or 4x
+  if (turn && isHuman(s, turn)) { if (was > 4 || v > 4) s.until = ts + rtmWait(s, turn); } else s.until = sq(s.until);
+  const l = s.lot; if (l) { l.deadline = sq(l.deadline); if (l.plan) l.plan.at = sq(l.plan.at); } if (s.rtm) { s.rtm.until = s.until; if (s.rtm.botAt != null) s.rtm.botAt = sq(s.rtm.botAt); }
+  return true;
+}
+/** True when every person at a table has skipped this set (or cannot buy any more), so it can run at full speed. */
+function allSkipping(data: SeasonData, s: GameState) { const hum = s.codes.filter(c => isHuman(s, c)); return hum.length > 0 && hum.some(c => s.skipSet?.[c] === s.setNow) && hum.every(c => s.skipSet?.[c] === s.setNow || s.teams[c]!.squad.length >= data.maxSquad); }
+/** A set has ended: everyone is back in, at the speed they had before. */
+function endSkip(s: GameState) { if (!s.skipSet) return; s.skipSet = undefined; if (s.skipFrom != null) { const v = s.skipFrom; s.skipFrom = undefined; setSpeed(s, v, s.t); } }
 
 /** Runs everything that should have happened by `now`. */
 export function advance(data: SeasonData, s: GameState, now: number): void {
@@ -326,13 +340,18 @@ export function apply(data: SeasonData, s: GameState, a: Action, ts: number): bo
     }
     case "pause": if (s.paused || s.phase === "done") return false; s.paused = true; s.pausedAt = ts; emit(s, { k: "pause" }); return true;
     case "resume": if (!s.paused) return false; shift(s, ts - s.pausedAt); s.paused = false; s.t = ts; emit(s, { k: "resume" }); return true;
-    case "speed": {
-      const v = [1, 2, 4, FAST].includes(a.v) ? a.v : 1; if (v === s.speed) return false; const ratio = s.speed / v; const was = s.speed; s.speed = v;
-      const sq = (t: number) => t === Infinity ? t : Math.round(ts + Math.max(0, t - ts) * ratio);
-      const turn = s.cfg.rtmMs ? rtmTurn(s) : null; // a person's two minutes do not shrink at 2x or 4x
-      if (turn && isHuman(s, turn)) { if (was > 4 || v > 4) s.until = ts + rtmWait(s, turn); } else s.until = sq(s.until);
-      const l = s.lot; if (l) { l.deadline = sq(l.deadline); if (l.plan) l.plan.at = sq(l.plan.at); } if (s.rtm) { s.rtm.until = s.until; if (s.rtm.botAt != null) s.rtm.botAt = sq(s.rtm.botAt); }
-      return true;
+    case "speed": { const ok = setSpeed(s, a.v, ts); if (ok && s.skipFrom != null) s.skipFrom = undefined; return ok; }
+    case "passSet": { // skip the rest of this set: leave every player in it, and run it at full speed once every person has
+      if (!s.teams[a.team] || !isHuman(s, a.team) || s.phase === "nominate" || s.phase === "done" || s.setNow < 0) return false;
+      if (a.on) {
+        if (s.skipSet?.[a.team] === s.setNow) return false; s.skipSet = { ...s.skipSet, [a.team]: s.setNow };
+        const l = s.lot; if (l && s.phase === "lot" && l.leader !== a.team && !l.passed.includes(a.team)) { l.passed.push(a.team); startRush(data, s); quickCall(s); }
+        if (s.skipFrom == null && allSkipping(data, s)) { s.skipFrom = s.speed; setSpeed(s, FAST, ts); }
+      } else {
+        if (s.skipSet?.[a.team] == null) return false; const next = { ...s.skipSet }; delete next[a.team]; s.skipSet = Object.keys(next).length ? next : undefined;
+        if (s.skipFrom != null) { const v = s.skipFrom; s.skipFrom = undefined; setSpeed(s, v, ts); }
+      }
+      emit(s, { k: "skipSet", team: a.team, text: a.on ? "on" : "off" }); return true;
     }
     case "skipbreak": if (["intro", "setcard", "result"].includes(s.phase)) { s.until = ts; return true; } return false;
     case "seat": {

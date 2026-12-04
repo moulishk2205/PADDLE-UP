@@ -10,7 +10,7 @@ export function allow(key: string, rate: number, burst: number) {
   const now = Date.now(); let b = buckets.get(key); if (!b) { if (buckets.size > 5000) buckets.clear(); b = { n: burst, t: now }; buckets.set(key, b); }
   b.n = Math.min(burst, b.n + (now - b.t) / 1000 * rate); b.t = now; if (b.n < 1) return false; b.n--; return true;
 }
-const KINDS = new Set(["join", "leave", "kick", "pick", "setup", "start", "chat", "react", "again", "handover", "bid", "pass", "rtm", "nom", "pause", "resume", "speed", "skipbreak"]);
+const KINDS = new Set(["join", "leave", "kick", "pick", "setup", "start", "chat", "react", "again", "handover", "bid", "pass", "rtm", "nom", "pause", "resume", "speed", "skipbreak", "passSet", "ready", "go", "nudge"]);
 export function okAction(a: unknown): a is RoomAction {
   if (!a || typeof a !== "object") return false; const k = (a as { k?: unknown }).k; return typeof k === "string" && KINDS.has(k) && JSON.stringify(a).length < 1200;
 }

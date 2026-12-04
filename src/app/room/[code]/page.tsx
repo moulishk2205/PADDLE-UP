@@ -7,6 +7,7 @@ import type { Code } from "@/engine/types";
 import { BRAIN } from "@/engine/brain";
 import GameScreen from "@/ui/GameScreen";
 import Lobby from "@/ui/Lobby";
+import Review from "@/ui/Review";
 import Link from "next/link";
 const Msg = ({ title, body }: { title: string; body: string }) => <main className="msg"><div className="msg-card"><h1>{title}</h1><p>{body}</p><Link className="cta" href="/">Back to the start</Link></div></main>;
 export default function Page({ params }: { params: Promise<{ code: string }> }) {
@@ -23,5 +24,5 @@ export default function Page({ params }: { params: Promise<{ code: string }> }) 
   if (!t.room?.host) return <main className="msg"><p className="wait">Opening room {code.toUpperCase()}</p></main>;
   if (!joined) return <main className="msg"><form className="msg-card" onSubmit={e => { e.preventDefault(); const n = name.trim(); if (!n) return; myName.set(n); sound.unlock(); setAsked(true); t.act({ k: "join", name: n }); }}><h1>Join room {t.code}</h1><p>{t.room.members.find(m => m.pid === t.room!.host)?.name ?? "A friend"} is hosting an IPL {t.room.setup.season} auction.</p><label>Your name<input autoFocus value={name} maxLength={18} onChange={e => setName(e.target.value)} placeholder="What friends call you" /></label><button className="cta" disabled={!name.trim() || asked}>{asked ? "Joining" : "Join room"}</button></form></main>;
   const old = t.stale || (t.game?.cfg.brain ?? 1) > BRAIN; // this tab is older than the room: its copy of the auction would drift
-  return <>{t.game ? <GameScreen key={t.game.cfg.seed} table={t} onAgain={() => t.act({ k: "again" })} /> : <Lobby table={t} />}{old ? <div className="netnote stale" role="alert">Paddle Up has been updated. Refresh to stay in step with your friends. <button onClick={() => location.reload()}>Refresh</button></div> : (note || t.link === "lost") && <div className="netnote" role="status">{note || "Connection lost. Reconnecting."}</div>}</>;
+  return <>{t.game ? <GameScreen key={t.game.cfg.seed} table={t} onAgain={() => t.act({ k: "again" })} /> : t.room.review ? <Review table={t} /> : <Lobby table={t} />}{old ? <div className="netnote stale" role="alert">Paddle Up has been updated. Refresh to stay in step with your friends. <button onClick={() => location.reload()}>Refresh</button></div> : (note || t.link === "lost") && <div className="netnote" role="status">{note || "Connection lost. Reconnecting."}</div>}</>;
 }

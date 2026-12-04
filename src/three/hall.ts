@@ -16,7 +16,10 @@ import { Auctioneer, DECK, FRONT, buildRoom, type Room } from "./stage";
 export type { Wall, Board };
 export interface Insets { l: number; r: number; t: number; b: number }
 interface Seat { code: Code; arm: THREE.Group | null; pad: THREE.Group | null; spin: number; lift: Spring; glow: THREE.Sprite | null; pos: THREE.Vector3; base: number; people: number[]; leader: boolean }
-interface Shot { from: number; to: number; kind: "table" | "stage" | "crane" | "intro" | "close"; code?: Code; ease?: number }
+interface Shot { from: number; to: number; kind: "table" | "stage" | "crane" | "intro" | "close" | "cine"; code?: Code; ease?: number }
+/** The opening film, as fractions of its length: over the dais, two tables, the press, the auctioneer, then down to your chair. */
+const CINE = [0, .28, .385, .49, .66, .81, 1];
+const lerp3 = (a: readonly number[], b: readonly number[], k: number) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k] as const;
 const STAGE_EYE = new THREE.Vector3(0, 2.4, FRONT - 1.6);
 const smooth = (k: number) => k * k * (3 - 2 * k);
 
@@ -92,9 +95,38 @@ export class Hall {
   setBoard(b: Board) { this.sc.setBoard(b); }
   /** Turns the sweeping camera shots on or off. Off keeps you in your chair. */
   setCuts(on: boolean) { this.cutsOn = on; if (!on) this.shot = null; }
-  private go(s: Omit<Shot, "from" | "to">, wait: number, len: number) { if (this.calm || this.orbit || !this.cutsOn) return; const t = this.clock.elapsedTime; this.shot = { ...s, from: t + wait, to: t + wait + len }; }
-  /** Flies in from the back of the hall to your chair. */
-  intro() { this.go({ kind: "intro", ease: 1 }, 0, 4.6); }
+  private go(s: Omit<Shot, "from" | "to">, wait: number, len: number) { if (this.calm || this.orbit || !this.cutsOn || (s.kind !== "cine" && this.looking)) return false; const t = this.clock.elapsedTime; this.shot = { ...s, from: t + wait, to: t + wait + len }; return true; }
+  /** The opening. With time for it, a short film of the hall; otherwise a fly-in from the back to your chair. Returns its length in seconds, or 0. */
+  intro(ms = 4600) { this.step_ = -1; if (ms >= 7000) { const len = Math.min(8.8, ms / 1000 - .25); return this.go({ kind: "cine", ease: 1 }, 0, len) ? len : 0; } return this.go({ kind: "intro", ease: 1 }, 0, 4.6) ? 4.6 : 0; }
+  /** Cuts the opening short. */
+  endIntro() { if (this.shot?.kind === "cine" || this.shot?.kind === "intro") { this.shot = null; this.cineDone(); } }
+  /* ---------- looking around from your chair ---------- */
+  private yaw = new Spring(0, 0, 36, 11); private pitch = new Spring(0, 0, 36, 11); private away = false;
+  /** Told when you start or stop looking away from the stage. */
+  onLook: ((away: boolean) => void) | null = null;
+  get looking() { return Math.abs(this.yaw.to) > .03 || Math.abs(this.pitch.to) > .03; }
+  /** Turns your head by a drag of dx, dy pixels (or a key press). */
+  turn(dx: number, dy: number) { if (this.orbit) return; this.yaw.to = THREE.MathUtils.clamp(this.yaw.to - dx * .0042, -1.2, 1.2); this.pitch.to = THREE.MathUtils.clamp(this.pitch.to - dy * .0032, -.42, .5); if (this.shot && this.shot.kind !== "cine" && this.shot.kind !== "intro") this.shot = null; this.tellLook(); }
+  /** Back to facing the stage. */
+  faceStage() { this.yaw.to = 0; this.pitch.to = 0; this.tellLook(); }
+  private tellLook() { const a = this.looking; if (a !== this.away) { this.away = a; this.onLook?.(a); } }
+  private step_ = -1;
+  private cineDone() { for (const x of this.seats.values()) if (!x.leader) x.lift.to = -1.2; this.man.gavel.to = 0; this.step_ = -1; }
+  /** One frame of the opening film. */
+  private cine(t: number, c: Shot, base: { px: number; py: number; pz: number; lx: number; ly: number; lz: number; fov: number }): boolean {
+    const f = (t - c.from) / (c.to - c.from); let i = 0; while (i < CINE.length - 2 && f >= CINE[i + 1]) i++; const u = (f - CINE[i]) / (CINE[i + 1] - CINE[i]), e = smooth(Math.min(1, Math.max(0, u))); const cam = this.cam, narrow = cam.aspect < 1.15;
+    const tables = [...this.seats.values()].filter(x => x.arm); const pick = i === 1 ? tables[1] ?? tables[0] : tables[tables.length - 2] ?? tables[0];
+    if (i !== this.step_) { // things that happen once as each shot starts
+      if (this.step_ === 1 || this.step_ === 2) for (const x of tables) x.lift.to = -1.2;
+      if ((i === 1 || i === 2) && pick) pick.lift.to = .15; if (i === 3) this.flashUntil = t + 1.6; if (i === 4) this.man.gavel.to = .4; if (i === 5) this.man.gavel.to = 0; this.step_ = i;
+    }
+    if (i === 0) { const [x, y, z] = lerp3([1.7, 4.3, FRONT - 3.3], [0, 9.3, -6.2], e), [a, b, d] = lerp3([0, 1.6, -4], [0, .3, 1.8], e); cam.position.set(x, y, z); cam.lookAt(a, b, d); cam.fov = (narrow ? 66 : 50) + e * 6; }
+    else if ((i === 1 || i === 2) && pick) { this.shotFrom(pick, (narrow ? 5.4 : 4) - e * .5, e, cam); cam.fov = narrow ? 46 : 34; }
+    else if (i === 3) { const [x, y, z] = lerp3([-5.2, 2.3, -3.2], [-6.5, 2.7, -5.4], e), [a, b, d] = lerp3([-14.5, 2.1, -12.5], [-13.5, 2.5, -8.5], e); cam.position.set(x, y, z); cam.lookAt(a, b, d); cam.fov = narrow ? 58 : 42; }
+    else if (i === 4) { const [x, y, z] = lerp3([1.4, 2.75, FRONT + 3.6], [.55, 2.8, FRONT + 2.3], e); cam.position.set(x, y, z); cam.lookAt(0, 2.72, FRONT - 1.5); cam.fov = narrow ? 40 : 28; }
+    else { const w = 1 - e; cam.position.set(base.px + Math.sin(w * 2.1) * -7 * w, base.py + w * 5.2, base.pz + w * 9); cam.lookAt(base.lx, base.ly + w * 1.6, base.lz); cam.fov = base.fov + w * 6; if (e > .97) this.cineDone(); return e > .72; }
+    return false;
+  }
   /** A slow sweep over the tables when a new set is announced. */
   crane() { if (!this.shot || this.clock.elapsedTime > this.shot.to) this.go({ kind: "crane", ease: 1 }, 0, 4); }
   /** Puts a light on each side of a bidding war. */
@@ -137,8 +169,14 @@ export class Hall {
     if (this.orbit) { px = calm ? 2 : Math.sin(t * .09) * 3; py = 3.6 + (calm ? 0 : Math.sin(t * .13) * .5); pz = 7.4 + (calm ? 0 : Math.cos(t * .09) * 1.2); }
     let fov = (this.orbit ? (a < 1.15 ? 56 : 46) : narrow ? THREE.MathUtils.clamp(50 / Math.pow(a, .5), 44, 70) : THREE.MathUtils.clamp(62 / Math.pow(a, .62), 38, 52)) + this.look.fov.step(dt); this.shake = Math.max(0, this.shake - dt * 2.6); if (!calm && this.shake > 0) { px += (Math.random() - .5) * this.shake * .09; py += (Math.random() - .5) * this.shake * .09; }
     const c = this.shot, on = !!c && t > c.from && t < c.to; let desk = true;
+    if (c && !on && c.kind === "cine" && t >= c.to && this.step_ >= 0) this.cineDone();
+    if (c && on && c.kind === "cine") { const show = this.cine(t, c, { px, py, pz, lx, ly, lz, fov }); if (this.mine) { const d = 4.1, g = this.mine.desk; g.visible = show; g.position.set(px, py - d * Math.tan(Math.atan2(py - ly, pz - lz) + THREE.MathUtils.degToRad(fov / 2) * .76), pz - d); } this.cam.updateProjectionMatrix(); return; }
     if (c && on && c.ease) { const k = smooth((t - c.from) / (c.to - c.from)); if (c.kind === "intro") { const w = 1 - k; px += Math.sin(w * 2.1) * -7 * w; py += w * 5.2; pz += w * 9; ly += w * 1.6; fov += w * 6; desk = k > .72; } else { const w = Math.sin(Math.PI * (t - c.from) / (c.to - c.from)); const e = smooth(Math.min(1, w * 1.25)); px += Math.cos(k * Math.PI) * 5.5 * e; py += 2 * e; pz -= 4.2 * e; lx -= Math.cos(k * Math.PI) * 1.6 * e; ly += 1.1 * e; fov -= 2 * e; desk = e < .04; } }
-    this.cam.fov = fov; this.cam.position.set(px, py, pz); this.cam.lookAt(lx, ly, lz); if (this.mine) { const d = 4.1, g = this.mine.desk; g.visible = desk; g.position.set(px, py - d * Math.tan(Math.atan2(py - ly, pz - lz) + THREE.MathUtils.degToRad(this.cam.fov / 2) * .76), pz - d); }
+    this.cam.fov = fov; this.cam.position.set(px, py, pz); if (this.mine) { const d = 4.1, g = this.mine.desk; g.visible = desk; g.position.set(px, py - d * Math.tan(Math.atan2(py - ly, pz - lz) + THREE.MathUtils.degToRad(this.cam.fov / 2) * .76), pz - d); }
+    const yw = this.yaw.step(dt), pt = this.pitch.step(dt); if (Math.abs(yw) > 1e-4 || Math.abs(pt) > 1e-4) { // your head turns; the desk in front of you stays where it is
+      const dx = lx - px, dy = ly - py, dz = lz - pz, h = Math.hypot(dx, dz), ya = Math.atan2(dx, dz) + yw, pa = THREE.MathUtils.clamp(Math.atan2(dy, h) + pt, -1.2, 1.2), r = Math.hypot(h, dy);
+      lx = px + Math.sin(ya) * Math.cos(pa) * r; ly = py + Math.sin(pa) * r; lz = pz + Math.cos(ya) * Math.cos(pa) * r; }
+    this.cam.lookAt(lx, ly, lz);
     if (c && on && !c.ease) { const k = (t - c.from) / (c.to - c.from); if (this.mine) this.mine.desk.visible = false; const s = c.code && this.seats.get(c.code); if (c.kind === "table" && s) { this.shotFrom(s, (narrow ? 7 : 5.4) - k * .6, k, this.cam); this.cam.fov = 44; } else { this.cam.position.set(2.4 - k * 1.5, 2.5 + k * .25, -6 - k * 1.7); this.cam.lookAt(0, 4.2, -20); this.cam.fov = narrow ? 64 : 48; } }
     this.cam.updateProjectionMatrix();
   }

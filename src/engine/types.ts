@@ -32,6 +32,8 @@ export interface GameConfig {
   rtmMs?: number;
   /** Which bot brain the game uses. Missing means the first one, so older rooms and saves replay exactly as they were played. */
   brain?: number;
+  /** Length of the opening cinematic before the first set, in ms. Missing means the old 5.2 seconds. */
+  introMs?: number;
 }
 export interface Bought { id: string; price: number | null; how: "kept" | "bid" | "rtm" | "desk" }
 export interface TeamState { code: Code; purse: number; squad: Bought[]; os: number; rtm: number; keptC: number; keptU: number }
@@ -53,7 +55,7 @@ export interface Mind { plan: Partial<Record<Code, Plan>>; lost: Loss[]; n: numb
 export interface RtmState { team: Code; buyer: Code; price: number; stage: "ask" | "raise" | "match"; until: number; finalPrice: number; botAt: number | null; botSays: number | null }
 export type Phase = "intro" | "setcard" | "lot" | "rtm" | "result" | "nominate" | "done";
 export interface Result { s: "sold" | "unsold"; team?: Code; price?: number; how?: "bid" | "rtm" | "desk"; under?: Code; round: number; bids: number; why?: string }
-export interface GameEvent { id: number; t: number; k: "start" | "set" | "open" | "bid" | "sold" | "unsold" | "rtmAsk" | "rtmRaise" | "rtmMatch" | "rtmNo" | "rtmYes" | "nominate" | "round" | "pause" | "resume" | "seat" | "done" | "full"; team?: Code; amt?: number; pid?: string; text?: string; jump?: boolean }
+export interface GameEvent { id: number; t: number; k: "start" | "set" | "open" | "bid" | "sold" | "unsold" | "rtmAsk" | "rtmRaise" | "rtmMatch" | "rtmNo" | "rtmYes" | "nominate" | "round" | "pause" | "resume" | "seat" | "done" | "full" | "skipSet"; team?: Code; amt?: number; pid?: string; text?: string; jump?: boolean }
 export interface GameState {
   cfg: GameConfig; t: number; phase: Phase; until: number; paused: boolean; pausedAt: number; speed: number; rng: number;
   teams: Partial<Record<Code, TeamState>>; codes: Code[];
@@ -63,6 +65,10 @@ export interface GameState {
   ev: GameEvent[]; evId: number; vLeft: number; vStart: number; purseStart: number;
   /** Brain 2 only: each table's plan and the fights it has lost. */
   mind?: Mind;
+  /** Tables that chose to skip the rest of a set: the set number they are skipping. */
+  skipSet?: Partial<Record<Code, number>>;
+  /** The speed to go back to once a set skipped by every person is over. */
+  skipFrom?: number;
 }
 export type Action =
   | { k: "bid"; team: Code; lot: string; amt: number }
@@ -70,4 +76,5 @@ export type Action =
   | { k: "rtm"; team: Code; lot: string; yes: boolean; amt?: number }
   | { k: "nom"; team: Code; ids: string[]; done?: boolean }
   | { k: "pause" } | { k: "resume" } | { k: "speed"; v: number } | { k: "skipbreak" }
+  | { k: "passSet"; team: Code; on: boolean }
   | { k: "seat"; team: Code; seat: Seat };

@@ -23,26 +23,30 @@ export const loadSolo = (): SoloSave | null => { try { return JSON.parse(store.g
 export const clearSolo = () => store.del(SAVE);
 export class SoloTable extends Base implements Table {
   readonly mode = "solo" as const; game: GameState | null = null; isHost = true; room = null; pid = "solo"; code = ""; link = "live" as const; me: Code; private log: SoloSave["log"] = []; private vt = 0; private last = 0; private cfg: GameConfig; private saved = 0; private dead = false; private hunt: Set<string> | null = null;
-  constructor(cfg: GameConfig, me: Code, resume?: SoloSave) { super(); this.cfg = cfg; this.me = me; void this.boot(resume); }
+  /** A new game waits on the squad review: the clock does not start until you enter the hall. */
+  reviewing: boolean;
+  constructor(cfg: GameConfig, me: Code, resume?: SoloSave) { super(); this.cfg = cfg; this.me = me; this.reviewing = !resume; void this.boot(resume); }
+  /** Leaves the squad review and starts the auction clock. */
+  enter() { if (!this.reviewing) return; this.reviewing = false; this.last = performance.now(); this.bump(); }
   private async boot(resume?: SoloSave) {
     const d = await loadSeason(this.cfg.season); if (this.dead) return; this.data = d; this.game = createGame(d, structuredClone(this.cfg), 0);
     if (resume) { for (const e of resume.log) apply(d, this.game, e.a, e.ts); advance(d, this.game, resume.t); this.log = resume.log; this.vt = resume.t; if (!this.game.paused && this.game.phase !== "done") { this.push({ k: "pause" }); } }
     this.last = performance.now(); this.raf = setInterval(this.tick, 33); this.bump();
   }
   private tick = () => {
-    const n = performance.now(); const gap = n - this.last; this.last = n; if (document.hidden || !this.game || !this.data) return; // a hidden tab stops the clock
+    const n = performance.now(); const gap = n - this.last; this.last = n; if (document.hidden || !this.game || !this.data || this.reviewing) return; // a hidden tab stops the clock
     const to = this.vt + Math.min(gap, 250);
     if (this.hunt) { // a whole sale can fit inside one tick at this speed, so look after every millisecond
       while (this.hunt && this.vt < to) { this.vt = Math.min(to, Math.floor(this.vt) + 1); advance(this.data, this.game, Math.floor(this.vt)); if (this.game.phase === "lot" && this.game.lot && this.hunt.has(this.game.lot.id)) { this.hunt = null; this.push({ k: "speed", v: 1 }); } else if (this.game.phase === "done") this.hunt = null; }
     } else { this.vt = to; advance(this.data, this.game, Math.floor(this.vt)); } this.check(this.game); if (n - this.saved > 4000) { this.saved = n; this.save(); }
   };
-  private save() { if (this.game?.phase === "done" && this.log.length === 0) return; store.set(SAVE, JSON.stringify({ cfg: this.cfg, me: this.me, log: this.log, t: Math.floor(this.vt) } satisfies SoloSave)); }
+  private save() { if (this.reviewing || (this.game?.phase === "done" && this.log.length === 0)) return; store.set(SAVE, JSON.stringify({ cfg: this.cfg, me: this.me, log: this.log, t: Math.floor(this.vt) } satisfies SoloSave)); }
   now() { return Math.floor(this.vt + Math.min(250, Math.max(0, performance.now() - this.last))); }
   private push(a: Action) { if (!this.game || !this.data) return; const ts = Math.max(Math.floor(this.vt), this.log.at(-1)?.ts ?? 0); this.log.push({ ts, a }); apply(this.data, this.game, a, ts); this.check(this.game); }
   act(a: Action | RoomAction) { this.push(a as Action); this.save(); }
   /** Runs fast until one of these players comes up. */
   skipTo(ids: Set<string>) { this.hunt = ids; this.push({ k: "speed", v: FAST }); }
-  stopSkip() { this.hunt = null; this.push({ k: "speed", v: 1 }); }
+  stopSkip() { this.hunt = null; if (this.game?.skipSet?.[this.me] != null) this.push({ k: "passSet", team: this.me, on: false }); if (this.game && this.game.speed !== 1) this.push({ k: "speed", v: 1 }); }
   get skipping() { return !!this.hunt; }
   stop() { if (this.dead) return; this.dead = true; if (this.raf) clearInterval(this.raf); this.raf = 0; if (!this.game) return; if (this.game && this.game.phase !== "done") this.save(); else clearSolo(); }
 }
@@ -72,7 +76,7 @@ export class RoomTable extends Base implements Table {
   private take(es: Entry[]) { for (const e of es) if (e.seq > this.seqIn) this.held.set(e.seq, e); let moved = false; for (let e = this.held.get(this.seqIn + 1); e; e = this.held.get(this.seqIn + 1)) { this.held.delete(e.seq); this.seqIn = e.seq; this.queue.push(e); moved = true; } if (!moved && this.held.size) void this.catchUp(); if (moved) void this.work(); }
   private async work() {
     if (this.working) return; this.working = true;
-    try { while (this.queue.length) { const e = this.queue.shift()!; const y = e.a.k === "start" ? this.conf.setup.season : this.conf.game?.cfg.season; if (y && !peekSeason(y)) await loadSeason(y); reduce(this.conf, e, peekSeason); if (e.ts > Date.now() + this.offset + 30) this.offset = Math.max(this.offset, e.ts - Date.now()); } }
+    try { while (this.queue.length) { const e = this.queue.shift()!; const y = e.a.k === "start" || this.conf.review ? this.conf.setup.season : this.conf.game?.cfg.season; if (y && !peekSeason(y)) await loadSeason(y); reduce(this.conf, e, peekSeason); if (e.ts > Date.now() + this.offset + 30) this.offset = Math.max(this.offset, e.ts - Date.now()); } }
     finally { this.working = false; }
     const y = this.conf.game?.cfg.season ?? this.conf.setup.season; this.data = peekSeason(y); if (!this.data) loadSeason(y).then(d => { this.data = d; this.bump(); }).catch(() => {});
     this.view = structuredClone(this.conf); advanceRoom(this.view, peekSeason, this.now()); if (this.view.kicked.includes(this.pid)) this.link = "kicked"; this.bump();
