@@ -1,11 +1,13 @@
 import * as THREE from "three";
-import { at, ball, box, join, limb, weld, type V3 } from "./kit";
+import { at, ball, bar, box, join, limb, rounded, weld, type V3 } from "./kit";
+import { chromeMat, leatherMat } from "./surface";
 
 /** pose: 0 both hands on the table, 1 hand on chin, 2 arms folded, 3 right arm free for a paddle. hair: 0 short, 1 side part, 2 long, 3 cap, 4 none */
-export interface Person { x: number; y: number; z: number; ry: number; pose: 0 | 1 | 2 | 3; cloth: string; front: string; skin: string; hair: string; kind: 0 | 1 | 2 | 3 | 4; beard: boolean; ph: number; s: number; seat?: string }
+export interface Person { x: number; y: number; z: number; ry: number; pose: 0 | 1 | 2 | 3; cloth: string; front: string; skin: string; hair: string; kind: 0 | 1 | 2 | 3 | 4; beard: boolean; ph: number; s: number; seat?: string; chair?: 0 | 1 | 2 }
+/** chair: 0 an office chair (team tables, officials), 1 a banquet chair (ballroom guests), 2 none (arena seats are built with the stands). */
 export const SKIN = ["#8a5738", "#a56d48", "#bb8259", "#70432a", "#c99a72", "#966040"];
 export const HAIR = ["#14100e", "#1d1613", "#0e0c0b", "#2c211b", "#5d5955"];
-export const HEAD_Y = 1.3, HEAD_K = 1.2;
+export const HEAD_Y = 1.29, HEAD_K = 1.08;
 
 const TORSO: [number, number][] = [[.16, .46], [.168, .56], [.16, .68], [.178, .84], [.186, .96], [.16, 1.04], [.085, 1.1], [.058, 1.12]];
 const SX = 1.2, SZ = .74;
@@ -39,8 +41,21 @@ const ARMS: { l: [V3, V3]; r: [V3, V3] | null }[] = [
 ];
 export const bodyGeo = (pose: number, seg = 8) => { const a = ARMS[pose]; const arm = (s: V3, [e, w]: [V3, V3]) => [limb(s, e, .068, seg), limb(e, w, .054, seg)]; return join(torso(seg * 2), ball(.092, [SH[0] - .02, SH[1] - .01, 0], [1, .9, .9], 10), ball(.092, [-SH[0] + .02, SH[1] - .01, 0], [1, .9, .9], 10), ...arm(SH, a.l), ...(a.r ? arm(mir(SH), a.r) : []), limb([.1, .5, .05], [.12, .53, .42], .085, seg), limb([-.1, .5, .05], [-.12, .53, .42], .085, seg)); };
 export const handGeo = (pose: number) => { const a = ARMS[pose]; return join(ball(.048, a.l[1], [1, .75, 1.15], 10), ...(a.r ? [ball(.048, a.r[1], [1, .8, 1.1], 10)] : [])); };
-/** A chair under a fitted cloth, as at every team table. */
-export const chairGeo = () => join(box(.5, .46, .5, [0, .23, 0]), box(.48, .07, .5, [0, .48, 0]), at(new THREE.CapsuleGeometry(.24, .34, 4, 14), [0, .82, -.27], [.06, 0, 0], [1, 1, .2]));
+/** A high-backed office chair, as at every team table: padded seat, back and arms over a five-star base. */
+export const officeChair = (): [THREE.BufferGeometry, THREE.BufferGeometry] => {
+  const back = rounded(.46, .66, .08, .1); back.rotateX(-.1); back.translate(0, .86, -.28);
+  const soft = join(at(rounded(.5, .48, .1, .07), [0, .41, .01], [-Math.PI / 2, 0, 0]), back, box(.07, .035, .3, [.28, .64, .02]), box(.07, .035, .3, [-.28, .64, .02]));
+  const legs: THREE.BufferGeometry[] = []; for (let i = 0; i < 5; i++) { const a = i * Math.PI * .4 + .3, x = Math.sin(a) * .3, z = Math.cos(a) * .3; legs.push(bar([0, .1, 0], [x, .055, z], .045, .035), ball(.03, [x, .03, z], [1, 1, 1], 6)); }
+  const frame = join(...legs, at(new THREE.CylinderGeometry(.024, .03, .26, 10), [0, .23, 0]), box(.3, .03, .3, [0, .345, 0]), bar([.28, .36, -.06], [.28, .62, 0], .03), bar([-.28, .36, -.06], [-.28, .62, 0], .03), bar([0, .37, -.18], [0, .6, -.3], .05, .03));
+  return [soft, frame];
+};
+/** A gilt banquet chair with a padded seat, as in a hotel ballroom. */
+export const banquetChair = (): [THREE.BufferGeometry, THREE.BufferGeometry] => {
+  const soft = at(rounded(.42, .4, .06, .05), [0, .47, 0], [-Math.PI / 2, 0, 0]); const f: THREE.BufferGeometry[] = [];
+  for (const x of [-.19, .19]) { for (const z of [-.18, .18]) f.push(bar([x, 0, z], [x, .45, z], .028)); f.push(bar([x, .45, -.18], [x * 1.04, .98, -.25], .028), bar([x, .16, -.18], [x, .16, .18], .016)); }
+  for (const y of [.6, .72, .84, .97]) f.push(bar([-.19, y, -.21 - (y - .45) * .07], [.19, y, -.21 - (y - .45) * .07], y > .9 ? .03 : .016));
+  return [soft, join(...f)];
+};
 
 export class People {
   list: Person[] = []; private yaw: number[] = []; private pitch: number[] = [];
@@ -52,7 +67,7 @@ export class People {
     this.head = inst(skinHead(low ? 14 : 22), .58, all, p => p.skin); this.face = inst(faceGeo(), .5, all, () => "#1b1411"); this.front = inst(shirtFront(), .8, all, p => p.front);
     for (const k of [0, 1, 2, 3] as const) { const ids = all.filter(i => this.list[i].kind === k); if (ids.length) this.hair.push({ ids, m: inst(hairGeo(k), .8, ids, p => p.hair) }); }
     const b = all.filter(i => this.list[i].beard); if (b.length) this.hair.push({ ids: b, m: inst(beardGeo(), .9, b, p => p.kind === 3 ? "#1a1411" : p.hair) });
-    const ch = new THREE.InstancedMesh(chairGeo(), new THREE.MeshStandardMaterial({ color: "#fff", roughness: .9 }), N); const c = new THREE.Color(); this.list.forEach((p, i) => { this.o.position.set(p.x, p.y, p.z); this.o.rotation.set(0, p.ry, 0); this.o.scale.setScalar(1); this.o.updateMatrix(); ch.setMatrixAt(i, this.o.matrix); ch.setColorAt(i, c.set(p.seat ?? "#151a20")); }); ch.frustumCulled = false; scene.add(ch);
+    const c = new THREE.Color(); for (const kind of [0, 1] as const) { const ids = all.filter(i => (this.list[i].chair ?? 0) === kind); if (!ids.length) continue; const [soft, frame] = kind ? banquetChair() : officeChair(); const pad = new THREE.InstancedMesh(soft, leatherMat(low), ids.length), steel = new THREE.InstancedMesh(frame, kind ? new THREE.MeshStandardMaterial({ color: "#c9a560", roughness: .32, metalness: .85 }) : chromeMat(), ids.length); ids.forEach((id, i) => { const p = this.list[id]; this.o.position.set(p.x, p.y, p.z); this.o.rotation.set(0, p.ry, 0); this.o.scale.setScalar(1); this.o.updateMatrix(); pad.setMatrixAt(i, this.o.matrix); steel.setMatrixAt(i, this.o.matrix); pad.setColorAt(i, c.set(p.seat ?? "#151a20")); }); pad.frustumCulled = steel.frustumCulled = false; steel.userData.prop = true; scene.add(pad, steel); }
     this.update(0, 1, () => null, () => 0, () => false);
   }
   /** Everyone breathes, shifts, and looks at whatever has the room's attention. */

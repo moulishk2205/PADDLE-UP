@@ -4,6 +4,27 @@ An IPL auction game. Play against bots, or make a room and play with friends.
 
 ## What is new in version 1.2
 
+**A real playing XI.** After the auction, each team's best eleven is picked the way IPL teams pick one:
+
+- No more than 4 overseas players, and an Impact Player with 5 substitutes named. An overseas Impact Player only comes on when 3 or fewer overseas players start.
+- Five main bowlers with 4 overs each, plus a sixth option. The bowling plan splits the 20 overs into powerplay, middle and death.
+- A wicketkeeper, and batting deep enough to reach No. 8.
+- The eleven is the one that scores the most runs above an average side. The team sheet shows the batting order, who bowls which over, the Impact swap, the substitutes, and why each left-out player sits out.
+
+**Look before you bid.** Every game now opens on a squad review with no clock: your table, every team's squad and needs, and every player up for sale, set by set. In a room with friends, there is a chat and a list of who is ready. You can nudge a friend who is taking too long, and the host can start without them.
+
+**In the hall.**
+
+- A 9-second opening film: a crane shot from over the auctioneer's shoulder across every table, close-ups of two tables raising paddles, the press pit, the auctioneer, then down to your chair. Skip it any time.
+- Drag the hall to look around, or use the arrow keys. Press C or tap "Face the stage" to turn back.
+- "Hall view" (or H) hides the side panels, so you see the room and the lot card only.
+- Chat with friends during the auction from the chat button.
+- Skip a whole set: your table passes on every player left in it. When everyone at the tables is skipping, the set runs at top speed.
+
+**A more real room.** Hotel carpet in the ballroom years and loop-pile carpet in the arenas, lacquered wood on the auctioneer's podium and the officials' desk, a polished stage with footlights, linen on the team tables with name cards and microphones, office chairs at the tables, gilt banquet chairs and chandeliers in the ballroom, shaped arena seats with aisle lights, photographers kneeling at the front of the stage, and a light film grain on the picture.
+
+Games and rooms started on the older version still replay exactly as they were played.
+
 **IPL 2027 is ready to play.** The 2027 season now uses the official auction list from 3 December 2026: 282 players in 39 sets, with each player's base price, IPL matches and 2026 team. The real auction is on 16 December, so there are no real prices to compare with yet. The list lives in `data/season-2027-auction-list.json`.
 
 The bots now think about the auction the way real teams do, and no two games go the same way.
@@ -61,5 +82,7 @@ Without Redis, playing against bots still works. Only rooms are switched off.
 ## Sources
 
 Auction pools, purses and squads come from the Markdown file in `data/`. Real sale results come from Wikipedia's IPL auction lists (CC BY-SA 4.0). Player ratings are our own opinion.
+
+How the playing XI is picked follows the IPL playing conditions and how teams use them: [Outlook India on the 2026 match rules](https://outlookindia.com/sports/cricket/ipl-2026-match-rules-playing-conditions-explained), [the overseas limit](https://possible11.com/blog/ipl-2026-overseas-players-rule-how-many-overseas-players-per-team/), [CricTracker on the Impact Player rule](https://www.crictracker.com/cricket-news/ipl-2026-franchise-captains-express-concerns-over-impact-player-rule/), [ESPN on how teams used it](https://www.espn.co.uk/cricket/story/_/id/39873553/which-ipl-team-made-best-use-impact-player-rule), [Wisden on picking bowlers over all-rounders](https://wisden.com/series/indian-premier-league-2023/cricket-news/explained-why-sunrisers-hyderabad-picked-bowlers-over-all-rounders-in-their-xi-v-lucknow-super-giants-despite-batting-first), [Sportskeeda on team balance](https://www.sportskeeda.com/cricket/balance-getting-it-right), and two papers on choosing T20 line-ups ([Swartz](https://www.sfu.ca/~tswartz/papers/lineups.pdf), [Journal of Sports Analytics](https://content.iospress.com/articles/journal-of-sports-analytics/jsa220638)).
 
 This is a fan-made game. It is not connected to the IPL, the BCCI or any franchise. Team names and logos belong to their owners.
