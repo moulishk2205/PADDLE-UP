@@ -1,0 +1,372 @@
+{
+  "season": 2027,
+  "pool_status": "published",
+  "initial_shortlist_count": 282,
+  "catalogue_count": 282,
+  "opening_pool_count": 282,
+  "source_note": "Official auction list dated 3 December 2026: 282 players in 39 sets. bowling, ipl_matches and previous_team (the 2026 team) are copied from the list.",
+  "sources": [{"title":"IPL 2027 auction list, 3 December 2026 (PDF)"}],
+  "supplemental_players": [],
+  "sets": [
+    {"set_no": 1, "players": [
+      {"id":"2027-001","list_no":1,"set_code":"BA1","name":"Bevon Jacobs","country":"New Zealand","role":"batter","category":"capped","base_price_lakh":200,"bowling":"Right-arm Medium Fast","ipl_matches":0},
+      {"id":"2027-002","list_no":2,"set_code":"BA1","name":"Daryl Mitchell","country":"New Zealand","role":"batter","category":"capped","base_price_lakh":200,"bowling":"Right-arm Medium Fast","ipl_matches":15},
+      {"id":"2027-003","list_no":3,"set_code":"BA1","name":"Jake Fraser-McGurk","country":"Australia","role":"batter","category":"capped","base_price_lakh":200,"bowling":null,"ipl_matches":15},
+      {"id":"2027-004","list_no":4,"set_code":"BA1","name":"Karun Nair","country":"India","association":"KSCA","role":"batter","category":"capped","base_price_lakh":75,"bowling":"Right-arm Off Spin","ipl_matches":86,"previous_team":"DC"},
+      {"id":"2027-005","list_no":5,"set_code":"BA1","name":"Pathum Nissanka","country":"Sri Lanka","role":"batter","category":"capped","base_price_lakh":75,"bowling":null,"ipl_matches":10,"previous_team":"DC"},
+      {"id":"2027-006","list_no":6,"set_code":"BA1","name":"Shimron Hetmyer","country":"West Indies","role":"batter","category":"capped","base_price_lakh":200,"bowling":null,"ipl_matches":94,"previous_team":"RR"},
+      {"id":"2027-007","list_no":7,"set_code":"BA1","name":"Sineth Jayawardena","country":"Sri Lanka","role":"batter","category":"capped","base_price_lakh":75,"bowling":"Right-arm Off Spin"}
+    ]},
+    {"set_no": 2, "players": [
+      {"id":"2027-008","list_no":8,"set_code":"AL1","name":"Ben Stokes","country":"England","role":"all-rounder","category":"capped","base_price_lakh":200,"bowling":"Right-arm Medium Fast","ipl_matches":45},
+      {"id":"2027-009","list_no":9,"set_code":"AL1","name":"Deepak Hooda","country":"India","association":"RCA","role":"all-rounder","category":"capped","base_price_lakh":75,"bowling":"Right-arm Off Spin","ipl_matches":125},
+      {"id":"2027-010","list_no":10,"set_code":"AL1","name":"Dian Forrester","country":"South Africa","role":"all-rounder","category":"capped","base_price_lakh":75,"bowling":"Right-arm Medium Fast","ipl_matches":0,"previous_team":"CSK"},
+      {"id":"2027-011","list_no":11,"set_code":"AL1","name":"Duan Jansen","country":"South Africa","role":"all-rounder","category":"capped","base_price_lakh":100,"bowling":"Left-arm Fast Medium","ipl_matches":1},
+      {"id":"2027-012","list_no":12,"set_code":"AL1","name":"Nathan Smith","country":"New Zealand","role":"all-rounder","category":"capped","base_price_lakh":100,"bowling":"Right-arm Fast Medium"},
+      {"id":"2027-013","list_no":13,"set_code":"AL1","name":"Rachin Ravindra","country":"New Zealand","role":"all-rounder","category":"capped","base_price_lakh":200,"bowling":"Left-arm Slow Orthodox","ipl_matches":18,"previous_team":"KKR"},
+      {"id":"2027-014","list_no":14,"set_code":"AL1","name":"Shamar Springer","country":"West Indies","role":"all-rounder","category":"capped","base_price_lakh":75,"bowling":"Right-arm Fast Medium"},
+      {"id":"2027-015","list_no":15,"set_code":"AL1","name":"Wanindu Hasaranga","country":"Sri Lanka","role":"all-rounder","category":"capped","base_price_lakh":200,"bowling":"Right-arm Leg Spin","ipl_matches":37,"previous_team":"LSG"}
+    ]},
+    {"set_no": 3, "players": [
+      {"id":"2027-016","list_no":16,"set_code":"WK1","name":"Connor Esterhuizen","country":"South Africa","role":"wicketkeeper","category":"capped","base_price_lakh":75,"bowling":null,"ipl_matches":0,"previous_team":"GT"},
+      {"id":"2027-017","list_no":17,"set_code":"WK1","name":"Kusal Mendis","country":"Sri Lanka","role":"wicketkeeper","category":"capped","base_price_lakh":100,"bowling":null,"ipl_matches":1},
+      {"id":"2027-018","list_no":18,"set_code":"WK1","name":"Rahul Tripathi","country":"India","association":"MACA","role":"wicketkeeper","category":"capped","base_price_lakh":75,"bowling":null,"ipl_matches":102,"previous_team":"KKR"},
+      {"id":"2027-019","list_no":19,"set_code":"WK1","name":"Shai Hope","country":"West Indies","role":"wicketkeeper","category":"capped","base_price_lakh":200,"bowling":null,"ipl_matches":9}
+    ]},
+    {"set_no": 4, "players": [
+      {"id":"2027-020","list_no":20,"set_code":"FA1","name":"Akash Deep","country":"India","association":"CAB","role":"bowler","category":"capped","base_price_lakh":100,"bowling":"Right-arm Fast","ipl_matches":14,"previous_team":"KKR"},
+      {"id":"2027-021","list_no":21,"set_code":"FA1","name":"Anrich Nortje","country":"South Africa","role":"bowler","category":"capped","base_price_lakh":200,"bowling":"Right-arm Fast","ipl_matches":49,"previous_team":"LSG"},
+      {"id":"2027-022","list_no":22,"set_code":"FA1","name":"Avesh Khan","country":"India","association":"MPCA","role":"bowler","category":"capped","base_price_lakh":200,"bowling":"Right-arm Fast","ipl_matches":83,"previous_team":"LSG"},
+      {"id":"2027-023","list_no":23,"set_code":"FA1","name":"Deepak Chahar","country":"India","association":"RCA","role":"bowler","category":"capped","base_price_lakh":200,"bowling":"Right-arm Fast","ipl_matches":103,"previous_team":"MI"},
+      {"id":"2027-024","list_no":24,"set_code":"FA1","name":"Jaydev Unadkat","country":"India","association":"SCA","role":"bowler","category":"capped","base_price_lakh":100,"bowling":"Left-arm Fast Medium","ipl_matches":116,"previous_team":"SRH"},
+      {"id":"2027-025","list_no":25,"set_code":"FA1","name":"Matheesha Pathirana","country":"Sri Lanka","role":"bowler","category":"capped","base_price_lakh":200,"bowling":"Right-arm Fast","ipl_matches":33,"previous_team":"KKR"},
+      {"id":"2027-026","list_no":26,"set_code":"FA1","name":"Trent Boult","country":"New Zealand","role":"bowler","category":"capped","base_price_lakh":200,"bowling":"Left-arm Fast","ipl_matches":125,"previous_team":"MI"},
+      {"id":"2027-027","list_no":27,"set_code":"FA1","name":"Tushar Deshpande","country":"India","association":"MCA","role":"bowler","category":"capped","base_price_lakh":100,"bowling":"Right-arm Fast","ipl_matches":53,"previous_team":"RR"}
+    ]},
+    {"set_no": 5, "players": [
+      {"id":"2027-028","list_no":28,"set_code":"SP1","name":"Allah Mohammad Ghazanfar","country":"Afghanistan","role":"bowler","category":"capped","base_price_lakh":150,"bowling":"Right-arm Off Spin","ipl_matches":11,"previous_team":"MI"},
+      {"id":"2027-029","list_no":29,"set_code":"SP1","name":"Arab Gul","country":"Afghanistan","role":"bowler","category":"capped","base_price_lakh":75,"bowling":"Right-arm Leg Spin"},
+      {"id":"2027-030","list_no":30,"set_code":"SP1","name":"Maheesh Theekshana","country":"Sri Lanka","role":"bowler","category":"capped","base_price_lakh":100,"bowling":"Right-arm Off Spin","ipl_matches":38},
+      {"id":"2027-031","list_no":31,"set_code":"SP1","name":"Mujeeb Ur Rahman","country":"Afghanistan","role":"bowler","category":"capped","base_price_lakh":200,"bowling":"Right-arm Off Spin","ipl_matches":20}
+    ]},
+    {"set_no": 6, "players": [
+      {"id":"2027-032","list_no":32,"set_code":"UBA1","name":"Himmat Singh","country":"India","association":"DDCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin","ipl_matches":9,"previous_team":"LSG"},
+      {"id":"2027-033","list_no":33,"set_code":"UBA1","name":"Mahipal Lomror","country":"India","association":"RCA","role":"batter","category":"uncapped","base_price_lakh":40,"bowling":"Left-arm Slow Orthodox","ipl_matches":40,"previous_team":"MI"},
+      {"id":"2027-034","list_no":34,"set_code":"UBA1","name":"Nitish Rana","country":"India","association":"DDCA","role":"batter","category":"uncapped","base_price_lakh":50,"bowling":"Right-arm Off Spin","ipl_matches":129,"previous_team":"DC"},
+      {"id":"2027-035","list_no":35,"set_code":"UBA1","name":"Pukhraj Mann","country":"India","association":"HPCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-036","list_no":36,"set_code":"UBA1","name":"Sahil Parakh","country":"India","association":"MACA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin","ipl_matches":4,"previous_team":"DC"},
+      {"id":"2027-037","list_no":37,"set_code":"UBA1","name":"Shahrukh Khan","country":"India","association":"TNCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin","ipl_matches":65,"previous_team":"GT"},
+      {"id":"2027-038","list_no":38,"set_code":"UBA1","name":"Uday Saharan","country":"India","association":"PCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-039","list_no":39,"set_code":"UBA1","name":"Yash Dhull","country":"India","association":"DDCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin","ipl_matches":4}
+    ]},
+    {"set_no": 7, "players": [
+      {"id":"2027-040","list_no":40,"set_code":"UAL1","name":"Khilan Patel","country":"India","association":"GUCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Slow Orthodox"},
+      {"id":"2027-041","list_no":41,"set_code":"UAL1","name":"Krish Bhagat","country":"India","association":"PCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast Medium","ipl_matches":3,"previous_team":"MI"},
+      {"id":"2027-042","list_no":42,"set_code":"UAL1","name":"M Hemanth Reddy","country":"India","association":"ACA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin"},
+      {"id":"2027-043","list_no":43,"set_code":"UAL1","name":"Manvanth Kumar","country":"India","association":"KSCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast","ipl_matches":0},
+      {"id":"2027-044","list_no":44,"set_code":"UAL1","name":"Nehal Wadhera","country":"India","association":"HPCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin","ipl_matches":44,"previous_team":"PBKS"},
+      {"id":"2027-045","list_no":45,"set_code":"UAL1","name":"Prashant Veer","country":"India","association":"UPCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Slow Orthodox","ipl_matches":6,"previous_team":"CSK"},
+      {"id":"2027-046","list_no":46,"set_code":"UAL1","name":"Sukhdeep Singh Bajwa","country":"India","association":"PCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast Medium"},
+      {"id":"2027-047","list_no":47,"set_code":"UAL1","name":"Vikalp Tiwari","country":"India","association":"CSCSCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Slow Orthodox"}
+    ]},
+    {"set_no": 8, "players": [
+      {"id":"2027-048","list_no":48,"set_code":"UWK1","name":"Abishek Porel","country":"India","association":"CAB","role":"wicketkeeper","category":"uncapped","base_price_lakh":40,"bowling":"Right-arm Off Spin","ipl_matches":35,"previous_team":"DC"},
+      {"id":"2027-049","list_no":49,"set_code":"UWK1","name":"Bipin Saurabh","country":"India","association":"BICA","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":null},
+      {"id":"2027-050","list_no":50,"set_code":"UWK1","name":"Mohammed Azharuddeen","country":"India","association":"KCA","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":null,"ipl_matches":0},
+      {"id":"2027-051","list_no":51,"set_code":"UWK1","name":"Ravi Singh","country":"India","association":"RSPB","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":null,"ipl_matches":1,"previous_team":"RR"},
+      {"id":"2027-052","list_no":52,"set_code":"UWK1","name":"SDNV Prasad","country":"India","association":"ACA","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":null},
+      {"id":"2027-053","list_no":53,"set_code":"UWK1","name":"Siddharth Joon","country":"India","association":"DDCA","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":null},
+      {"id":"2027-054","list_no":54,"set_code":"UWK1","name":"Tejasvi Dahiya","country":"India","association":"DDCA","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin","ipl_matches":2,"previous_team":"KKR"},
+      {"id":"2027-055","list_no":55,"set_code":"UWK1","name":"Yash Dalal","country":"India","association":"HCA","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":null}
+    ]},
+    {"set_no": 9, "players": [
+      {"id":"2027-056","list_no":56,"set_code":"UFA1","name":"Abhilash Shetty","country":"India","association":"KSCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Fast"},
+      {"id":"2027-057","list_no":57,"set_code":"UFA1","name":"Mohammed Izhar","country":"India","association":"BICA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Fast"},
+      {"id":"2027-058","list_no":58,"set_code":"UFA1","name":"Money Grewal","country":"India","association":"DDCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"},
+      {"id":"2027-059","list_no":59,"set_code":"UFA1","name":"Naman Tiwari","country":"India","association":"UPCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Fast","ipl_matches":0,"previous_team":"LSG"},
+      {"id":"2027-060","list_no":60,"set_code":"UFA1","name":"Onkar Tarmale","country":"India","association":"MCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast","ipl_matches":0,"previous_team":"SRH"},
+      {"id":"2027-061","list_no":61,"set_code":"UFA1","name":"Pratyush Kumar","country":"India","association":"JSCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"},
+      {"id":"2027-062","list_no":62,"set_code":"UFA1","name":"Raj Limbani","country":"India","association":"BCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"},
+      {"id":"2027-063","list_no":63,"set_code":"UFA1","name":"Satyanarayana Raju","country":"India","association":"ACA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast","ipl_matches":2}
+    ]},
+    {"set_no": 10, "players": [
+      {"id":"2027-064","list_no":64,"set_code":"USP1","name":"Badal Rawat","country":"India","association":"CAP","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Unorthodox"},
+      {"id":"2027-065","list_no":65,"set_code":"USP1","name":"Bailapudi Yeswanth","country":"India","association":"ACA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin"},
+      {"id":"2027-066","list_no":66,"set_code":"USP1","name":"Gurdeep Singh Sodhi","country":"India","association":"VCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin"},
+      {"id":"2027-067","list_no":67,"set_code":"USP1","name":"Kartik Chadha","country":"India","association":"PCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin"},
+      {"id":"2027-068","list_no":68,"set_code":"USP1","name":"Kumar Kartikeya","country":"India","association":"MPCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Slow Orthodox","ipl_matches":16},
+      {"id":"2027-069","list_no":69,"set_code":"USP1","name":"Mayank Markande","country":"India","association":"PCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin","ipl_matches":40,"previous_team":"MI"},
+      {"id":"2027-070","list_no":70,"set_code":"USP1","name":"Satvik Deswal","country":"India","association":"CAP","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Unorthodox","ipl_matches":0,"previous_team":"RCB"},
+      {"id":"2027-071","list_no":71,"set_code":"USP1","name":"Shivam Shukla","country":"India","association":"MPCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin","ipl_matches":0}
+    ]},
+    {"set_no": 11, "players": [
+      {"id":"2027-072","list_no":72,"set_code":"AL2","name":"Dan Lawrence","country":"England","role":"all-rounder","category":"capped","base_price_lakh":200,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-073","list_no":73,"set_code":"AL2","name":"James Coles","country":"England","role":"all-rounder","category":"capped","base_price_lakh":75,"bowling":"Left-arm Slow Orthodox"},
+      {"id":"2027-074","list_no":74,"set_code":"AL2","name":"Keemo Paul","country":"West Indies","role":"all-rounder","category":"capped","base_price_lakh":150,"bowling":"Right-arm Fast Medium","ipl_matches":8},
+      {"id":"2027-075","list_no":75,"set_code":"AL2","name":"Michael Bracewell","country":"New Zealand","role":"all-rounder","category":"capped","base_price_lakh":200,"bowling":"Right-arm Off Spin","ipl_matches":5},
+      {"id":"2027-076","list_no":76,"set_code":"AL2","name":"Nikhil Chaudhary","country":"Australia","role":"all-rounder","category":"capped","base_price_lakh":100,"bowling":"Right-arm Leg Spin"},
+      {"id":"2027-077","list_no":77,"set_code":"AL2","name":"Tom Curran","country":"England","role":"all-rounder","category":"capped","base_price_lakh":200,"bowling":"Right-arm Fast","ipl_matches":13},
+      {"id":"2027-078","list_no":78,"set_code":"AL2","name":"Wiaan Mulder","country":"South Africa","role":"all-rounder","category":"capped","base_price_lakh":200,"bowling":"Right-arm Medium Fast","ipl_matches":1},
+      {"id":"2027-079","list_no":79,"set_code":"AL2","name":"Will Sutherland","country":"Australia","role":"all-rounder","category":"capped","base_price_lakh":75,"bowling":"Right-arm Fast"}
+    ]},
+    {"set_no": 12, "players": [
+      {"id":"2027-080","list_no":80,"set_code":"FA2","name":"Kuldeep Sen","country":"India","association":"MPCA","role":"bowler","category":"capped","base_price_lakh":75,"bowling":"Right-arm Fast","ipl_matches":12,"previous_team":"RR"},
+      {"id":"2027-081","list_no":81,"set_code":"FA2","name":"Mahli Beardman","country":"Australia","role":"bowler","category":"capped","base_price_lakh":200,"bowling":"Right-arm Fast"},
+      {"id":"2027-082","list_no":82,"set_code":"FA2","name":"Riley Meredith","country":"Australia","role":"bowler","category":"capped","base_price_lakh":150,"bowling":"Right-arm Fast","ipl_matches":18},
+      {"id":"2027-083","list_no":83,"set_code":"FA2","name":"Shamar Joseph","country":"West Indies","role":"bowler","category":"capped","base_price_lakh":75,"bowling":"Right-arm Fast","ipl_matches":1},
+      {"id":"2027-084","list_no":84,"set_code":"FA2","name":"Shivam Mavi","country":"India","association":"UPCA","role":"bowler","category":"capped","base_price_lakh":75,"bowling":"Right-arm Fast Medium","ipl_matches":32,"previous_team":"SRH"},
+      {"id":"2027-085","list_no":85,"set_code":"FA2","name":"Sonny Baker","country":"England","role":"bowler","category":"capped","base_price_lakh":200,"bowling":"Right-arm Fast"},
+      {"id":"2027-086","list_no":86,"set_code":"FA2","name":"Spencer Johnson","country":"Australia","role":"bowler","category":"capped","base_price_lakh":200,"bowling":"Left-arm Fast","ipl_matches":12,"previous_team":"CSK"},
+      {"id":"2027-087","list_no":87,"set_code":"FA2","name":"Umran Malik","country":"India","association":"JKCA","role":"bowler","category":"capped","base_price_lakh":75,"bowling":"Right-arm Fast","ipl_matches":26,"previous_team":"KKR"}
+    ]},
+    {"set_no": 13, "players": [
+      {"id":"2027-088","list_no":88,"set_code":"UBA2","name":"Aaryavir Sehwag","country":"India","association":"DDCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin"},
+      {"id":"2027-089","list_no":89,"set_code":"UBA2","name":"Abhinav Manohar","country":"India","association":"KSCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin","ipl_matches":27},
+      {"id":"2027-090","list_no":90,"set_code":"UBA2","name":"Ashwin Hebbar","country":"India","association":"ACA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast","ipl_matches":0},
+      {"id":"2027-091","list_no":91,"set_code":"UBA2","name":"Atharva Taide","country":"India","association":"VCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Slow Orthodox","ipl_matches":10},
+      {"id":"2027-092","list_no":92,"set_code":"UBA2","name":"Balasubramaniam Sachin","country":"India","association":"TNCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-093","list_no":93,"set_code":"UBA2","name":"Kodimela Himateja","country":"India","association":"HYCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-094","list_no":94,"set_code":"UBA2","name":"Shikhar Mohan","country":"India","association":"JSCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Slow Orthodox"},
+      {"id":"2027-095","list_no":95,"set_code":"UBA2","name":"Vihaan Malhotra","country":"India","association":"PCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin","ipl_matches":0,"previous_team":"RCB"}
+    ]},
+    {"set_no": 14, "players": [
+      {"id":"2027-096","list_no":96,"set_code":"UAL2","name":"Emanjot Singh Chahal","country":"India","association":"PCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Slow Orthodox","ipl_matches":0,"previous_team":"RR"},
+      {"id":"2027-097","list_no":97,"set_code":"UAL2","name":"Karan Lal","country":"India","association":"CAB","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-098","list_no":98,"set_code":"UAL2","name":"Mangesh Yadav","country":"India","association":"MPCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Fast","ipl_matches":0,"previous_team":"RCB"},
+      {"id":"2027-099","list_no":99,"set_code":"UAL2","name":"Md Kounain Quraishi","country":"India","association":"JSCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-100","list_no":100,"set_code":"UAL2","name":"Nachiket Bhute","country":"India","association":"VCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast"},
+      {"id":"2027-101","list_no":101,"set_code":"UAL2","name":"Samant Jakhar","country":"India","association":"HCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast"},
+      {"id":"2027-102","list_no":102,"set_code":"UAL2","name":"Sanvir Singh","country":"India","association":"PCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast","ipl_matches":6},
+      {"id":"2027-103","list_no":103,"set_code":"UAL2","name":"Yudhvir Singh","country":"India","association":"JKCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast","ipl_matches":9,"previous_team":"RR"}
+    ]},
+    {"set_no": 15, "players": [
+      {"id":"2027-104","list_no":104,"set_code":"UWK2","name":"Andries Gous","country":"USA","role":"wicketkeeper","category":"associate","base_price_lakh":50,"bowling":null},
+      {"id":"2027-105","list_no":105,"set_code":"UWK2","name":"Aryan Juyal","country":"India","association":"UPCA","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":null,"ipl_matches":0},
+      {"id":"2027-106","list_no":106,"set_code":"UWK2","name":"Harvansh Pangalia","country":"India","association":"SCA","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":null},
+      {"id":"2027-107","list_no":107,"set_code":"UWK2","name":"Harvik Desai","country":"India","association":"SCA","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":null,"ipl_matches":0},
+      {"id":"2027-108","list_no":108,"set_code":"UWK2","name":"Kunal Chandela","country":"India","association":"CAU","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-109","list_no":109,"set_code":"UWK2","name":"Kunal Singh Rathore","country":"India","association":"RCA","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":null,"ipl_matches":1},
+      {"id":"2027-110","list_no":110,"set_code":"UWK2","name":"Robin Minz","country":"India","association":"JSCA","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":null,"ipl_matches":4,"previous_team":"MI"},
+      {"id":"2027-111","list_no":111,"set_code":"UWK2","name":"Ruchit Ahir","country":"India","association":"SCA","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":null,"ipl_matches":0,"previous_team":"MI"}
+    ]},
+    {"set_no": 16, "players": [
+      {"id":"2027-112","list_no":112,"set_code":"UFA2","name":"Chetan Sakariya","country":"India","association":"SCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Medium Fast","ipl_matches":20},
+      {"id":"2027-113","list_no":113,"set_code":"UFA2","name":"Harsh Raj","country":"India","association":"JSCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Fast"},
+      {"id":"2027-114","list_no":114,"set_code":"UFA2","name":"Ishant Sharma","country":"India","association":"DDCA","role":"bowler","category":"uncapped","base_price_lakh":50,"bowling":"Right-arm Fast","ipl_matches":117,"previous_team":"GT"},
+      {"id":"2027-115","list_no":115,"set_code":"UFA2","name":"M Nidheesh","country":"India","association":"KCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast","ipl_matches":0},
+      {"id":"2027-116","list_no":116,"set_code":"UFA2","name":"Rishabh Rajput","country":"India","association":"UPCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Fast"},
+      {"id":"2027-117","list_no":117,"set_code":"UFA2","name":"Safvan Patel","country":"India","association":"BCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Medium Fast"},
+      {"id":"2027-118","list_no":118,"set_code":"UFA2","name":"Simarjeet Singh","country":"India","association":"DDCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast","ipl_matches":14},
+      {"id":"2027-119","list_no":119,"set_code":"UFA2","name":"Vivek Shelar","country":"India","association":"MACA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"}
+    ]},
+    {"set_no": 17, "players": [
+      {"id":"2027-120","list_no":120,"set_code":"USP2","name":"Amit Kumar","country":"India","association":"JSCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin","ipl_matches":0,"previous_team":"SRH"},
+      {"id":"2027-121","list_no":121,"set_code":"USP2","name":"Jhathavedh Subramanyan","country":"India","association":"TNCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin","ipl_matches":0},
+      {"id":"2027-122","list_no":122,"set_code":"USP2","name":"Karthik B Nair","country":"India","association":"KCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin"},
+      {"id":"2027-123","list_no":123,"set_code":"USP2","name":"Mohit Rathee","country":"India","association":"HCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin","ipl_matches":1},
+      {"id":"2027-124","list_no":124,"set_code":"USP2","name":"Rahul Bhutra","country":"India","association":"TNCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin"},
+      {"id":"2027-125","list_no":125,"set_code":"USP2","name":"Rohan Bhutra","country":"India","association":"TNCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin"},
+      {"id":"2027-126","list_no":126,"set_code":"USP2","name":"Vignesh Puthur","country":"India","association":"KCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Unorthodox","ipl_matches":5,"previous_team":"RR"},
+      {"id":"2027-127","list_no":127,"set_code":"USP2","name":"Vishal Nishad","country":"India","association":"UPCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin","ipl_matches":0,"previous_team":"PBKS"}
+    ]},
+    {"set_no": 18, "players": [
+      {"id":"2027-128","list_no":128,"set_code":"AL3","name":"Daniel Sams","country":"Australia","role":"all-rounder","category":"capped","base_price_lakh":150,"bowling":"Left-arm Fast","ipl_matches":17},
+      {"id":"2027-129","list_no":129,"set_code":"AL3","name":"David Wiese","country":"South Africa","role":"all-rounder","category":"capped","base_price_lakh":150,"bowling":"Right-arm Medium Fast","ipl_matches":19},
+      {"id":"2027-130","list_no":130,"set_code":"AL3","name":"Matthew Forde","country":"West Indies","role":"all-rounder","category":"capped","base_price_lakh":125,"bowling":"Right-arm Fast"},
+      {"id":"2027-131","list_no":131,"set_code":"AL3","name":"Mohammad Nabi","country":"Afghanistan","role":"all-rounder","category":"capped","base_price_lakh":100,"bowling":"Right-arm Off Spin","ipl_matches":24},
+      {"id":"2027-132","list_no":132,"set_code":"AL3","name":"Nqobani Mokoena","country":"South Africa","role":"all-rounder","category":"capped","base_price_lakh":75,"bowling":"Right-arm Fast"},
+      {"id":"2027-133","list_no":133,"set_code":"AL3","name":"Roston Chase","country":"West Indies","role":"all-rounder","category":"capped","base_price_lakh":75,"bowling":"Right-arm Off Spin"}
+    ]},
+    {"set_no": 19, "players": [
+      {"id":"2027-134","list_no":134,"set_code":"FA3","name":"Adam Milne","country":"New Zealand","role":"bowler","category":"capped","base_price_lakh":200,"bowling":"Right-arm Fast","ipl_matches":11,"previous_team":"RR"},
+      {"id":"2027-135","list_no":135,"set_code":"FA3","name":"Blessing Muzarabani","country":"Zimbabwe","role":"bowler","category":"capped","base_price_lakh":75,"bowling":"Right-arm Fast","ipl_matches":2,"previous_team":"KKR"},
+      {"id":"2027-136","list_no":136,"set_code":"FA3","name":"Dilshan Madushanka","country":"Sri Lanka","role":"bowler","category":"capped","base_price_lakh":75,"bowling":"Left-arm Fast","ipl_matches":1,"previous_team":"SRH"},
+      {"id":"2027-137","list_no":137,"set_code":"FA3","name":"Fazalhaq Farooqi","country":"Afghanistan","role":"bowler","category":"capped","base_price_lakh":200,"bowling":"Left-arm Fast Medium","ipl_matches":12},
+      {"id":"2027-138","list_no":138,"set_code":"FA3","name":"Gerald Coetzee","country":"South Africa","role":"bowler","category":"capped","base_price_lakh":200,"bowling":"Right-arm Fast","ipl_matches":14,"previous_team":"SRH"},
+      {"id":"2027-139","list_no":139,"set_code":"FA3","name":"Ottneil Baartman","country":"South Africa","role":"bowler","category":"capped","base_price_lakh":100,"bowling":"Right-arm Fast Medium"},
+      {"id":"2027-140","list_no":140,"set_code":"FA3","name":"Umesh Yadav","country":"India","association":"PCA","role":"bowler","category":"capped","base_price_lakh":100,"bowling":"Right-arm Fast Medium","ipl_matches":148},
+      {"id":"2027-141","list_no":141,"set_code":"FA3","name":"Will O'Rourke","country":"New Zealand","role":"bowler","category":"capped","base_price_lakh":200,"bowling":"Right-arm Fast","ipl_matches":3}
+    ]},
+    {"set_no": 20, "players": [
+      {"id":"2027-142","list_no":142,"set_code":"UBA3","name":"Ajay Mandal","country":"India","association":"CSCSCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Unorthodox","ipl_matches":0,"previous_team":"DC"},
+      {"id":"2027-143","list_no":143,"set_code":"UBA3","name":"Aman Mokhade","country":"India","association":"VCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-144","list_no":144,"set_code":"UBA3","name":"Ankit Kumar","country":"India","association":"HCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast"},
+      {"id":"2027-145","list_no":145,"set_code":"UBA3","name":"Anmolpreet Singh","country":"India","association":"PCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin","ipl_matches":9},
+      {"id":"2027-146","list_no":146,"set_code":"UBA3","name":"Jay Jain","country":"India","association":"MCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin"},
+      {"id":"2027-147","list_no":147,"set_code":"UBA3","name":"Manan Vohra","country":"India","association":"UTCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":null,"ipl_matches":56},
+      {"id":"2027-148","list_no":148,"set_code":"UBA3","name":"Paul Walter","country":"England","role":"batter","category":"uncapped","base_price_lakh":50,"bowling":"Left-arm Medium Fast"},
+      {"id":"2027-149","list_no":149,"set_code":"UBA3","name":"Rahul Kumar","country":"India","association":"PCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"}
+    ]},
+    {"set_no": 21, "players": [
+      {"id":"2027-150","list_no":150,"set_code":"UAL3","name":"Arjun Rajput","country":"India","association":"PCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-151","list_no":151,"set_code":"UAL3","name":"Ayush Vartak","country":"India","association":"MCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast"},
+      {"id":"2027-152","list_no":152,"set_code":"UAL3","name":"Deepesh Devendran","country":"India","association":"TNCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"},
+      {"id":"2027-153","list_no":153,"set_code":"UAL3","name":"Kartik Yadav","country":"India","association":"UPCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Slow Orthodox"},
+      {"id":"2027-154","list_no":154,"set_code":"UAL3","name":"Mohit Ulva","country":"India","association":"SCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast"},
+      {"id":"2027-155","list_no":155,"set_code":"UAL3","name":"R S Ambrish","country":"India","association":"TNCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast"},
+      {"id":"2027-156","list_no":156,"set_code":"UAL3","name":"Tripuresh Singh","country":"India","association":"MPCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast"},
+      {"id":"2027-157","list_no":157,"set_code":"UAL3","name":"Varun Bisht","country":"India","association":"VCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"}
+    ]},
+    {"set_no": 22, "players": [
+      {"id":"2027-158","list_no":158,"set_code":"UWK3","name":"Abhishek Pathak","country":"India","association":"MPCA","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-159","list_no":159,"set_code":"UWK3","name":"Aditya Raval","country":"India","association":"GCA","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":null},
+      {"id":"2027-160","list_no":160,"set_code":"UWK3","name":"Ashish Siwach","country":"India","association":"HCA","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":null},
+      {"id":"2027-161","list_no":161,"set_code":"UWK3","name":"Athish SR","country":"India","association":"TNCA","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":null},
+      {"id":"2027-162","list_no":162,"set_code":"UWK3","name":"Dinesh Bana","country":"India","association":"HCA","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":null},
+      {"id":"2027-163","list_no":163,"set_code":"UWK3","name":"Hardik Tamore","country":"India","association":"MCA","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":null},
+      {"id":"2027-164","list_no":164,"set_code":"UWK3","name":"Rituraj Sharma","country":"India","association":"UPCA","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":null},
+      {"id":"2027-165","list_no":165,"set_code":"UWK3","name":"Tushar Raheja","country":"India","association":"TNCA","role":"wicketkeeper","category":"uncapped","base_price_lakh":30,"bowling":null}
+    ]},
+    {"set_no": 23, "players": [
+      {"id":"2027-166","list_no":166,"set_code":"UFA3","name":"Jakeem Pollard","country":"West Indies","role":"bowler","category":"uncapped","base_price_lakh":40,"bowling":"Left-arm Fast"},
+      {"id":"2027-167","list_no":167,"set_code":"UFA3","name":"KM Asif","country":"India","association":"KCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast Medium","ipl_matches":7},
+      {"id":"2027-168","list_no":168,"set_code":"UFA3","name":"Kuldip Yadav","country":"India","association":"CAM","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Medium Fast","ipl_matches":3,"previous_team":"CSK"},
+      {"id":"2027-169","list_no":169,"set_code":"UFA3","name":"Navpreet Singh","country":"India","association":"PCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"},
+      {"id":"2027-170","list_no":170,"set_code":"UFA3","name":"Pranav Ragavendra","country":"India","association":"TNCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"},
+      {"id":"2027-171","list_no":171,"set_code":"UFA3","name":"Sahil Bhaskar","country":"India","association":"PCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"},
+      {"id":"2027-172","list_no":172,"set_code":"UFA3","name":"Sayan Ghosh","country":"India","association":"CAB","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast Medium","ipl_matches":0},
+      {"id":"2027-173","list_no":173,"set_code":"UFA3","name":"Tom Balkin","country":"Australia","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"}
+    ]},
+    {"set_no": 24, "players": [
+      {"id":"2027-174","list_no":174,"set_code":"USP3","name":"Aniket Rahal","country":"India","association":"CAU","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Unorthodox"},
+      {"id":"2027-175","list_no":175,"set_code":"USP3","name":"Jassinder Singh","country":"India","association":"PCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-176","list_no":176,"set_code":"USP3","name":"Jikku Bright","country":"India","association":"KCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-177","list_no":177,"set_code":"USP3","name":"Jishan Adil","country":"India","association":"CAP","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin"},
+      {"id":"2027-178","list_no":178,"set_code":"USP3","name":"Khairullah Nikmal","country":"Afghanistan","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin"},
+      {"id":"2027-179","list_no":179,"set_code":"USP3","name":"Mayur Patel","country":"India","association":"MPCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin"},
+      {"id":"2027-180","list_no":180,"set_code":"USP3","name":"Ramesh Kumar","country":"India","association":"PCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Slow Orthodox","ipl_matches":0},
+      {"id":"2027-181","list_no":181,"set_code":"USP3","name":"Tejpreet Singh","country":"India","association":"PCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin"}
+    ]},
+    {"set_no": 25, "players": [
+      {"id":"2027-182","list_no":182,"set_code":"AL4","name":"Chris Green","country":"Australia","role":"all-rounder","category":"capped","base_price_lakh":75,"bowling":"Right-arm Off Spin","ipl_matches":1},
+      {"id":"2027-183","list_no":183,"set_code":"AL4","name":"Dunith Wellalage","country":"Sri Lanka","role":"all-rounder","category":"capped","base_price_lakh":100,"bowling":"Left-arm Slow Orthodox"},
+      {"id":"2027-184","list_no":184,"set_code":"AL4","name":"Eathan Bosch","country":"South Africa","role":"all-rounder","category":"capped","base_price_lakh":75,"bowling":"Right-arm Fast Medium"},
+      {"id":"2027-185","list_no":185,"set_code":"AL4","name":"Jason Smith","country":"South Africa","role":"all-rounder","category":"capped","base_price_lakh":75,"bowling":"Right-arm Medium Fast"},
+      {"id":"2027-186","list_no":186,"set_code":"AL4","name":"Zak Foulkes","country":"New Zealand","role":"all-rounder","category":"capped","base_price_lakh":100,"bowling":"Right-arm Fast Medium","ipl_matches":0,"previous_team":"CSK"}
+    ]},
+    {"set_no": 26, "players": [
+      {"id":"2027-187","list_no":187,"set_code":"FA4","name":"Billy Stanlake","country":"Australia","role":"bowler","category":"capped","base_price_lakh":125,"bowling":"Right-arm Fast","ipl_matches":6},
+      {"id":"2027-188","list_no":188,"set_code":"FA4","name":"Dushmantha Chameera","country":"Sri Lanka","role":"bowler","category":"capped","base_price_lakh":100,"bowling":"Right-arm Fast","ipl_matches":20,"previous_team":"DC"},
+      {"id":"2027-189","list_no":189,"set_code":"FA4","name":"Kwena Maphaka","country":"South Africa","role":"bowler","category":"capped","base_price_lakh":75,"bowling":"Left-arm Fast","ipl_matches":4,"previous_team":"RR"},
+      {"id":"2027-190","list_no":190,"set_code":"FA4","name":"Lizaad Williams","country":"South Africa","role":"bowler","category":"capped","base_price_lakh":75,"bowling":"Right-arm Fast","ipl_matches":2},
+      {"id":"2027-191","list_no":191,"set_code":"FA4","name":"Matthew Fisher","country":"New Zealand","role":"bowler","category":"capped","base_price_lakh":100,"bowling":"Right-arm Fast Medium"}
+    ]},
+    {"set_no": 27, "players": [
+      {"id":"2027-192","list_no":192,"set_code":"UBA4","name":"Aarya Desai","country":"India","association":"GUCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin","ipl_matches":0},
+      {"id":"2027-193","list_no":193,"set_code":"UBA4","name":"Adarsh Singh","country":"India","association":"UPCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":null},
+      {"id":"2027-194","list_no":194,"set_code":"UBA4","name":"Danish Malewar","country":"India","association":"VCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin","ipl_matches":2,"previous_team":"MI"},
+      {"id":"2027-195","list_no":195,"set_code":"UBA4","name":"Parth Choudhary","country":"India","association":"MPCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":null},
+      {"id":"2027-196","list_no":196,"set_code":"UBA4","name":"Rohan Kunnummal","country":"India","association":"KCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin"},
+      {"id":"2027-197","list_no":197,"set_code":"UBA4","name":"Sachin Yadav","country":"India","association":"RCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-198","list_no":198,"set_code":"UBA4","name":"Salman Nizar","country":"India","association":"KCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":null},
+      {"id":"2027-199","list_no":199,"set_code":"UBA4","name":"Yajas Sharma","country":"India","association":"DDCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"}
+    ]},
+    {"set_no": 28, "players": [
+      {"id":"2027-200","list_no":200,"set_code":"UAL4","name":"Aman Bhadoriya","country":"India","association":"MPCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Slow Orthodox"},
+      {"id":"2027-201","list_no":201,"set_code":"UAL4","name":"Arjun Azad","country":"India","association":"UTCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin"},
+      {"id":"2027-202","list_no":202,"set_code":"UAL4","name":"Aryaman Singh","country":"India","association":"HPCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Slow Orthodox"},
+      {"id":"2027-203","list_no":203,"set_code":"UAL4","name":"Maxwell Swaminathan","country":"India","association":"MCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-204","list_no":204,"set_code":"UAL4","name":"Pugazhendi Akash","country":"India","association":"CAP","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-205","list_no":205,"set_code":"UAL4","name":"Ritik Tada","country":"India","association":"MPCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast"},
+      {"id":"2027-206","list_no":206,"set_code":"UAL4","name":"Sunny Sandhu","country":"India","association":"TNCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast"},
+      {"id":"2027-207","list_no":207,"set_code":"UAL4","name":"Yash Kadam","country":"India","association":"VCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"}
+    ]},
+    {"set_no": 29, "players": [
+      {"id":"2027-208","list_no":208,"set_code":"UFA4","name":"Anshuman Hooda","country":"India","association":"DDCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"},
+      {"id":"2027-209","list_no":209,"set_code":"UFA4","name":"Arbind Rai","country":"India","association":"KSCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast"},
+      {"id":"2027-210","list_no":210,"set_code":"UFA4","name":"Atif Mushtaq","country":"India","association":"JKCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"},
+      {"id":"2027-211","list_no":211,"set_code":"UFA4","name":"Ishant Bhardwaj","country":"India","association":"HCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Fast"},
+      {"id":"2027-212","list_no":212,"set_code":"UFA4","name":"JJ Basson","country":"South Africa","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Fast"},
+      {"id":"2027-213","list_no":213,"set_code":"UFA4","name":"Rakshan Readdi","country":"India","association":"HYCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"},
+      {"id":"2027-214","list_no":214,"set_code":"UFA4","name":"Vidwath Kaverappa","country":"India","association":"KSCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast Medium","ipl_matches":1},
+      {"id":"2027-215","list_no":215,"set_code":"UFA4","name":"Vijay Kumar","country":"India","association":"UPCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"}
+    ]},
+    {"set_no": 30, "players": [
+      {"id":"2027-216","list_no":216,"set_code":"FA5","name":"Blair Tickner","country":"New Zealand","role":"bowler","category":"capped","base_price_lakh":100,"bowling":"Right-arm Fast Medium"},
+      {"id":"2027-217","list_no":217,"set_code":"FA5","name":"Jayden Seales","country":"West Indies","role":"bowler","category":"capped","base_price_lakh":150,"bowling":"Right-arm Fast Medium"},
+      {"id":"2027-218","list_no":218,"set_code":"FA5","name":"Matthew Potts","country":"England","role":"bowler","category":"capped","base_price_lakh":75,"bowling":"Right-arm Fast Medium"},
+      {"id":"2027-219","list_no":219,"set_code":"FA5","name":"Reece Topley","country":"England","role":"bowler","category":"capped","base_price_lakh":75,"bowling":"Left-arm Fast","ipl_matches":6},
+      {"id":"2027-220","list_no":220,"set_code":"FA5","name":"Richard Gleeson","country":"England","role":"bowler","category":"capped","base_price_lakh":150,"bowling":"Right-arm Fast","ipl_matches":3,"previous_team":"RCB"}
+    ]},
+    {"set_no": 31, "players": [
+      {"id":"2027-221","list_no":221,"set_code":"UBA5","name":"Anirudh Singh","country":"India","association":"RCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-222","list_no":222,"set_code":"UBA5","name":"Anmol Sharma","country":"India","association":"DDCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-223","list_no":223,"set_code":"UBA5","name":"Matthew de Villiers","country":"South Africa","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":null},
+      {"id":"2027-224","list_no":224,"set_code":"UBA5","name":"Musaif Ajaz","country":"India","association":"JKCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-225","list_no":225,"set_code":"UBA5","name":"Rahul Raj Namala","country":"India","association":"CAU","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"}
+    ]},
+    {"set_no": 32, "players": [
+      {"id":"2027-226","list_no":226,"set_code":"UAL5","name":"Atharva Ankolekar","country":"India","association":"MCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Slow Orthodox","ipl_matches":0,"previous_team":"MI"},
+      {"id":"2027-227","list_no":227,"set_code":"UAL5","name":"Daksh Kamra","country":"India","association":"HCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin","ipl_matches":0,"previous_team":"KKR"},
+      {"id":"2027-228","list_no":228,"set_code":"UAL5","name":"Dev Lakra","country":"India","association":"DDCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast"},
+      {"id":"2027-229","list_no":229,"set_code":"UAL5","name":"Eden Apple Tom","country":"India","association":"KCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"},
+      {"id":"2027-230","list_no":230,"set_code":"UAL5","name":"Jordan Thompson","country":"England","role":"all-rounder","category":"uncapped","base_price_lakh":50,"bowling":"Right-arm Fast Medium"},
+      {"id":"2027-231","list_no":231,"set_code":"UAL5","name":"Madhav Singh Pathania","country":"India","association":"PCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Slow Orthodox"},
+      {"id":"2027-232","list_no":232,"set_code":"UAL5","name":"Sairaj Patil","country":"India","association":"MCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast"},
+      {"id":"2027-233","list_no":233,"set_code":"UAL5","name":"Swapnil Singh","country":"India","association":"TNCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Slow Orthodox","ipl_matches":14,"previous_team":"RCB"}
+    ]},
+    {"set_no": 33, "players": [
+      {"id":"2027-234","list_no":234,"set_code":"UFA5","name":"Divansh Rawat","country":"India","association":"DDCA","role":"bowler","category":"uncapped","base_price_lakh":50,"bowling":"Right-arm Fast"},
+      {"id":"2027-235","list_no":235,"set_code":"UFA5","name":"Ganesh Suthar","country":"India","association":"HCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast Medium"},
+      {"id":"2027-236","list_no":236,"set_code":"UFA5","name":"Jitender Rana","country":"India","association":"HPCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"},
+      {"id":"2027-237","list_no":237,"set_code":"UFA5","name":"Lalit Yadav","country":"India","association":"OCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"},
+      {"id":"2027-238","list_no":238,"set_code":"UFA5","name":"Manit Jasrotia","country":"India","association":"JKCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast Medium"},
+      {"id":"2027-239","list_no":239,"set_code":"UFA5","name":"Parush Mandal","country":"India","association":"MPCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"}
+    ]},
+    {"set_no": 34, "players": [
+      {"id":"2027-240","list_no":240,"set_code":"UBA6","name":"Dheeraj Kumar","country":"India","association":"ACA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-241","list_no":241,"set_code":"UBA6","name":"S Sooraj Varma","country":"India","association":"ACA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":null},
+      {"id":"2027-242","list_no":242,"set_code":"UBA6","name":"Shubham Khajuria","country":"India","association":"JKCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-243","list_no":243,"set_code":"UBA6","name":"Sumeir Zaveri","country":"India","association":"MCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast"},
+      {"id":"2027-244","list_no":244,"set_code":"UBA6","name":"Yash Bhatia","country":"India","association":"DDCA","role":"batter","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"}
+    ]},
+    {"set_no": 35, "players": [
+      {"id":"2027-245","list_no":245,"set_code":"UAL6","name":"Aman Khan","country":"India","association":"CAP","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast","ipl_matches":12,"previous_team":"CSK"},
+      {"id":"2027-246","list_no":246,"set_code":"UAL6","name":"Atit Sheth","country":"India","association":"BCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast"},
+      {"id":"2027-247","list_no":247,"set_code":"UAL6","name":"Chiragvir Dhindsa","country":"India","association":"UTCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-248","list_no":248,"set_code":"UAL6","name":"Hrithik Shokeen","country":"India","association":"DDCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin","ipl_matches":13},
+      {"id":"2027-249","list_no":249,"set_code":"UAL6","name":"Mayank Rawat","country":"India","association":"DDCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin","ipl_matches":1,"previous_team":"MI"},
+      {"id":"2027-250","list_no":250,"set_code":"UAL6","name":"Praveen Dubey","country":"India","association":"KSCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin","ipl_matches":5,"previous_team":"PBKS"},
+      {"id":"2027-251","list_no":251,"set_code":"UAL6","name":"Tanush Kotian","country":"India","association":"MCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin","ipl_matches":1},
+      {"id":"2027-252","list_no":252,"set_code":"UAL6","name":"Yuvraj Chaudhary","country":"India","association":"CAU","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Slow Orthodox","ipl_matches":0}
+    ]},
+    {"set_no": 36, "players": [
+      {"id":"2027-253","list_no":253,"set_code":"UFA6","name":"Ajay Yadav","country":"India","association":"DDCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"},
+      {"id":"2027-254","list_no":254,"set_code":"UFA6","name":"Gideon Peters","country":"South Africa","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"},
+      {"id":"2027-255","list_no":255,"set_code":"UFA6","name":"Harsh Tanna","country":"India","association":"MCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Fast"},
+      {"id":"2027-256","list_no":256,"set_code":"UFA6","name":"Irfan Umair","country":"India","association":"MCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Medium Fast"},
+      {"id":"2027-257","list_no":257,"set_code":"UFA6","name":"Sayed Irfan Aftab","country":"India","association":"CAB","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"},
+      {"id":"2027-258","list_no":258,"set_code":"UFA6","name":"Sunil Kumar","country":"India","association":"JKCA","role":"bowler","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Medium Fast"}
+    ]},
+    {"set_no": 37, "players": [
+      {"id":"2027-259","list_no":259,"set_code":"UAL7","name":"Divyansh Joshi","country":"India","association":"UPCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast Medium"},
+      {"id":"2027-260","list_no":260,"set_code":"UAL7","name":"Kartik Siddhu","country":"India","association":"UPCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin"},
+      {"id":"2027-261","list_no":261,"set_code":"UAL7","name":"R Rajkumar","country":"India","association":"TNCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast"},
+      {"id":"2027-262","list_no":262,"set_code":"UAL7","name":"Rajandeep Singh","country":"India","association":"JSCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast"},
+      {"id":"2027-263","list_no":263,"set_code":"UAL7","name":"Sammar Gajjar","country":"India","association":"SCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Slow Orthodox"},
+      {"id":"2027-264","list_no":264,"set_code":"UAL7","name":"Shubhang Hegde","country":"India","association":"KSCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Slow Orthodox"},
+      {"id":"2027-265","list_no":265,"set_code":"UAL7","name":"Vanshaj Sharma","country":"India","association":"JKCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Slow Orthodox"},
+      {"id":"2027-266","list_no":266,"set_code":"UAL7","name":"Yash Dabas","country":"India","association":"DDCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast"}
+    ]},
+    {"set_no": 38, "players": [
+      {"id":"2027-267","list_no":267,"set_code":"UAL8","name":"Amshi de Silva","country":"USA","role":"all-rounder","category":"associate","base_price_lakh":40,"bowling":"Right-arm Fast"},
+      {"id":"2027-268","list_no":268,"set_code":"UAL8","name":"Aryan Pandey","country":"India","association":"MPCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast"},
+      {"id":"2027-269","list_no":269,"set_code":"UAL8","name":"Ashwanth Valthapa","country":"India","association":"TNCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-270","list_no":270,"set_code":"UAL8","name":"Harsh Tyagi","country":"India","association":"DDCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Slow Orthodox"},
+      {"id":"2027-271","list_no":271,"set_code":"UAL8","name":"Luckyraj Vaghela","country":"India","association":"SCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast"},
+      {"id":"2027-272","list_no":272,"set_code":"UAL8","name":"Mopada Ravikiran","country":"India","association":"ACA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin"},
+      {"id":"2027-273","list_no":273,"set_code":"UAL8","name":"Rohit Kumar","country":"India","association":"CAB","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"},
+      {"id":"2027-274","list_no":274,"set_code":"UAL8","name":"Yash Rathod","country":"India","association":"VCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin"}
+    ]},
+    {"set_no": 39, "players": [
+      {"id":"2027-275","list_no":275,"set_code":"UAL9","name":"Ankit Dabas","country":"India","association":"DDCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-276","list_no":276,"set_code":"UAL9","name":"Irfan ul-Haq","country":"India","association":"CAP","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast"},
+      {"id":"2027-277","list_no":277,"set_code":"UAL9","name":"Jitender Pal","country":"India","association":"CAU","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-278","list_no":278,"set_code":"UAL9","name":"Jonty Sidhu","country":"India","association":"DDCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Off Spin"},
+      {"id":"2027-279","list_no":279,"set_code":"UAL9","name":"Pavan Shankar","country":"India","association":"CAP","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Leg Spin"},
+      {"id":"2027-280","list_no":280,"set_code":"UAL9","name":"Rohan Rana","country":"India","association":"DDCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Medium Fast"},
+      {"id":"2027-281","list_no":281,"set_code":"UAL9","name":"Siddhant Bansal","country":"India","association":"DDCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Left-arm Unorthodox"},
+      {"id":"2027-282","list_no":282,"set_code":"UAL9","name":"Sumit Sharma","country":"India","association":"PCA","role":"all-rounder","category":"uncapped","base_price_lakh":30,"bowling":"Right-arm Fast"}
+    ]}
+  ]
+}

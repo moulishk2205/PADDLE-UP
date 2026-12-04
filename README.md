@@ -4,6 +4,8 @@ An IPL auction game. Play against bots, or make a room and play with friends.
 
 ## What is new in version 1.2
 
+**IPL 2027 is ready to play.** The 2027 season now uses the official auction list from 3 December 2026: 282 players in 39 sets, with each player's base price, IPL matches and 2026 team. The real auction is on 16 December, so there are no real prices to compare with yet. The list lives in `data/season-2027-auction-list.json`.
+
 The bots now think about the auction the way real teams do, and no two games go the same way.
 
 - **A plan for the day.** At the start of each game, every bot picks a way to spend: big names with cheap fillers, good players in every role, saving money for later, or spending early. Each bot also makes a short list of players it wants most. These change every game.

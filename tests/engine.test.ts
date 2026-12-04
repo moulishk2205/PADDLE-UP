@@ -15,7 +15,7 @@ function check(data: SeasonData, s: ReturnType<typeof createGame>) {
     for (const b of t.squad) { assert.ok(!seen.has(b.id), "sold twice " + b.id); seen.add(b.id); }
   }
 }
-for (const y of [2021, 2022, 2023, 2024, 2025, 2026]) for (const format of ["full", "highlights", "blitz"] as const) for (const bots of ["easy", "sharp", "shark"] as const)
+for (const y of [2021, 2022, 2023, 2024, 2025, 2026, 2027]) for (const format of ["full", "highlights", "blitz"] as const) for (const bots of ["easy", "sharp", "shark"] as const)
   test(`${y} ${format} ${bots}: bots-only auction obeys every rule`, () => {
     const data = load(y); for (let seed = 1; seed <= 3; seed++) { const s = createGame(data, cfg({ season: y, format, bots, seed }), 0); advance(data, s, 1e10); assert.equal(s.phase, "done"); check(data, s); const g = grades(data, s); assert.equal(g.length, s.codes.length); const sim = simulateSeason(data, s); for (const r of sim.table) assert.ok(r.p >= 13 && r.p <= 15, `${y} plays ${r.p}`); assert.equal(sim.playoffs.length, 4); }
   });
@@ -47,7 +47,14 @@ test("room: log replay is identical, late entries roll in, strangers cannot bid 
   const two = emptyRoom(); for (const e of log) { reduce(two, e, src); advanceRoom(two, src, e.ts + 1); } advanceRoom(two, src, 400000); assert.equal(JSON.stringify(one.game), JSON.stringify(two.game));
   add("g", { k: "leave" }, 500000); reduce(one, log.at(-1)!, src); assert.equal(one.game!.cfg.seats.MI!.kind, "bot");
 });
-test("2027 loads as a preview only", () => { const d = load(2027); assert.equal(d.sets, null); assert.throws(() => createGame(d, cfg({ season: 2027 }), 0)); });
+test("2027 uses the official list of 3 December 2026", () => {
+  const d = load(2027); const pool = Object.values(d.players).filter(p => p.b != null);
+  assert.equal(d.open, true); assert.equal(d.upcoming, true); assert.equal(d.sets!.length, 39); assert.equal(pool.length, 282);
+  assert.equal(d.sets![0].code, "BA1"); assert.equal(d.players[d.sets![0].ids[0]].n, "Bevon Jacobs"); assert.equal(d.minBase, 30); assert.equal(d.accelAfter, 10);
+  assert.ok(pool.every(p => p.rp == null), "no real prices before the real auction");
+  assert.equal(pool.filter(p => p.os).length, 74); assert.ok(pool.every(p => p.role !== "BOWL" || p.st), "every bowler has a pace or spin style");
+  const s = createGame(d, cfg({ season: 2027 }), 0); assert.ok(s.queue.length >= 60);
+});
 
 /* ---------- leaving a player, and how bots decide ---------- */
 const seat = (c: Code) => ({ [c]: { kind: "human" as const, pid: c, name: c } });
@@ -71,7 +78,7 @@ test("a bot pays more for a gap than for a role it has already filled", () => {
   assert.equal(more, all);
 });
 
-for (const y of [2022, 2023, 2024, 2025, 2026]) test(`${y}: ten friends run all ten teams with no bots, start to finish`, () => {
+for (const y of [2022, 2023, 2024, 2025, 2026, 2027]) test(`${y}: ten friends run all ten teams with no bots, start to finish`, () => {
   const data = load(y); const src = () => data; const r = emptyRoom(); const log: Entry[] = []; let now = 1000, seed = y;
   const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
   const send = (pid: string, a: RoomAction) => { const e: Entry = { seq: log.length + 1, ts: now, pid, a }; log.push(e); reduce(r, e, src); now++; };

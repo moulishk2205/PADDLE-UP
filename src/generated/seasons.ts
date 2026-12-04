@@ -813,7 +813,7 @@ export const SEASONS: Record<number, SeasonSummary> = {
   ],
   "venue": "Goa",
   "type": "mini",
-  "open": false,
+  "open": true,
   "teams": {
    "CSK": {
     "purse": 2805,
@@ -936,6 +936,9 @@ export const SEASONS: Record<number, SeasonSummary> = {
     ]
    }
   },
-  "shortlist": "2026-12-04"
+  "shortlist": "2026-12-04",
+  "pool": 282,
+  "spent": 0,
+  "sold": 0
  }
 };

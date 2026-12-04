@@ -12,5 +12,9 @@ export const canon=name=>{const k=nk(name);if(alias.has(k))return alias.get(k);c
 export function loadDataset(){
   const file=fs.readdirSync(path.join(ROOT,'data')).find(f=>/^IPL_Auction_Game_Metadata.*\.md$/.test(f));
   const md=fs.readFileSync(path.join(ROOT,'data',file),'utf8');
-  const m=md.match(/^```json\r?\n([\s\S]*?)\r?\n```\s*$/m);if(!m)throw new Error('Missing IPL dataset');return JSON.parse(m[1]);
+  const m=md.match(/^```json\r?\n([\s\S]*?)\r?\n```\s*$/m);if(!m)throw new Error('Missing IPL dataset');const d=JSON.parse(m[1]);
+  // Newer official lists live beside the .md as data/season-<year>-*.json and fill in that season.
+  for(const f of fs.readdirSync(path.join(ROOT,'data')).sort()){const y=/^season-(\d{4})-.*\.json$/.exec(f)?.[1];
+    if(y&&d.seasons[y])Object.assign(d.seasons[y],JSON.parse(fs.readFileSync(path.join(ROOT,'data',f),'utf8')))}
+  return d;
 }

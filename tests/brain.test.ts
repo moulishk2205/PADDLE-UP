@@ -22,7 +22,7 @@ function at(id: string, noStarc = false) {
   s.qi = s.queue.findIndex(x => x.id === id) + 1; s.results[CUMMINS] = { s: "sold", team: "GT", price: 1800, how: "bid", round: 0, bids: 40 }; return { d, s, p: d.players[id] };
 }
 
-for (const y of [2021, 2022, 2023, 2024, 2025, 2026]) for (const format of ["full", "blitz"] as const)
+for (const y of [2021, 2022, 2023, 2024, 2025, 2026, 2027]) for (const format of ["full", "blitz"] as const)
   test(`${y} ${format}: brain 2 auctions obey every rule`, () => { const d = load(y); for (let seed = 1; seed <= 3; seed++) { const s = createGame(d, cfg({ season: y, format, seed }), 0); advance(d, s, 1e10); assert.equal(s.phase, "done"); check(d, s); } });
 
 test("brain 2: same seed, same auction, whether run in tiny steps or one jump", () => {

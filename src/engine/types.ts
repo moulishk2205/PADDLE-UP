@@ -9,6 +9,8 @@ export interface Player {
 }
 export interface SeasonData {
   season: number; venue: string; dates: string[]; type: "mini" | "mega"; open: boolean;
+  /** The player list is out but the real auction has not happened, so there are no real prices yet. */
+  upcoming?: true;
   steps: [number, number][]; minBase: number; accelAfter: number; minSquad: number; maxSquad: number; maxOverseas: number;
   teams: Partial<Record<Code, { name: string; purse: number; squad: string[]; rtm?: number }>>;
   players: Record<string, Player>;
