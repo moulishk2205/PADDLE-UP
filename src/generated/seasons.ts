@@ -942,3 +942,5 @@ export const SEASONS: Record<number, SeasonSummary> = {
   "sold": 0
  }
 };
+// Changes whenever a season file changes, so browsers never use an old cached copy.
+export const DATA_HASH: Record<number, string> = {"2021":"03985ff15c","2022":"2232d8cac4","2023":"557377ad2a","2024":"6da9f1942e","2025":"4cf6cbcb5c","2026":"795bf9e1af","2027":"11c6712a07"};
