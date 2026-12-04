@@ -4,6 +4,7 @@ import { myName, RoomTable } from "@/net/game";
 import { useTable } from "@/ui/bits";
 import { sound } from "@/audio/sound";
 import type { Code } from "@/engine/types";
+import { BRAIN } from "@/engine/brain";
 import GameScreen from "@/ui/GameScreen";
 import Lobby from "@/ui/Lobby";
 import Link from "next/link";
@@ -21,5 +22,6 @@ export default function Page({ params }: { params: Promise<{ code: string }> }) 
   if (t.link === "kicked") return <Msg title="The host removed you" body="You can start your own room or play against bots." />;
   if (!t.room?.host) return <main className="msg"><p className="wait">Opening room {code.toUpperCase()}</p></main>;
   if (!joined) return <main className="msg"><form className="msg-card" onSubmit={e => { e.preventDefault(); const n = name.trim(); if (!n) return; myName.set(n); sound.unlock(); setAsked(true); t.act({ k: "join", name: n }); }}><h1>Join room {t.code}</h1><p>{t.room.members.find(m => m.pid === t.room!.host)?.name ?? "A friend"} is hosting an IPL {t.room.setup.season} auction.</p><label>Your name<input autoFocus value={name} maxLength={18} onChange={e => setName(e.target.value)} placeholder="What friends call you" /></label><button className="cta" disabled={!name.trim() || asked}>{asked ? "Joining" : "Join room"}</button></form></main>;
-  return <>{t.game ? <GameScreen key={t.game.cfg.seed} table={t} onAgain={() => t.act({ k: "again" })} /> : <Lobby table={t} />}{(note || t.link === "lost") && <div className="netnote" role="status">{note || "Connection lost. Reconnecting."}</div>}</>;
+  const old = t.stale || (t.game?.cfg.brain ?? 1) > BRAIN; // this tab is older than the room: its copy of the auction would drift
+  return <>{t.game ? <GameScreen key={t.game.cfg.seed} table={t} onAgain={() => t.act({ k: "again" })} /> : <Lobby table={t} />}{old ? <div className="netnote stale" role="alert">Paddle Up has been updated. Refresh to stay in step with your friends. <button onClick={() => location.reload()}>Refresh</button></div> : (note || t.link === "lost") && <div className="netnote" role="status">{note || "Connection lost. Reconnecting."}</div>}</>;
 }

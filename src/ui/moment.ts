@@ -39,6 +39,21 @@ export const buyLine = (c: Code, id: string) => pick(BUY[c], c + id);
 export const outLine = (c: Code, id: string) => pick(OUT, c + id);
 export const jumpLine = (c: Code, id: string) => pick(JUMP, c + id);
 
+/* ---------- bot brain 2: when a table's plan shows ---------- */
+const surname = (d: SeasonData, id: string) => d.players[id]?.n.split(" ").at(-1) ?? "that one";
+/** What a bot says on its first bid for a player it really wants. Pushing a rival's price is never said out loud while the bidding is on. */
+export function aimLine(s: GameState, d: SeasonData, c: Code, id: string): string | null {
+  const a = s.lot?.id === id ? s.lot.aim?.[c] : undefined; if (!a) return null; const seed = c + id;
+  if (a.k === "target") return pick(["Top of our list.", "We came for this one.", "Not leaving without this one.", "This was the plan all along."], seed);
+  if (a.k === "panic" && a.ref) return pick([`Missed ${surname(d, a.ref)}. Not again.`, "Not losing two in a row.", `We let ${surname(d, a.ref)} go. Not this one.`], seed);
+  if (a.k === "last") return pick(["Last one like this.", "Nobody else like this is left.", "There is no plan B here."], seed);
+  if (a.k === "rich") return pick(["Money to burn.", "Full purse, few places.", "Why keep the money?"], seed);
+  return null;
+}
+export const grudgeLine = (rival: Code, seed: string) => pick([`Not losing to ${rival} twice.`, `Your turn to lose, ${rival}.`, `Not ${rival} again.`], seed);
+/** After the hammer, a table that was only pushing the price lets it slip. */
+export const pushLine = (stuck: boolean, rival: string, seed: string) => stuck ? pick([`That was meant for ${rival}.`, "That was not the plan.", "Well, we own that one now."], seed) : pick([`Enjoy paying that, ${rival}.`, `That cost you, ${rival}.`, `You are welcome, ${rival}.`], seed);
+
 /* ---------- prizes at the end ---------- */
 export interface Award { title: string; team: Code; text: string }
 export function awards(s: GameState, d: SeasonData): Award[] {

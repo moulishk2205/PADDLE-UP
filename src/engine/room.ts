@@ -6,7 +6,7 @@ export interface ChatLine { seq: number; pid: string; name: string; team?: Code;
 export interface Setup { season: number; format: Format; pace: Pace; bots: BotLevel }
 export type RoomAction = Action
   | { k: "create"; setup: Setup; name: string } | { k: "join"; name: string } | { k: "leave" } | { k: "kick"; pid: string }
-  | { k: "pick"; team: Code | null } | { k: "setup"; setup: Partial<Setup> } | { k: "start"; seed: number; rtm?: number } | { k: "chat"; text: string } | { k: "react"; e: string } | { k: "again" }
+  | { k: "pick"; team: Code | null } | { k: "setup"; setup: Partial<Setup> } | { k: "start"; seed: number; rtm?: number; brain?: number } | { k: "chat"; text: string } | { k: "react"; e: string } | { k: "again" }
   | { k: "handover"; team: Code; to: string | "bot" };
 export interface Entry { seq: number; ts: number; pid: string; a: RoomAction }
 export interface RoomState {
@@ -34,7 +34,7 @@ export function reduce(r: RoomState, e: Entry, data: DataSource): void {
     case "setup": if (isHost && !r.game) setup(r, a.setup); return;
     case "start": { if (!isHost || r.game) return; const d = data(r.setup.season); if (!d || !d.sets) return; const seats: GameConfig["seats"] = {};
       for (const c of Object.keys(d.teams) as Code[]) { const pid = r.seats[c]; const m = pid && r.members.find(x => x.pid === pid); seats[c] = m ? { kind: "human", pid: m.pid, name: m.name } : { kind: "bot" }; }
-      r.game = createGame(d, { season: r.setup.season, seed: (Number(a.seed) >>> 0) || 1, format: r.setup.format, pace: r.setup.pace, bots: r.setup.bots, online: true, seats, ...(a.rtm === RTM_SECONDS ? { rtmMs: RTM_SECONDS * 1000 } : {}) }, e.ts); return; }
+      r.game = createGame(d, { season: r.setup.season, seed: (Number(a.seed) >>> 0) || 1, format: r.setup.format, pace: r.setup.pace, bots: r.setup.bots, online: true, seats, ...(a.rtm === RTM_SECONDS ? { rtmMs: RTM_SECONDS * 1000 } : {}), ...(Number.isInteger(a.brain) && a.brain! >= 2 && a.brain! < 100 ? { brain: a.brain } : {}) }, e.ts); return; }
     case "again": if (isHost && r.game?.phase === "done") { r.game = null; } return;
     case "chat": { const text = clean(a.text, 160); if (!text) return; r.chat.push({ seq: e.seq, pid: e.pid, name: me.name, team: teamOf(r, e.pid) ?? undefined, text, ts: e.ts }); if (r.chat.length > 80) r.chat.shift(); return; }
     case "react": { r.reacts.push({ seq: e.seq, pid: e.pid, e: clean(a.e, 8), ts: e.ts }); if (r.reacts.length > 20) r.reacts.shift(); return; }

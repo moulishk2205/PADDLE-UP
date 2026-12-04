@@ -53,7 +53,7 @@ export default function GameScreen({ table, onAgain }: { table: Table; onAgain: 
     {fast ? <section className="desk"><Fast table={table} s={s} d={d} me={me} /></section> : s.phase === "nominate" ? <Nominate table={table} s={s} d={d} me={me} /> : <section className="desk"><Trail s={s} /><LotCard table={table} s={s} d={d} me={me} stars={stars} bid={bid} pass={pass} hall={hall} auto={autoOn ? auto!.max : null} setAuto={m => setAuto(m == null || !s.lot ? null : { lot: s.lot.id, max: m })} /></section>}
     {!fast && <Wipe s={s} d={d} me={me} on={cuts} />}
     <Ticker s={s} d={d} />
-    {!fast && <Bubbles table={table} s={s} hall={hall} />}
+    {!fast && <Bubbles table={table} s={s} d={d} hall={hall} />}
     {!wide && <nav className="dock"><button onClick={() => setSheet("calc")}>Calculator</button><button onClick={() => { setFocus(null); setSheet("squad"); }}>My squad</button><button onClick={() => setSheet("next")}>Next</button>{table.mode === "room" ? <button onClick={() => setSheet("chat")}>Chat</button> : <button onClick={() => setSheet("log")}>Market</button>}</nav>}
     {s.paused && <div className="paused"><div><h2>Auction paused</h2>{table.isHost ? <button className="cta" style={teamVars(me)} onClick={() => { sound.unlock(); table.act({ k: "resume" }); }}>Resume</button> : <p>The host will restart it.</p>}</div></div>}
     {table.mode === "room" && <Reacts table={table} />}
@@ -142,7 +142,7 @@ function whyOut(s: GameState, d: SeasonData, me: Code) {
   return maxBid(d, t) < p.b! ? `You cannot afford the base price. ${fast}` : `You left. ${fast}`;
 }
 /** A bot's main reason for buying, worked out from the squad it had before the sale. */
-function whyBought(s: GameState, d: SeasonData, p: Player): string { const r = s.last!.res; const c = r.team!; if (s.cfg.seats[c]?.kind === "human") return ""; const t = s.teams[c]!; const before = { ...t, squad: t.squad.filter(b => b.id !== p.id), purse: t.purse + r.price!, os: t.os - p.os }; return think(d, { ...s, teams: { ...s.teams, [c]: before } }, c, p).why; }
+function whyBought(s: GameState, d: SeasonData, p: Player): string { const r = s.last!.res; const c = r.team!; if (s.cfg.seats[c]?.kind === "human") return ""; if (s.mind) return r.why ?? ""; const t = s.teams[c]!; const before = { ...t, squad: t.squad.filter(b => b.id !== p.id), purse: t.purse + r.price!, os: t.os - p.os }; return think(d, { ...s, teams: { ...s.teams, [c]: before } }, c, p).why; }
 /** Counts down the time left for a Right to Match choice. */
 function TimeLeft({ table }: { table: Table }) { const ref = useFrame(el => { const s = table.game; if (!s || s.phase !== "rtm") return; const n = Math.max(0, Math.ceil((s.until - (s.paused ? s.pausedAt : table.now())) / 1000)); const t = `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`; if (el.textContent !== t) el.textContent = t; }); return <b className="time-left" role="timer" ref={ref as React.RefObject<HTMLElement>} />; }
 function Rtm({ table, s, d, me }: { table: Table; s: GameState; d: SeasonData; me: Code | null }) {

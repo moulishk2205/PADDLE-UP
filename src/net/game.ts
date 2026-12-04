@@ -1,6 +1,6 @@
 "use client";
 import type { Action, Code, GameConfig, GameState, SeasonData } from "@/engine/types";
-import { advance, apply, createGame, FAST } from "@/engine/engine";
+import { advance, apply, createGame, ENGINE, FAST } from "@/engine/engine";
 import { advanceRoom, emptyRoom, reduce, teamOf, type Entry, type RoomAction, type RoomState } from "@/engine/room";
 import { loadSeason, peekSeason } from "./data";
 
@@ -51,14 +51,14 @@ export function mySecret() { let s = store.get("paddle-up:id"); if (!s) { s = Ar
 export async function myPid() { const b = new TextEncoder().encode("paddle-up:" + mySecret()); if (crypto.subtle) { const h = await crypto.subtle.digest("SHA-256", b); return Array.from(new Uint8Array(h), x => x.toString(16).padStart(2, "0")).join("").slice(0, 12); } return ""; }
 export const myName = { get: () => store.get("paddle-up:name") || "", set: (n: string) => store.set("paddle-up:name", n) };
 export class RoomTable extends Base implements Table {
-  readonly mode = "room" as const; pid = ""; link: Table["link"] = "joining"; private conf: RoomState = emptyRoom(); private view: RoomState = emptyRoom(); private es: EventSource | null = null; private offset = 0; private queue: Entry[] = []; private working = false; private dead = false; private nextSync: ReturnType<typeof setInterval> | 0 = 0; private fails = 0; private lastMsg = 0; code: string; onError: (m: string) => void = () => {};
+  readonly mode = "room" as const; pid = ""; link: Table["link"] = "joining"; /** The site has moved on to a newer version than this tab is running. */ stale = false; private conf: RoomState = emptyRoom(); private view: RoomState = emptyRoom(); private es: EventSource | null = null; private offset = 0; private queue: Entry[] = []; private working = false; private dead = false; private nextSync: ReturnType<typeof setInterval> | 0 = 0; private fails = 0; private lastMsg = 0; code: string; onError: (m: string) => void = () => {};
   constructor(code: string) { super(); this.code = code; void this.boot(); }
   get room() { return this.view; } get game() { return this.view.game; } get isHost() { return !!this.pid && this.view.host === this.pid; } get me() { return teamOf(this.view, this.pid); }
   get joined() { return this.view.members.some(m => m.pid === this.pid); }
   private async boot() { this.pid = await myPid(); await this.sync(); if (this.dead) return; this.open(); this.raf = setInterval(this.tick, 33); this.nextSync = setInterval(() => void this.sync(), 45000); document.addEventListener("visibilitychange", this.wake); }
   private wake = () => { if (!document.hidden) { void this.catchUp(); } };
   private async sync() { // best of several round trips sets the clock
-    let best = 1e9; for (let i = 0; i < 4; i++) { const t0 = performance.now(), d0 = Date.now(); try { const r = await fetch("/api/status", { cache: "no-store" }).then(r => r.json()); const rtt = performance.now() - t0; if (!r.rooms) { this.link = "off"; this.bump(); return; } if (rtt < best) { best = rtt; this.offset = r.now - (d0 + rtt / 2); } } catch { /* keep the old clock */ } }
+    let best = 1e9; for (let i = 0; i < 4; i++) { const t0 = performance.now(), d0 = Date.now(); try { const r = await fetch("/api/status", { cache: "no-store" }).then(r => r.json()); const rtt = performance.now() - t0; if (!r.rooms) { this.link = "off"; this.bump(); return; } if (typeof r.engine === "number" && r.engine !== ENGINE && !this.stale) { this.stale = true; this.bump(); } if (rtt < best) { best = rtt; this.offset = r.now - (d0 + rtt / 2); } } catch { /* keep the old clock */ } }
   }
   private open() {
     if (this.dead || this.link === "off") return; this.es?.close(); const es = new EventSource(`/api/rooms/${this.code}/events?from=${this.seqIn}`); this.es = es;

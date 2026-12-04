@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Bid, Code, GameState, Player, SeasonData } from "@/engine/types";
 import { gaps, kindOf, maxBid, type Kind } from "@/engine/bots";
+import { moodOf, styleName } from "@/engine/brain";
 import { TEAMS } from "@/lib/teams";
 import { crore, money, setName, shortRole } from "@/lib/format";
 import { Flag, Paddle, teamVars } from "./bits";
@@ -54,6 +55,14 @@ export function Slate({ s, d }: { s: GameState; d: SeasonData }) {
   return <div className="slate"><header><h2>{setName(s.setLabel)}</h2><p>{q.length} {q.length === 1 ? "player" : "players"}{q.length > 10 ? `, starting with these` : ""}</p></header><ul>{show.map(x => { const p = d.players[x.id]; return <li key={x.id}><Flag c={p.c} /><span>{p.n}</span><em>{crore(p.b!)}</em></li>; })}</ul>{top && <p className="slate-last">Last set: {sold.length} of {done.length} sold for {money(sum(sold.map(x => x.r.price!)))}. Top buy {d.players[top.id].n}, {top.r.team} at {money(top.r.price!)}.</p>}</div>;
 }
 
+/* ---------- what the bot tables are planning ---------- */
+/** Each bot table's plan for the day and what it seems to be after now. Everyone sees the same thing, like the gossip in a real auction room. */
+function Plans({ s, d, me }: { s: GameState; d: SeasonData; me: Code | null }) {
+  const n = Object.keys(s.results).length; const rows = useMemo(() => s.codes.filter(c => c !== me && s.cfg.seats[c]?.kind !== "human").map(c => ({ c, plan: styleName(s.mind!.plan[c]!.style), now: moodOf(d, s, c) })), [s, d, me, n, s.qi]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!rows.length) return null;
+  return <section><h3>What the bots are planning</h3><ul className="mk-plans">{rows.map(x => <li key={x.c}><Paddle code={x.c} size="s" /><span>{x.now}<small>{x.plan}</small></span></li>)}</ul></section>;
+}
+
 /* ---------- market page ---------- */
 export function Market({ s, d, me }: { s: GameState; d: SeasonData; me: Code | null }) {
   const n = Object.keys(s.results).length; const m = useMemo(() => {
@@ -65,6 +74,7 @@ export function Market({ s, d, me }: { s: GameState; d: SeasonData; me: Code | n
   }, [s, d, n, s.qi]); // eslint-disable-line react-hooks/exhaustive-deps
   const most = Math.max(1, ...m.need.flatMap(x => [x.left, x.short.length])), hiA = Math.max(1, ...m.avg.map(x => x.a)), hiT = Math.max(1, ...m.teams.map(x => x.v));
   return <div className="market"><p className="mk-top">{m.sold.length ? <><b>{money(m.spent)}</b> spent on {m.sold.length} {m.sold.length === 1 ? "player" : "players"}. {money(m.left)} still in the room.</> : <><b>{money(m.left)}</b> in the room and nobody sold yet.</>}{m.diff != null && <> Prices are <b>{Math.abs(m.diff) < .02 ? "about the same as" : `${Math.round(Math.abs(m.diff) * 100)}% ${m.diff > 0 ? "above" : "below"}`}</b> the real auction.</>}</p>
+    {s.mind && <Plans s={s} d={d} me={me} />}
     <section><h3>Who is needed, who is left</h3><p className="mk-key"><i className="k1" />Players to come<i className="k2" />Teams short</p>{m.need.map(x => <div className="mk-need" key={x.k} title={x.short.length ? `Short: ${x.short.join(", ")}` : "No team is short"}><span>{x.name}{me && x.short.includes(me) ? <em>you too</em> : null}</span><div><i><u className="k1" style={{ width: `${x.left / most * 100}%` }} /></i><b>{x.left}</b><i><u className="k2" style={{ width: `${x.short.length / most * 100}%` }} /></i><b>{x.short.length}</b></div>{x.short.length > x.left && x.left < 6 ? <strong>Scarce</strong> : <strong />}</div>)}</section>
     {m.sold.length > 0 && <><section><h3>Average price, cr</h3>{m.avg.filter(x => x.n).map(x => <div className="mk-bar" key={x.k} title={`${x.n} sold`}><span>{x.name}</span><i><u style={{ width: `${x.a / hiA * 100}%` }} /></i><b>{crore(x.a)}</b></div>)}</section>
       <section><h3>Biggest buys</h3><ol className="mk-top5">{m.top.map(x => <li key={x.id}><Paddle code={x.c} size="s" /><span>{x.p.n}<small>{x.p.rp != null ? `Real ${crore(x.p.rp)}` : "Unsold in real life"}</small></span><b>{crore(x.price)}</b></li>)}</ol></section>

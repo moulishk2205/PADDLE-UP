@@ -2,6 +2,19 @@
 
 An IPL auction game. Play against bots, or make a room and play with friends.
 
+## What is new in version 1.2
+
+The bots now think about the auction the way real teams do, and no two games go the same way.
+
+- **A plan for the day.** At the start of each game, every bot picks a way to spend: big names with cheap fillers, good players in every role, saving money for later, or spending early. Each bot also makes a short list of players it wants most. These change every game.
+- **Supply and demand.** A bot counts how many players like this one are still to come, and how many teams look short of them. It checks Indian and overseas players separately, and fast bowlers and spinners separately. When few are left, prices rise. When plenty are left, bots can walk away.
+- **Saving for its main target.** A bot keeps money back for the players on its list. In a mini auction, that is where record prices come from.
+- **Losing a fight changes things.** A bot that just lost a bidding war pays more for the next good player of the same kind. If a better one is still to come, it waits for that one. In 2024, Starc now usually goes for more than Cummins, as he did in real life.
+- **Pushing a rival's price.** Now and then, a bot bids up a player a richer rival badly needs. It never pushes past what the player is fairly worth, so if it gets stuck with the player, it is not a disaster.
+- **Right to Match.** A team holding a Right to Match card for a player lets the others set the price, then decides whether to match.
+- **You can see their thinking.** Bots say what they are after when they bid, like "Missed Cummins. Not again." After each sale, a line explains why the buyer bought. The Market tab shows each bot's plan and who it is chasing.
+- Games started before this update, and saved games, keep the old bots, so they replay exactly as they were played. From now on, if a friend's tab is running an older version, it asks them to refresh.
+
 ## What is new in version 1.1
 
 - Each auction is held in a 3D copy of its real room: a hotel ballroom for 2021 to 2023, red beams in Dubai for 2024, gold arches in Jeddah for 2025 and a lit roof in Abu Dhabi for 2026. The site's colours change with the room.

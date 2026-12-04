@@ -28,6 +28,8 @@ export interface GameConfig {
   seats: Partial<Record<Code, Seat>>;
   /** How long a person gets for each Right to Match choice. Games started before this existed have none and keep the short timer, so a room in play never goes out of step. */
   rtmMs?: number;
+  /** Which bot brain the game uses. Missing means the first one, so older rooms and saves replay exactly as they were played. */
+  brain?: number;
 }
 export interface Bought { id: string; price: number | null; how: "kept" | "bid" | "rtm" | "desk" }
 export interface TeamState { code: Code; purse: number; squad: Bought[]; os: number; rtm: number; keptC: number; keptU: number }
@@ -35,10 +37,20 @@ export interface Bid { team: Code; amt: number; t: number }
 export interface Lot {
   id: string; round: number; ask: number; price: number; leader: Code | null; bids: Bid[]; openedAt: number; lastAt: number; deadline: number;
   call: number; passed: Code[]; rush?: number; ceil: Partial<Record<Code, number>>; plan: { team: Code; at: number } | null;
+  /** Brain 2 only: each bot's main reason and its special aim for this player, fixed when the lot opens. */
+  why?: Partial<Record<Code, string>>; aim?: Partial<Record<Code, Aim>>;
 }
+/** What a bot is really after on one player. `ref` is a player id or a team code; `own` is what the player is worth to the bot itself. */
+export interface Aim { k: "target" | "panic" | "last" | "rich" | "drain" | "wait" | "hold"; ref?: string; own?: number }
+export type Style = "stars" | "depth" | "patient" | "early";
+/** A bot table's plan for one game: how it spends, how bold it feels, and the players it wants most. */
+export interface Plan { style: Style; bold: number; targets: string[] }
+/** A bidding fight a table lost: who beat it, for whom, how close it got (top bid over price), and when (lots opened so far). */
+export interface Loss { team: Code; by: Code; id: string; g: string; n: number; near: number; hot: boolean }
+export interface Mind { plan: Partial<Record<Code, Plan>>; lost: Loss[]; n: number }
 export interface RtmState { team: Code; buyer: Code; price: number; stage: "ask" | "raise" | "match"; until: number; finalPrice: number; botAt: number | null; botSays: number | null }
 export type Phase = "intro" | "setcard" | "lot" | "rtm" | "result" | "nominate" | "done";
-export interface Result { s: "sold" | "unsold"; team?: Code; price?: number; how?: "bid" | "rtm" | "desk"; under?: Code; round: number; bids: number }
+export interface Result { s: "sold" | "unsold"; team?: Code; price?: number; how?: "bid" | "rtm" | "desk"; under?: Code; round: number; bids: number; why?: string }
 export interface GameEvent { id: number; t: number; k: "start" | "set" | "open" | "bid" | "sold" | "unsold" | "rtmAsk" | "rtmRaise" | "rtmMatch" | "rtmNo" | "rtmYes" | "nominate" | "round" | "pause" | "resume" | "seat" | "done" | "full"; team?: Code; amt?: number; pid?: string; text?: string; jump?: boolean }
 export interface GameState {
   cfg: GameConfig; t: number; phase: Phase; until: number; paused: boolean; pausedAt: number; speed: number; rng: number;
@@ -47,6 +59,8 @@ export interface GameState {
   lot: Lot | null; rtm: RtmState | null; last: { id: string; res: Result } | null;
   results: Record<string, Result>; unsold: string[]; noms: Partial<Record<Code, string[]>>; nomDone: Code[];
   ev: GameEvent[]; evId: number; vLeft: number; vStart: number; purseStart: number;
+  /** Brain 2 only: each table's plan and the fights it has lost. */
+  mind?: Mind;
 }
 export type Action =
   | { k: "bid"; team: Code; lot: string; amt: number }

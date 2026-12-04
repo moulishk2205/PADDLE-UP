@@ -47,7 +47,7 @@ export default function Home() {
         <form className="join" onSubmit={e => { e.preventDefault(); enter(); }}><label>Have a room code?<input value={join} onChange={e => setJoin(e.target.value.toUpperCase().slice(0, 5))} placeholder="ABCDE" autoCapitalize="characters" autoComplete="off" spellCheck={false} /></label><button className="ghost">Join room</button></form>
         {err && <p className="err" role="alert">{err}</p>}</section>
       <Sheet open={how} onClose={() => setHow(false)} title="How to play"><HowTo /></Sheet>
-      <footer className="foot">A fan-made game. Not connected to the IPL, the BCCI or any franchise. Team names and logos belong to their owners. Pools, purses and reserve prices come from published IPL lists. Final prices come from Wikipedia. Player ratings are our own opinion. Version 1.1.</footer>
+      <footer className="foot">A fan-made game. Not connected to the IPL, the BCCI or any franchise. Team names and logos belong to their owners. Pools, purses and reserve prices come from published IPL lists. Final prices come from Wikipedia. Player ratings are our own opinion. Version 1.2.</footer>
     </div>
   </main>;
 }

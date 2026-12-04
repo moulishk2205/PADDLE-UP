@@ -8,7 +8,7 @@ const load = (y: number): SeasonData => JSON.parse(fs.readFileSync(new URL(`../p
 for (const y of [2025, 2026]) for (const bots of ["easy", "sharp", "shark"] as const) {
   const data = load(y); let ranks: number[] = [], tried = 0, won = 0, lotMs: number[] = [], rushMs: number[] = [], bidsFaced = 0; const teams = Object.keys(data.teams) as Code[]; const N = 20;
   for (let seed = 1; seed <= N; seed++) {
-    const me = teams[seed % teams.length]; const cfg: GameConfig = { season: y, seed, format: "highlights", pace: "quick", bots, online: false, seats: { [me]: { kind: "human", pid: "x", name: "x" } } };
+    const me = teams[seed % teams.length]; const cfg: GameConfig = { season: y, seed, format: "highlights", pace: "quick", bots, online: false, seats: { [me]: { kind: "human", pid: "x", name: "x" } }, ...(process.env.BRAIN ? { brain: Number(process.env.BRAIN) } : {}) };
     const s = createGame(data, cfg, 0); let now = 0, cur = "", lim = 0, left = 0, guard = 0;
     while (s.phase !== "done" && guard++ < 400000) {
       now += 250; advance(data, s, now); const l = s.lot;

@@ -6,7 +6,7 @@ const years = process.argv[2] ? [Number(process.argv[2])] : [2021, 2022, 2023, 2
 for (const y of years) for (const format of ["full", "highlights", "blitz"] as const) {
   const data = load(y); let R: number[] = [], big: number[] = [], lots = 0, dur = 0, left = 0, sold = 0, desk = 0, tops: string[] = [], uns = 0, corr: [number, number][] = []; const N = 6; let squads: number[] = [];
   for (let seed = 1; seed <= N; seed++) {
-    const cfg: GameConfig = { season: y, seed, format, pace: "brisk", bots: "sharp", online: false, seats: {} };
+    const cfg: GameConfig = { season: y, seed, format, pace: "brisk", bots: "sharp", online: false, seats: {}, ...(process.env.BRAIN ? { brain: Number(process.env.BRAIN) } : {}) };
     const s = createGame(data, cfg, 0); advance(data, s, 1e9); dur += s.ev.at(-1)!.t / 60000;
     const res = Object.entries(s.results); for (const [id, r] of res) { if (r.how === "desk") { desk++; continue; } lots++; if (r.s === "sold") { sold++; const p = data.players[id]; if (p.rp) { R.push(r.price! / p.rp); corr.push([r.price!, p.rp]); if (p.rp >= 800) big.push(r.price! / p.rp); } } else uns++; }
     for (const c of s.codes) { left += s.teams[c]!.purse; squads.push(s.teams[c]!.squad.length); }

@@ -18,7 +18,7 @@ export const PERSONAS: Record<Code, Persona> = {
 export type Kind = "BAT" | "WK" | "AR" | "P" | "S";
 export const kindOf = (p: Player): Kind => p.role === "BOWL" ? (p.st === "S" ? "S" : "P") : p.role;
 export const TARGET: Record<Kind, number> = { BAT: 6, WK: 3, AR: 6, P: 6, S: 4 };
-const STARTERS: Record<Kind, number> = { BAT: 4, WK: 2, AR: 3, P: 3, S: 2 };
+export const STARTERS: Record<Kind, number> = { BAT: 4, WK: 2, AR: 3, P: 3, S: 2 };
 
 export function kindCounts(data: SeasonData, t: TeamState): Record<Kind, number> {
   const k: Record<Kind, number> = { BAT: 0, WK: 0, AR: 0, P: 0, S: 0 };
@@ -67,7 +67,7 @@ export function market(data: SeasonData, s: GameState): Market {
   all.sort((a, b) => b - a); let talent = 0; const n = Math.min(all.length, places, lots + 1 + (s.maxRounds - s.round) * 22); for (let i = 0; i < n; i++) talent += all[i];
   return { left, wants, lots, infl: money / Math.max(200, talent), perPlace: money / Math.max(1, places) };
 }
-const LEVEL = { easy: { sig: .3, lift: .74 }, sharp: { sig: .22, lift: .89 }, shark: { sig: .17, lift: 1.05 } };
+export const LEVEL = { easy: { sig: .3, lift: .74 }, sharp: { sig: .22, lift: .89 }, shark: { sig: .17, lift: 1.05 } };
 export interface Thought { limit: number; why: string }
 /** Everything a bot weighs up when a player is called. The limit is the most it will pay; `why` is its main reason. */
 export function think(data: SeasonData, s: GameState, code: Code, p: Player, mk: Market = market(data, s)): Thought {
@@ -77,7 +77,7 @@ export function think(data: SeasonData, s: GameState, code: Code, p: Player, mk:
   const mine = t.squad.map(b => data.players[b.id]).filter(q => kindOf(q) === k).map(q => q.r).sort((a, b) => b - a); const slots = STARTERS[k]; const holder = mine[slots - 1] ?? 57; const up = p.r - holder; const g = gaps(data, t);
   let need: number, why: string;
   if (up >= 3) { need = .86 + Math.min(16, up) * .024 + (g[k] >= slots ? .12 : g[k] > 0 ? .05 : -.1); why = g[k] >= slots ? `had no first-choice ${NAME[k]}` : g[k] > 0 ? `still needed ${g[k] === 1 ? "one more" : g[k]} ${g[k] === 1 ? NAME[k] : PLURAL[k]}` : `wanted a better ${NAME[k]}`; }
-  else if (mine.length < TARGET[k]) { need = .46 + .05 * (TARGET[k] - mine.length); why = `wanted cover for its ${PLURAL[k]}`; }
+  else if (mine.length < TARGET[k]) { need = .46 + .05 * (TARGET[k] - mine.length); why = `wanted cover for their ${PLURAL[k]}`; }
   else { need = .24; why = "took a bargain"; }
   if (p.os) { const good = t.squad.filter(b => data.players[b.id].os && data.players[b.id].r >= 74).length; const free = data.maxOverseas - t.os; if (good >= 4) need *= up > 8 ? .8 : .6; if (good >= 6) need *= .6; if (free <= 1) need *= .85; }
   // 2. Supply and demand: can I wait for someone similar?
@@ -104,8 +104,8 @@ export function think(data: SeasonData, s: GameState, code: Code, p: Player, mk:
   if (v > 1500) v = 1500 * Math.pow(v / 1500, .58); // past fifteen crore every extra crore needs a much better reason
   return { limit: Math.round(Math.min(v, maxBid(data, t))), why };
 }
-const NAME: Record<Kind, string> = { BAT: "batter", WK: "keeper", AR: "all-rounder", P: "fast bowler", S: "spinner" };
-const PLURAL: Record<Kind, string> = { BAT: "batters", WK: "keepers", AR: "all-rounders", P: "fast bowlers", S: "spinners" };
+export const NAME: Record<Kind, string> = { BAT: "batter", WK: "keeper", AR: "all-rounder", P: "fast bowler", S: "spinner" };
+export const PLURAL: Record<Kind, string> = { BAT: "batters", WK: "keepers", AR: "all-rounders", P: "fast bowlers", S: "spinners" };
 /** The most this bot will pay for this player, fixed when the lot opens. */
 export function botCeiling(data: SeasonData, s: GameState, code: Code, p: Player, mk?: Market): number { return think(data, s, code, p, mk).limit; }
 /** Chance that a bot in a bidding war puts its paddle down at this price, judged afresh at every raise. */
