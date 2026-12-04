@@ -1,17 +1,17 @@
 "use client";
 import { useEffect, useRef } from "react";
 import type { GameState, SeasonData } from "@/engine/types";
-import type { Table } from "@/net/game";
+import { store, type Table } from "@/net/game";
 import { sound } from "@/audio/sound";
 import { SAY } from "@/lib/teams";
 import { isRecord, warOf } from "./moment";
-import { kindOf } from "@/engine/bots";
-import { catName, COUNTRY, money, roleName, seasonDate, setName, splitName, spoken } from "@/lib/format";
+import { kindCounts, kindOf, TARGET, type Kind } from "@/engine/bots";
+import { catName, COUNTRY, crore, money, roleName, seasonDate, setName, splitName, spoken } from "@/lib/format";
 import type { HallT } from "./HallView";
 /** Turns game events into what you see and hear in the hall. */
 export function useFx(table: Table, hall: HallT | null, starred: Set<string>) {
   const seen = useRef(new Set<string>()); const call = useRef(""); const fight = useRef(""); const s = table.game, d = table.data; const version = table.version;
-  useEffect(() => { if (s && d && hall) wall(hall, s, d); }, [hall, version, s, d]);
+  useEffect(() => { if (s && d && hall) wall(hall, s, d, table.me); }, [hall, version, s, d, table.me]);
   useEffect(() => {
     if (!s || !d) return; const fast = s.speed > 4; const fresh = s.ev.filter(e => !seen.current.has(key(e)) && s.t - e.t < 1600); for (const e of s.ev) seen.current.add(key(e)); if (seen.current.size > 4000) seen.current = new Set(s.ev.map(key));
     if (fast) { if (fresh.some(e => e.k === "done")) { hall?.rest(); sound.clap(1); } return; }
@@ -19,10 +19,10 @@ export function useFx(table: Table, hall: HallT | null, starred: Set<string>) {
       const p = e.pid ? d.players[e.pid] : null;
       switch (e.k) {
         case "start": sound.say(`Good afternoon, and welcome to the IPL ${d.season} player auction in ${d.venue}.`); break;
-        case "set": hall?.rest(); sound.set(); sound.say(`We move to ${setName(e.text || "").toLowerCase()}.`); break;
+        case "set": hall?.rest(); if (e.id > 2) hall?.crane(); sound.set(); sound.say(`We move to ${setName(e.text || "").toLowerCase()}.`); break;
         case "open": { hall?.rest(); sound.open(); if (p) sound.say(`${p.n}. ${p.os ? COUNTRY[p.c] + ". " : ""}${roleName(p)}. Base price, ${spoken(p.b!)}.`, { rate: 1 }); if (p && starred.has(p.id)) setTimeout(() => sound.set(), 260); break; }
         case "bid": { const n = s.lot?.id === e.pid ? s.lot!.bids.length : 1; hall?.bid(e.team!, n); if (s.lot?.rush) { sound.flick(); break; } sound.still(); sound.paddle(e.team === table.me); if (e.jump || n === 14) sound.gasp(); const pv = s.lot?.bids.at(-2)?.team ?? null; const w = s.lot?.id === e.pid ? warOf(s.lot) : null; if (pv && pv === table.me && e.team !== table.me) { setTimeout(() => sound.lost(), 90); buzz([40, 50, 40]); } else if (e.team === table.me) buzz(25); sound.heat(Math.min(1, n / 26 + (w ? .3 : 0))); const wk = w ? `${e.pid}|${w.a}|${w.b}` : ""; if (w && wk !== fight.current) { fight.current = wk; sound.swell(); hall?.war([w.a, w.b]); sound.say(`${SAY[w.a]} against ${SAY[w.b]}!`, { kind: "bid", rate: 1.12, pitch: 1.04 }); break; } if (!w && fight.current) { fight.current = ""; hall?.war(null); } sound.bidCall(e.team!, e.amt!, n, !!w); break; }
-        case "sold": { const big = (e.amt || 0) >= 1000; const cut = !s.lot?.rush; hall?.hammer(e.team!, cut && (big || e.team === table.me && (e.amt || 0) >= 500)); hall?.setTint(e.team!); hall?.war(null); fight.current = ""; sound.still(); sound.heat(0); sound.gavel(big); const rec = isRecord(s, e.pid!); if (e.team === table.me) buzz([60, 40, 120]); if (rec) setTimeout(() => sound.record(), 420); sound.say(`${e.text === "rtm" ? "Matched, and sold" : "Sold"}! To ${SAY[e.team!]}, for ${spoken(e.amt!)}.${rec ? " The highest price of the day!" : ""}`, { rate: 1.04, pitch: big ? 1.06 : .97 }); setTimeout(() => sound.clap(Math.min(1, (e.amt || 0) / 1800)), 240); break; }
+        case "sold": { const big = (e.amt || 0) >= 1000; const show = !s.lot?.rush && (big || e.team === table.me && (e.amt || 0) >= 500); hall?.hammer(e.team!, show); if (show) { sound.shutters(big ? 16 : 8); if (cuts()) sound.sting(); } hall?.setTint(e.team!); hall?.war(null); fight.current = ""; sound.still(); sound.heat(0); sound.gavel(big); const rec = isRecord(s, e.pid!); if (e.team === table.me) buzz([60, 40, 120]); if (rec) setTimeout(() => sound.record(), 420); sound.say(`${e.text === "rtm" ? "Matched, and sold" : "Sold"}! To ${SAY[e.team!]}, for ${spoken(e.amt!)}.${rec ? " The highest price of the day!" : ""}`, { rate: 1.04, pitch: big ? 1.06 : .97 }); setTimeout(() => sound.clap(Math.min(1, (e.amt || 0) / 1800)), 240); break; }
         case "unsold": sound.still(); sound.heat(0); hall?.war(null); hall?.hammer(null, false); sound.gavel(); sound.say("Unsold.", { rate: 1 }); break;
         case "rtmAsk": hall?.call(0); sound.gasp(); sound.still(); if (e.team === table.me) buzz([80, 60, 80]); sound.say(`${SAY[e.team!]}, will you use your right to match?`, { rate: 1 }); break;
         case "rtmYes": hall?.leader(e.team!); sound.say(`${SAY[e.team!]} will match. One final raise is allowed.`); break;
@@ -38,11 +38,19 @@ export function useFx(table: Table, hall: HallT | null, starred: Set<string>) {
   const rushing = !!s?.lot?.rush && s.phase === "lot"; useEffect(() => { if (rushing) { sound.hush(); sound.whoosh(); } }, [rushing]);
   useEffect(() => () => { sound.hush(); sound.still(); sound.heat(0); }, []);
 }
+/** Whether the player wants the TV camera moves and wipes. */
+const cuts = () => store.get("paddle-up:cuts") !== "0" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
 /** A short shake on phones that allow it. */
 function buzz(p: number | number[]) { try { if (matchMedia("(pointer: coarse)").matches) navigator.vibrate?.(p); } catch { /* not supported */ } }
 const key = (e: GameState["ev"][number]) => `${e.id}|${e.k}|${e.team}|${e.amt}|${e.pid}`;
-function wall(h: HallT, s: GameState, d: SeasonData) {
-  const l = s.lot; const p = l ? d.players[l.id] : null;
+const NEEDS: [Kind, string][] = [["BAT", "Batters"], ["WK", "Keepers"], ["AR", "All-rounders"], ["P", "Fast bowlers"], ["S", "Spinners"]];
+/** What the side screens and the laptop on your desk show. */
+function board(h: HallT, s: GameState, d: SeasonData, me: GameState["codes"][number] | null) {
+  const l = s.phase === "result" || !s.lot ? null : s.lot; const p = l ? d.players[l.id] : null; const t = me ? s.teams[me] : null; const k = t ? kindCounts(d, t) : null;
+  h.setBoard({ season: s.cfg.season, rows: s.codes.map(c => ({ c, purse: s.teams[c]!.purse, start: d.teams[c]!.purse, n: s.teams[c]!.squad.length })), top: Object.entries(s.results).filter(([, r]) => r.s === "sold" && r.how !== "desk" && r.team && r.price).sort((a, b) => b[1].price! - a[1].price!).slice(0, 4).map(([id, r]) => ({ n: d.players[id].n, c: r.team!, p: r.price! })), bids: (l ?? (s.phase === "result" && s.lot && s.last?.id === s.lot.id ? s.lot : null))?.bids.map(b => ({ c: b.team, a: b.amt })) ?? [], call: s.phase === "lot" ? l?.call ?? 0 : 0, base: p ? money(p.b!) : "", cap: p ? catName(p) || "Capped" : "", last: p?.pt ?? "", matches: p?.m != null ? String(p.m) : "", desk: t && k && me ? { c: me, purse: `₹${crore(t.purse)} cr`, places: `${t.squad.length} of 25`, needs: NEEDS.map(([x, n]) => [n, Math.min(TARGET[x], k[x]), TARGET[x]] as [string, number, number]) } : null });
+}
+function wall(h: HallT, s: GameState, d: SeasonData, me: GameState["codes"][number] | null) {
+  board(h, s, d, me); const l = s.lot; const p = l ? d.players[l.id] : null;
   if (s.speed > 4 && s.phase !== "done") return h.setWall({ kind: "title", top: `IPL ${s.cfg.season}`, big: "Fast-forward", sub: "The auction is running on its own" });
   if (s.phase === "intro") h.setWall({ kind: "title", top: "Player auction", big: `IPL ${d.season}`, sub: `${d.venue}, ${seasonDate(d.dates)}` });
   else if (s.phase === "setcard") h.setWall({ kind: "set", top: "Coming up", big: setName(s.setLabel), sub: `${s.queue.filter((q, i) => i >= s.qi && q.set === s.setNow).length} players` });
