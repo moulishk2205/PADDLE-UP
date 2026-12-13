@@ -1,4 +1,4 @@
-import type { Code, GameState, Player, SeasonData } from "./types.ts";
+import type { Bought, Code, GameState, Player, Role, SeasonData, TeamState } from "./types.ts";
 import { gauss, hash, mulberry } from "./rng.ts";
 import { batSkill, bowlSkill, isPace, pickXI, type XiPlan } from "./xi.ts";
 
@@ -42,4 +42,15 @@ export function simulateSeason(data: SeasonData, s: GameState): SeasonSim {
 export function grades(data: SeasonData, s: GameState) {
   const all = s.codes.map(c => ({ code: c, st: strength(data, s.teams[c]!.squad.map(b => b.id)) })).sort((a, b) => b.st.total - a.st.total);
   return all.map((x, i) => ({ ...x, rank: i + 1 }));
+}
+
+export type Via = "bid" | "rtm" | "desk" | "retained" | "traded" | "draft";
+export interface SquadRow { p: Player; price: number | null; via: Via }
+/** How a player joined. The season data has no price for players who were already in the squad when the auction began. */
+export const viaOf = (p: Player, b: Bought): Via => b.how !== "kept" ? b.how : p.entry === "trade" ? "traded" : p.entry === "draft" ? "draft" : "retained";
+const GROUPS: [Role, string][] = [["BAT", "Batters"], ["WK", "Wicketkeepers"], ["BOWL", "Bowlers"], ["AR", "All-rounders"]];
+/** The whole squad by role, best players first. */
+export function roster(data: SeasonData, t: TeamState): { role: Role; title: string; list: SquadRow[] }[] {
+  const all = t.squad.map(b => ({ p: data.players[b.id], price: b.price, via: viaOf(data.players[b.id], b) })).sort((a, b) => b.p.r - a.p.r || (a.p.n < b.p.n ? -1 : 1));
+  return GROUPS.map(([role, title]) => ({ role, title, list: all.filter(x => x.p.role === role) })).filter(g => g.list.length);
 }

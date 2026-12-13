@@ -188,3 +188,45 @@ export function overMap(rows: BowlSlot[]): (Player | null)[] {
   }
   return out;
 }
+
+/** An eleven somebody picked themself, judged by the same yardstick as the strongest side. */
+export interface OwnXi {
+  order: BatSlot[]; bowling: BowlSlot[]; cover: Player | null;
+  /** `first` is what the named eleven does before the swap: bat, then bring on a bowler, or bowl, then bring on a batter. */
+  impact: { p: Player; out: Player; first: "bat" | "bowl" } | null;
+  runs: { bat: number; bowl: number; total: number }; overseas: number;
+  /** Rules this side breaks. Empty when it could take the field. */
+  problems: string[];
+  /** Allowed, but a real team would worry. */
+  notes: string[];
+}
+/** The batting order that suits these players best. */
+export const sortXI = (ps: Player[]): Player[] => batOrder(ps.slice(0, 11)).order;
+/** A batter who comes on later goes in wherever suits him best. Everyone else keeps the order they were given. */
+const slotIn = (ten: Player[], p: Player) => Math.max(...Array.from({ length: ten.length + 1 }, (_, i) => batRuns([...ten.slice(0, i), p, ...ten.slice(i)])));
+const batRuns = (order: Player[]) => order.reduce((a, p, i) => a + BALLS[i] * (eff(p, i + 1) - PAR) * PER_BALL, 0);
+/** Judges a batting order as given, with or without an Impact Player. The best player to swap out is worked out here; `prefer` wins when several would do equally well. */
+export function ownXI(picked: Player[], sub: Player | null = null, prefer: Player | null = null): OwnXi {
+  const xi = picked.slice(0, 11), os = osOf(xi), problems: string[] = [], notes: string[] = [];
+  if (xi.length < 11) problems.push(`Pick ${11 - xi.length} more`);
+  if (os > 4) problems.push("Only four overseas players can start");
+  if (!xi.some(p => p.role === "WK")) problems.push("You need a wicketkeeper");
+  if (sub?.os && os >= 4) problems.push("An overseas Impact Player needs three or fewer overseas starters");
+  let field = xi, impact: OwnXi["impact"] = null, bat = batRuns(xi), bowl = bowlValue(xi);
+  if (sub && xi.length === 11 && !xi.includes(sub)) {
+    let top = -1e9; const base = { bat, bowl };
+    for (const out of prefer && xi.includes(prefer) ? [prefer, ...xi.filter(p => p !== prefer)] : xi) {
+      const ten = xi.filter(p => p !== out), eleven = [...ten, sub]; if (!eleven.some(p => p.role === "WK") || osOf(eleven) > 4) continue;
+      const w = bowlValue(eleven), b = slotIn(ten, sub);
+      if (base.bat + w > top + 1e-9) { top = base.bat + w; impact = { p: sub, out, first: "bat" }; bat = base.bat; bowl = w; field = eleven; }
+      if (b + base.bowl > top + 1e-9) { top = b + base.bowl; impact = { p: sub, out, first: "bowl" }; bat = b; bowl = base.bowl; field = xi; }
+    }
+  }
+  const keeper = pickKeeper(impact ? xi.filter(p => p !== impact!.out) : xi) ?? pickKeeper(xi); const pl = plan(field); const real = field.filter(bowls);
+  if (xi.length === 11) {
+    if (real.length < 5) notes.push("Fewer than five real bowlers"); else if (real.length < 6) notes.push("No sixth bowler for an off day");
+    if (!real.some(p => !isPace(p))) notes.push("No spinner for the middle overs"); if (real.filter(isPace).length < 2) notes.push("Only one fast bowler, or none");
+    if (!xi.slice(0, 2).every(p => slotOf(p) === "O")) notes.push("Short of a real opener at the top");
+  }
+  return { order: xi.map((p, i) => ({ p, pos: i + 1, job: job(p, i + 1), keeper: p === keeper })), bowling: pl.rows, cover: pl.cover, impact, runs: { bat, bowl, total: bat + bowl }, overseas: os, problems, notes };
+}

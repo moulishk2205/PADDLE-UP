@@ -1,22 +1,23 @@
 "use client";
 import type { Player } from "@/engine/types";
 import { overMap, type XiPlan } from "@/engine/xi";
-import { crore } from "@/lib/format";
+import { money } from "@/lib/format";
+import { Plane } from "./bits";
 
 const TONES = ["#0e4a35", "#c27c0e", "#5b4fa8", "#b23d3d", "#2f7f9a", "#6c7a2e"];
 const initials = (n: string) => n.split(/\s+/).filter(Boolean).map(w => w[0]).join("").slice(0, 3).toUpperCase();
 const signed = (v: number) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}`;
 
 /** The team sheet: batting order, Impact Player, bowling plan by phase, and who sits out and why. */
-export default function TeamSheet({ plan, price, title = "Playing eleven" }: { plan: XiPlan; price?: Map<string, { price?: number | null; how?: string }>; title?: string }) {
-  const tag = (p: Player) => { const b = price?.get(p.id); return b ? (b.price == null ? "kept" : `${crore(b.price)}${b.how === "rtm" ? " RTM" : ""}`) : null; };
+export default function TeamSheet({ plan, price, title = "Playing eleven" }: { plan: XiPlan; price?: Map<string, { price?: number | null; how?: string; tag?: string }>; title?: string }) {
+  const tag = (p: Player) => { const b = price?.get(p.id); return b ? (b.price == null ? b.tag ?? "Retained" : `${money(b.price)}${b.how === "rtm" ? " RTM" : ""}`) : null; };
   const tone = new Map(plan.bowling.map((r, i) => [r.p, TONES[i % TONES.length]]));
   const overs = overMap(plan.bowling); const full = plan.order.length >= 11;
   return <section className="sheet">
     <h2>{title}</h2>
     {full && <p className="sheet-sum">About <b>{signed(plan.runs.total)} runs</b> a match better than an average side: {signed(plan.runs.bat)} with the bat, {signed(plan.runs.bowl)} with the ball. {plan.overseas} overseas in the eleven.</p>}
     <ol className="bat-order">{plan.order.map(o => <li key={o.p.id} className={plan.impact?.out === o.p ? "out" : ""}>
-      <b className="no">{o.pos}</b><span className="nm">{o.p.n}{o.keeper && <em className="wk">keeper</em>}{o.p.os ? <em>{o.p.c}</em> : null}</span><i>{o.job}</i>{price && <b className="pr">{tag(o.p)}</b>}</li>)}</ol>
+      <b className="no">{o.pos}</b><span className="nm">{o.p.n}{o.keeper && <em className="wk">keeper</em>}{o.p.os ? <Plane c={o.p.c} /> : null}</span><i>{o.job}</i>{price && <b className="cost">{tag(o.p)}</b>}</li>)}</ol>
     {plan.impact && <div className="impact"><span className="impact-k">Impact Player</span><p><b>{plan.impact.p.n}</b>{plan.impact.p.os ? <em>{plan.impact.p.c}</em> : null} comes on for <b>{plan.impact.out.n}</b>. Batting first, {plan.impact.out.n.split(" ").slice(-1)[0]} bats and then makes way for an extra bowler. Bowling first, the swap goes the other way.</p></div>}
     {full && plan.bowling.length >= 5 && <>
       <h3>Who bowls when</h3>

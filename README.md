@@ -10,6 +10,7 @@ An IPL auction game. Play against bots, or make a room and play with friends.
 - Five main bowlers with 4 overs each, plus a sixth option. The bowling plan splits the 20 overs into powerplay, middle and death.
 - A wicketkeeper, and batting deep enough to reach No. 8.
 - The eleven is the one that scores the most runs above an average side. The team sheet shows the batting order, who bowls which over, the Impact swap, the substitutes, and why each left-out player sits out.
+- After the auction you see the whole squad by role, with the price paid, or Retained or Traded, and an aeroplane for overseas players. You can pick your own eleven, set the batting order, compare it with the strongest side, and save either as a picture.
 
 **Look before you bid.** Every game now opens on a squad review with no clock: your table, every team's squad and needs, and every player up for sale, set by set. In a room with friends, there is a chat and a list of who is ready. You can nudge a friend who is taking too long, and the host can start without them.
 

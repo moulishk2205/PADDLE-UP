@@ -21,3 +21,7 @@ export function setName(code: string): string {
 }
 export function splitName(n: string): [string, string] { const p = n.split(" "); if (p.length === 1) return ["", n]; const tail = /^(du|de|van|der|Ur|Al)$/i.test(p[p.length - 2]) && p.length > 2 ? 2 : 1; return [p.slice(0, -tail).join(" "), p.slice(-tail).join(" ")]; }
 export const seasonDate = (ds: string[]) => { if (!ds.length) return ""; const f = new Date(ds[0] + "T00:00:00"); const o: Intl.DateTimeFormatOptions = { day: "numeric", month: "long", year: "numeric" }; if (ds.length === 1) return f.toLocaleDateString("en-GB", o); const l = new Date(ds[ds.length - 1] + "T00:00:00"); return `${f.getDate()}–${l.toLocaleDateString("en-GB", o)}`; };
+/** What to show beside a squad player: the price paid, or how they joined. */
+export const deal = (price: number | null, via: string): [string, string] => via === "retained" ? ["Retained", ""] : via === "traded" ? ["Traded", ""] : via === "draft" ? ["Draft pick", ""] : [money(price ?? 0), via === "rtm" ? "Right to Match" : via === "desk" ? "added at base price" : ""];
+/** An aeroplane on a 24 by 24 grid. Marks overseas players on the page and on the saved picture. */
+export const PLANE = "M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z";

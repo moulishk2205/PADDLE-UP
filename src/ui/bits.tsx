@@ -3,12 +3,14 @@ import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, 
 import type { Code, Player } from "@/engine/types";
 import type { Table } from "@/net/game";
 import { TEAMS, logo } from "@/lib/teams";
-import { COLOURS } from "@/lib/format";
+import { COLOURS, COUNTRY, PLANE } from "@/lib/format";
 
 export const teamVars = (c: Code | null | undefined): CSSProperties => c ? ({ "--team": TEAMS[c].main, "--team-ink": TEAMS[c].ink, "--team-2": TEAMS[c].second, "--team-lift": TEAMS[c].lift } as CSSProperties) : {};
 /** The auction paddle is the team badge everywhere in the game. */
 export function Paddle({ code, size = "m", dim }: { code: Code; size?: "s" | "m" | "l" | "xl"; dim?: boolean }) { return <span className={`pad pad-${size}${dim ? " pad-dim" : ""}`} style={teamVars(code)} role="img" aria-label={TEAMS[code].name}><img src={logo(code)} alt="" draggable={false} /></span>; }
 export function Flag({ c }: { c: string }) { const k = COLOURS[c]; return <span className="flag" style={k ? { background: `linear-gradient(180deg, ${k[0]} 0 33%, ${k[1]} 33% 67%, ${k[2]} 67%)` } : undefined} aria-hidden />; }
+/** The aeroplane beside every overseas player. */
+export function Plane({ c }: { c?: string }) { const t = `Overseas${c && COUNTRY[c] && c !== "INT" ? `, ${COUNTRY[c]}` : ""}`; return <svg className="plane" viewBox="0 0 24 24" role="img" aria-label={t}><title>{t}</title><path d={PLANE} /></svg>; }
 export function useTable(t: Table | null) { useSyncExternalStore(t ? t.subscribe : () => () => {}, () => t ? t.version : 0, () => 0); }
 /** Writes an animated value straight to the element so React does not re-render every frame. */
 export function useFrame(fn: (el: HTMLElement) => void, live = true) { const ref = useRef<HTMLElement | null>(null); const f = useRef(fn); f.current = fn; useEffect(() => { if (!live) return; let id = 0; const go = () => { if (ref.current) f.current(ref.current); id = requestAnimationFrame(go); }; go(); return () => cancelAnimationFrame(id); }, [live]); return ref; }
