@@ -21,6 +21,6 @@ export const unread = (table: Table, since: number) => (table.room?.chat ?? []).
 /** A friend asking you to hurry up: a toast and a knock. */
 export function NudgeToast({ table }: { table: Table }) {
   const r = table.room; const last = r?.chat.filter(c => c.to === table.pid).at(-1); const [shown, setShown] = useState(0); const [open, setOpen] = useState<ChatLine | null>(null); const first = useRef(true);
-  useEffect(() => { if (!last) { first.current = false; return; } if (first.current) { first.current = false; setShown(last.seq); return; } if (last.seq <= shown) return; setShown(last.seq); setOpen(last); sound.unlock(); sound.paddle(false); sound.tick(2); try { navigator.vibrate?.([60, 40, 60]); } catch { /* no buzz */ } const h = setTimeout(() => setOpen(null), 6000); return () => clearTimeout(h); }, [last?.seq]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!last) { first.current = false; return; } if (first.current) { first.current = false; setShown(last.seq); return; } if (last.seq <= shown) return; setShown(last.seq); setOpen(last); sound.unlock(false); sound.nudge(); try { navigator.vibrate?.([60, 40, 60]); } catch { /* no buzz */ } const h = setTimeout(() => setOpen(null), 6000); return () => clearTimeout(h); }, [last?.seq]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!open) return null; return <div className="nudge-toast" role="alert" style={teamVars(open.team)} onClick={() => setOpen(null)}><b>{open.name}</b> is waiting in the auction hall. Come on in.</div>;
 }

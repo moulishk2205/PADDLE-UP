@@ -1,4 +1,6 @@
 "use client";
+import type { CSSProperties } from "react";
+import { SHOW } from "@/audio/synth";
 import { useEffect, useMemo, useState } from "react";
 import type { Bid, Code, GameState, Player, SeasonData } from "@/engine/types";
 import { gaps, kindOf, maxBid, type Kind } from "@/engine/bots";
@@ -31,7 +33,7 @@ export function Ticker({ s, d }: { s: GameState; d: SeasonData }) {
 /* ---------- big sale: a wipe that hides the camera cut, then a name strap ---------- */
 export function Wipe({ s, d, me, on }: { s: GameState; d: SeasonData; me: Code | null; on: boolean }) {
   const l = s.phase === "result" ? s.last : null; const r = l?.res; if (!l || !r || r.s !== "sold" || !r.team || !r.price || s.speed > 4 || s.lot?.rush || !(r.price >= 1000 || (r.team === me && r.price >= 500))) return null;
-  return <div className={`wipe${on ? "" : " still"}`} style={teamVars(r.team)} key={l.id} aria-hidden>{on && <div className="wipe-bars"><i /><i /><i /><Paddle code={r.team} size="xl" /></div>}<div className="strap"><Paddle code={r.team} size="m" /><p><b>{d.players[l.id].n}</b><span>{r.team === me ? "joins your squad" : `joins ${TEAMS[r.team].name}`}</span></p><strong>{money(r.price)}</strong></div></div>;
+  return <div className={`wipe${on ? "" : " still"}`} style={{ ...teamVars(r.team), "--strap": `${on ? SHOW.strap : SHOW.still}ms`, "--logo": `${SHOW.logo}ms` } as CSSProperties} key={l.id} aria-hidden>{on && <div className="wipe-bars"><i /><i /><i /><Paddle code={r.team} size="xl" /></div>}<div className="strap"><Paddle code={r.team} size="m" /><p><b>{d.players[l.id].n}</b><span>{r.team === me ? "joins your squad" : `joins ${TEAMS[r.team].name}`}</span></p><strong>{money(r.price)}</strong></div></div>;
 }
 
 /* ---------- how the price climbed ---------- */
