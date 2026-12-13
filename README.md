@@ -35,6 +35,7 @@ The bots now think about the auction the way real teams do, and no two games go 
 - **Losing a fight changes things.** A bot that just lost a bidding war pays more for the next good player of the same kind. If a better one is still to come, it waits for that one. In 2024, Starc now usually goes for more than Cummins, as he did in real life.
 - **Pushing a rival's price.** Now and then, a bot bids up a player a richer rival badly needs. It never pushes past what the player is fairly worth, so if it gets stuck with the player, it is not a disaster.
 - **Right to Match.** A team holding a Right to Match card for a player lets the others set the price, then decides whether to match.
+- **Feelings.** A few teams have a past with a few players, scored from 0 to 100 in `src/engine/sentiment.ts`. Lucknow never bid for KL Rahul again, Hyderabad stay away from David Warner, and Chennai would go all in for MS Dhoni. The scores are game settings, not facts about anyone, and every other player is judged on cricket and money alone.
 - **You can see their thinking.** Bots say what they are after when they bid, like "Missed Cummins. Not again." After each sale, a line explains why the buyer bought. The Market tab shows each bot's plan and who it is chasing.
 - Games started before this update, and saved games, keep the old bots, so they replay exactly as they were played. From now on, if a friend's tab is running an older version, it asks them to refresh.
 

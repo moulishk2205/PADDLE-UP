@@ -8,10 +8,13 @@
 import type { Aim, Code, GameState, Loss, Mind, Player, SeasonData, Style, TeamState } from "./types.ts";
 import { gauss, hash, mulberry } from "./rng.ts";
 import { canTake, freeMoney, gaps, kindOf, LEVEL, market, maxBid, NAME, PERSONAS, PLURAL, STARTERS, TARGET, worth, type Kind, type Market } from "./bots.ts";
+import { feel, sentiment } from "./sentiment.ts";
 
 /** The newest bot brain this copy of the game knows. */
-export const BRAIN = 2;
+export const BRAIN = 3;
 export const brainOf = (s: GameState) => s.cfg.brain ?? 1;
+/** Brain 3 adds feelings: the few tables and players with a past between them. */
+const feelings = (data: SeasonData, s: GameState, c: Code, p: Player) => brainOf(s) >= 3 ? sentiment(data.season, c, p) : null;
 
 /* ---------- groups of players ---------- */
 /** A finer split than role: Indian or overseas, and pace or spin for bowlers and all-rounders. All-rounders whose bowling is not known stay plain all-rounders. */
@@ -50,9 +53,9 @@ export function makeMind(data: SeasonData, s: GameState): Mind {
     let pick = r() * w.reduce((a, x) => a + x[1], 0), style: Style = "depth"; for (const [k, v] of w) { if (pick < v) { style = k; break; } pick -= v; }
     // The players it wants most: good enough to start, in a role it is short of, seen through this game's own opinion.
     const g = gaps(data, t); const mb = maxBid(data, t);
-    const want = s.queue.map(x => data.players[x.id]).filter(p => p.r >= (mini ? 74 : 77) && canTake(data, t, p) && (p.b ?? 0) <= mb).map(p => {
+    const want = s.queue.map(x => data.players[x.id]).filter(p => (p.r >= (mini ? 74 : 77) || (feelings(data, s, c, p) ?? 0) > 90) && canTake(data, t, p) && (p.b ?? 0) <= mb && (feelings(data, s, c, p) ?? 100) > 50).map(p => {
       const k = kindOf(p); const up = p.r - holderOf(data, t, k); const need = g[k] > 0 ? 1.2 + .1 * g[k] : up >= 4 ? 1 : .3; const taste = (k === "P" ? per.pace : k === "S" ? per.spin : k === "BAT" ? per.bat : k === "AR" ? per.ar : per.wk) * (p.os ? per.os : 1);
-      return { id: p.id, v: worth(p) * need * taste * taste * Math.exp(.55 * gauss(hash(s.cfg.seed, "want", c, p.id))) };
+      return { id: p.id, v: ((feelings(data, s, c, p) ?? 0) > 90 ? 1e9 : 1) * worth(p) * need * taste * taste * Math.exp(.55 * gauss(hash(s.cfg.seed, "want", c, p.id))) };
     }).sort((a, b) => b.v - a.v || (a.id < b.id ? -1 : 1));
     plan[c] = { style, bold: Math.round(Math.exp(.08 * gauss(hash(s.cfg.seed, "bold", c))) * 1000) / 1000, targets: want.slice(0, mini ? 2 : 3).map(x => x.id) };
   }
@@ -99,6 +102,12 @@ export interface Thought2 { limit: number; why: string; aim?: Aim }
 /** What a table will pay for this player and why. `rtm` is set when it is deciding a Right to Match, so it does not hold back. */
 export function think2(data: SeasonData, s: GameState, code: Code, p: Player, rm: Room = readRoom(data, s), rtm = false): Thought2 {
   const t = s.teams[code]!; if (!canTake(data, t, p)) return { limit: 0, why: "" };
+  const mood = feelings(data, s, code, p); if (mood !== null) { const x = thinkCold(data, s, code, p, rm, rtm); const limit = feel(mood, x.limit, p.b || 20, maxBid(data, t), mulberry(hash(s.cfg.seed, "mood", p.id, code))()); if (mood > 90) return { limit, why: `were never going to let ${p.n} go`, aim: { k: "target" } }; if (mood > 50) return { ...x, limit }; return { limit, why: "took their old player back because the price was right" }; } // no list, no panic and no price pushing for someone it parted with badly
+  return thinkCold(data, s, code, p, rm, rtm);
+}
+/** The same decision on cricket and money alone. */
+function thinkCold(data: SeasonData, s: GameState, code: Code, p: Player, rm: Room, rtm: boolean): Thought2 {
+  const t = s.teams[code]!;
   const per = PERSONAS[code], k = kindOf(p), gp = groupOf(p), base = p.b || 20, lv = LEVEL[s.cfg.bots], mini = data.type === "mini";
   const plan = s.mind?.plan[code] ?? { style: "depth" as Style, bold: 1, targets: [] }; const rnd = mulberry(hash(s.cfg.seed, "mind", s.round, p.id, code)); const q = Array.from({ length: 10 }, () => rnd()); let aim: Aim | undefined; // drawn up front so one choice never shifts the dice of another
   // 1. The squad: does this player walk into the eleven, add cover, or just sit there?

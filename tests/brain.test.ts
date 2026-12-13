@@ -40,7 +40,7 @@ test("a room's start can turn the new brain on, and nothing else can", () => {
     add("h", { k: "create", name: "Host", setup: { season: 2025, format: "blitz", pace: "brisk", bots: "sharp" } }); add("h", { k: "pick", team: "CSK" }); add("h", { k: "start", seed: 5, ...extra } as RoomAction);
     const r = emptyRoom(); for (const e of log) reduce(r, e, () => d); return r.game!; };
   assert.equal(run({ brain: 2 }).cfg.brain, 2); assert.ok(run({ brain: 2 }).mind); assert.equal(run({}).cfg.brain, undefined); assert.equal(run({}).mind, undefined); assert.equal(run({ brain: "2" }).cfg.brain, undefined);
-  assert.equal(BRAIN, 2);
+  assert.equal(BRAIN, 3);
 });
 
 test("thinking never moves the shared dice or changes the game", () => {

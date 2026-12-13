@@ -4,7 +4,7 @@ import { botCeiling, botNominations, canTake, foldChance, kindOf, market, maxBid
 import { brainOf, ceilNow, foldChance2, makeMind, readRoom, remember, saleWhy, think2, type Room } from "./brain.ts";
 
 /** Bump whenever a change could make two copies of the same room play differently. A tab still running older code is asked to refresh. */
-export const ENGINE = 3;
+export const ENGINE = 4;
 export const TEAM_ORDER: Code[] = ["CSK", "MI", "RCB", "KKR", "DC", "PBKS", "RR", "SRH", "GT", "LSG"];
 export const PACE = {
   real: { open: 13000, once: 5200, twice: 8400, sold: 11500, result: 4800, setcard: 4200, bot: 1.35, nom: 60000, rtm: 14000 },
