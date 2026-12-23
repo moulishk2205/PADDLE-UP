@@ -2,9 +2,10 @@ import type { Action, Bid, Code, GameConfig, GameEvent, GameState, Lot, Player, 
 import { hash, roll } from "./rng.ts";
 import { botCeiling, botNominations, canTake, foldChance, kindOf, market, maxBid, needFactor, worth } from "./bots.ts";
 import { brainOf, ceilNow, foldChance2, makeMind, readRoom, remember, saleWhy, think2, type Room } from "./brain.ts";
+import { advancePost, applyPost, openPost } from "./trade.ts";
 
 /** Bump whenever a change could make two copies of the same room play differently. A tab still running older code is asked to refresh. */
-export const ENGINE = 4;
+export const ENGINE = 5;
 export const TEAM_ORDER: Code[] = ["CSK", "MI", "RCB", "KKR", "DC", "PBKS", "RR", "SRH", "GT", "LSG"];
 export const PACE = {
   real: { open: 13000, once: 5200, twice: 8400, sold: 11500, result: 4800, setcard: 4200, bot: 1.35, nom: 60000, rtm: 14000 },
@@ -262,7 +263,7 @@ function finish(data: SeasonData, s: GameState) {
       s.results[p.id] = { s: "sold", team: c, price: p.b!, how: "desk", round: 9, bids: 0 }; again = true;
     }
   }
-  s.phase = "done"; s.until = Infinity; emit(s, { k: "done" });
+  s.phase = "done"; s.until = Infinity; emit(s, { k: "done" }); s.post = openPost(data, s);
 }
 
 /** Changes the auction speed at `ts`, stretching or squeezing every timer still running. */
@@ -307,6 +308,7 @@ export function advance(data: SeasonData, s: GameState, now: number): void {
     else if (s.phase === "nominate") closeNominations(data, s);
     else break;
   }
+  if (s.phase === "done") advancePost(data, s, now);
   if (!s.paused && now > s.t) s.t = now;
 }
 function shift(s: GameState, d: number) {
@@ -353,6 +355,7 @@ export function apply(data: SeasonData, s: GameState, a: Action, ts: number): bo
       }
       emit(s, { k: "skipSet", team: a.team, text: a.on ? "on" : "off" }); return true;
     }
+    case "offer": case "answer": case "withdraw": case "traded": case "closeWindow": case "xi": case "season": return s.phase === "done" && applyPost(data, s, a);
     case "skipbreak": if (["intro", "setcard", "result"].includes(s.phase)) { s.until = ts; return true; } return false;
     case "seat": {
       if (!s.teams[a.team]) return false; s.cfg.seats = { ...s.cfg.seats, [a.team]: a.seat };

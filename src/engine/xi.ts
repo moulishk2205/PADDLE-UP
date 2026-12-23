@@ -43,15 +43,15 @@ export interface XiPlan {
 
 const PAR = 70;
 /** Typical balls faced by each batting position in a T20 innings. */
-const BALLS = [25, 25, 21, 18, 14, 11, 8, 5, 2.5, 1.2, .5];
+export const BALLS = [25, 25, 21, 18, 14, 11, 8, 5, 2.5, 1.2, .5];
 const PER_BALL = .012, PER_OVER = .085;
 export const isPace = (p: Player) => p.st !== "S";
-const slotOf = (p: Player): "O" | "M" | "F" | null => p.sl === "O" || p.sl === "M" || p.sl === "F" ? p.sl : p.role === "BAT" || p.role === "WK" ? "M" : null;
+export const slotOf = (p: Player): "O" | "M" | "F" | null => p.sl === "O" || p.sl === "M" || p.sl === "F" ? p.sl : p.role === "BAT" || p.role === "WK" ? "M" : null;
 /** How well a player bats, on the rating scale. A bowling all-rounder bats lower and less well. */
 export function batSkill(p: Player): number { if (p.role === "BAT" || p.role === "WK") return p.r; if (p.role === "AR") return slotOf(p) ? p.r - 3 : p.r - 13; return 30 + (p.r - 50) * .25; }
 /** How well a player bowls. A batting all-rounder (one with a batting slot) bowls a few overs, an opener fewer. Batters only bowl in an emergency. */
 export function bowlSkill(p: Player): number { if (p.role === "BOWL") return p.r; if (p.role === "AR") return !slotOf(p) ? p.r - 3 : slotOf(p) === "O" ? p.r - 16 : p.r - 13; return 38; }
-const bowls = (p: Player) => p.role === "BOWL" || p.role === "AR";
+export const bowls = (p: Player) => p.role === "BOWL" || p.role === "AR";
 /** How much of a batter's value survives in each position (0 to 1). */
 function fit(p: Player, pos: number): number {
   const s = slotOf(p), i = pos - 1;
@@ -61,7 +61,7 @@ function fit(p: Player, pos: number): number {
   if (s === "F") return [.8, .8, .84, .9, .97, 1, 1, .96, .9, .9, .9][i];
   return [.7, .7, .72, .76, .82, .9, 1, 1, 1, 1, 1][i];
 }
-const eff = (p: Player, pos: number) => batSkill(p) - (1 - fit(p, pos)) * 40;
+export const eff = (p: Player, pos: number) => batSkill(p) - (1 - fit(p, pos)) * 40;
 
 /** Quick batting value for searching: openers first, then the best of the rest by slot. */
 function batQuick(ps: Player[]): number {
@@ -89,7 +89,7 @@ function bowlValue(ps: Player[]): number {
   return v;
 }
 interface Pick { core: Player[]; B: Player; W: Player; v: number; bat: number; bowl: number }
-const osOf = (ps: Player[]) => ps.reduce((a, p) => a + p.os, 0);
+export const osOf = (ps: Player[]) => ps.reduce((a, p) => a + p.os, 0);
 /** Scores twelve players: the batting eleven is everyone but W, the bowling eleven everyone but B. */
 function score(twelve: Player[], exact = false): Pick | null {
   if (osOf(twelve) > 4) return null; let best: Pick | null = null;
@@ -137,6 +137,15 @@ const job = (p: Player, pos: number): Job => pos <= 2 ? "Opener" : pos <= 4 ? "T
 /** The better of the keepers who stay on the field. */
 const pickKeeper = (ps: Player[]) => ps.filter(p => p.role === "WK").sort((a, b) => b.r - a.r || (a.id < b.id ? -1 : 1))[0] ?? null;
 
+/** Runs above par of the best side, without the team sheet. `from` is a good twelve to start looking from. */
+export function quickTwelve(squad: Player[], from?: Player[]): { twelve: Player[]; v: number } | null {
+  const all = [...squad].sort((a, b) => (a.id < b.id ? -1 : 1)); if (all.length < 12) return null;
+  if (!from) { const b = search(all); return b ? { twelve: [...b.core, b.B, b.W], v: b.v } : null; }
+  const here = new Set(all); let cur = from.filter(p => here.has(p)); for (const p of start(all)) if (cur.length < 12 && !cur.includes(p) && !(p.os && osOf(cur) >= 4)) cur.push(p);
+  if (cur.length < 12) cur = start(all); let best = score(cur); if (!best) { cur = start(all); best = score(cur); } if (!best) return null;
+  const fresh = all.filter(p => !cur.includes(p)); for (let it = 0; it < 3; it++) { let next: Player[] | null = null, nv = best.v + 1e-6; for (let i = 0; i < 12; i++) for (const q of fresh) { if (cur.includes(q)) continue; if (q.r < cur[i].r - 12) continue; const t = cur.slice(); t[i] = q; const sc = score(t); if (sc && sc.v > nv) { nv = sc.v; next = t; } } if (!next) break; cur = next; best = score(cur)!; }
+  return { twelve: cur, v: best.v };
+}
 /** The best legal side from a squad, the Impact Player, and why everyone else sits out. */
 export function pickXI(squad: Player[]): XiPlan {
   const all = [...squad].sort((a, b) => (a.id < b.id ? -1 : 1)); const notes: string[] = [];
@@ -203,10 +212,12 @@ export interface OwnXi {
 /** The batting order that suits these players best. */
 export const sortXI = (ps: Player[]): Player[] => batOrder(ps.slice(0, 11)).order;
 /** A batter who comes on later goes in wherever suits him best. Everyone else keeps the order they were given. */
-const slotIn = (ten: Player[], p: Player) => Math.max(...Array.from({ length: ten.length + 1 }, (_, i) => batRuns([...ten.slice(0, i), p, ...ten.slice(i)])));
+const slotIn = (ten: Player[], p: Player) => batRuns(placeIn(ten, p));
+/** The same ten in the same order, with one more batter where he does most good. */
+export function placeIn(ten: Player[], p: Player): Player[] { let best = [...ten, p], top = batRuns(best); for (let i = 0; i < ten.length; i++) { const o = [...ten.slice(0, i), p, ...ten.slice(i)], v = batRuns(o); if (v > top) { top = v; best = o; } } return best; }
 const batRuns = (order: Player[]) => order.reduce((a, p, i) => a + BALLS[i] * (eff(p, i + 1) - PAR) * PER_BALL, 0);
 /** Judges a batting order as given, with or without an Impact Player. The best player to swap out is worked out here; `prefer` wins when several would do equally well. */
-export function ownXI(picked: Player[], sub: Player | null = null, prefer: Player | null = null): OwnXi {
+export function ownXI(picked: Player[], sub: Player | null = null, prefer: Player | null = null, /** The captain, who only makes way if nobody else can. */ keep: Player | null = null): OwnXi {
   const xi = picked.slice(0, 11), os = osOf(xi), problems: string[] = [], notes: string[] = [];
   if (xi.length < 11) problems.push(`Pick ${11 - xi.length} more`);
   if (os > 4) problems.push("Only four overseas players can start");
@@ -215,7 +226,7 @@ export function ownXI(picked: Player[], sub: Player | null = null, prefer: Playe
   let field = xi, impact: OwnXi["impact"] = null, bat = batRuns(xi), bowl = bowlValue(xi);
   if (sub && xi.length === 11 && !xi.includes(sub)) {
     let top = -1e9; const base = { bat, bowl };
-    for (const out of prefer && xi.includes(prefer) ? [prefer, ...xi.filter(p => p !== prefer)] : xi) {
+    const rank = (p: Player) => p === keep ? 2 : p === prefer ? 0 : 1; /* when several swaps are worth the same, the usual one goes first and then the lowest rated player */ for (const out of [...xi].sort((a, b) => rank(a) - rank(b) || a.r - b.r || (a.id < b.id ? -1 : 1))) {
       const ten = xi.filter(p => p !== out), eleven = [...ten, sub]; if (!eleven.some(p => p.role === "WK") || osOf(eleven) > 4) continue;
       const w = bowlValue(eleven), b = slotIn(ten, sub);
       if (base.bat + w > top + 1e-9) { top = base.bat + w; impact = { p: sub, out, first: "bat" }; bat = base.bat; bowl = w; field = eleven; }

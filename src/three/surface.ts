@@ -52,3 +52,28 @@ export function arcShadow(r0: number, r1: number, size: number, span = 2.8) { co
 /** A round soft shadow, darkest in the middle. */
 export function blob() { const S = 128, { cv, c } = canvas(S); const g = c.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, "rgba(0,0,0,.55)"); g.addColorStop(.5, "rgba(0,0,0,.25)"); g.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = g; c.fillRect(0, 0, S, S); const t = tex(cv, true, [1, 1], 1); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return t; }
 export const shadowMat = (map: THREE.Texture, o = 1) => new THREE.MeshBasicMaterial({ map, color: "#000", transparent: true, opacity: o, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, fog: false });
+
+/* ---------- plain pictures for halls whose light is already baked ---------- */
+/** One tile of hotel carpet or arena matting, 3.2 m across, in the season's colours. */
+export function carpetTex(k: Look, season: number, low: boolean) {
+  const S = low ? 512 : 1024, r = rand(41 + season), { cv, c } = canvas(S), u = S / 3.2; c.fillStyle = k.floor; c.fillRect(0, 0, S, S); c.lineCap = c.lineJoin = "round"; const wrap = (x: number, y: number, f: () => void) => { for (const dx of [-S, 0, S]) for (const dy of [-S, 0, S]) { c.save(); c.translate(x + dx, y + dy); f(); c.restore(); } };
+  const light = "#" + new THREE.Color(k.weave).lerp(new THREE.Color("#ffffff"), .16).getHexString(), deep = "#" + new THREE.Color(k.floor).lerp(new THREE.Color("#04050c"), .42).getHexString();
+  if (k.frame === "house") { // drifting leaves and ribbons, as on the Goa carpet
+    for (let i = 0; i < 26; i++) { const x = r() * S, y = r() * S, a = r() * 6.3, l = u * (.28 + r() * .5), w = u * (.05 + r() * .1), col = [light, deep, k.trim][i % 5 === 4 ? 2 : i % 2]; wrap(x, y, () => { c.rotate(a); c.globalAlpha = col === k.trim ? .26 : .5; c.fillStyle = col; c.beginPath(); c.moveTo(-l, 0); c.quadraticCurveTo(0, -w * 2.2, l, 0); c.quadraticCurveTo(0, w * 1.1, -l, 0); c.fill(); }); }
+    for (let i = 0; i < 9; i++) { const x = r() * S, y = r() * S, a = r() * 6.3; wrap(x, y, () => { c.rotate(a); c.globalAlpha = .34; c.strokeStyle = i % 2 ? light : deep; c.lineWidth = u * .018; for (let j = 0; j < 4; j++) { c.beginPath(); c.moveTo(-u * .7, j * u * .05); c.bezierCurveTo(-u * .2, -u * .4 + j * u * .05, u * .2, u * .4 + j * u * .05, u * .7, j * u * .05); c.stroke(); } }); }
+  } else if (k.frame === "ballroom") { // medallions joined by scrolls
+    for (const [x, y] of [[S / 4, S / 4], [S * .75, S * .75]]) wrap(x, y, () => { c.globalAlpha = .5; c.strokeStyle = light; c.lineWidth = u * .022; for (let q = 0; q < 8; q++) { c.rotate(Math.PI / 4); c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(u * .16, -u * .2, u * .44, -u * .16, u * .52, 0); c.bezierCurveTo(u * .44, u * .16, u * .16, u * .2, 0, 0); c.stroke(); c.beginPath(); c.arc(u * .62, 0, u * .035, 0, 7); c.fillStyle = k.trim; c.globalAlpha = .3; c.fill(); c.globalAlpha = .5; } c.beginPath(); c.arc(0, 0, u * .7, 0, 7); c.stroke(); c.fillStyle = deep; c.beginPath(); c.arc(0, 0, u * .13, 0, 7); c.fill(); });
+    for (const [x, y] of [[S * .75, S / 4], [S / 4, S * .75]]) wrap(x, y, () => { c.globalAlpha = .42; c.strokeStyle = deep; c.lineWidth = u * .03; for (let q = 0; q < 4; q++) { c.rotate(Math.PI / 2); c.beginPath(); c.arc(u * .3, 0, u * .2, .4, 5.6); c.stroke(); c.beginPath(); c.arc(u * .3, 0, u * .09, 0, 7); c.stroke(); } c.rotate(Math.PI / 4); c.strokeStyle = light; c.globalAlpha = .34; c.strokeRect(-u * .17, -u * .17, u * .34, u * .34); });
+  } else { c.globalAlpha = .35; for (let i = 0; i < 40; i++) { const x = r() * S, y = r() * S, w = u * (.03 + r() * .05); wrap(x, y, () => { c.fillStyle = i % 2 ? light : deep; c.beginPath(); c.ellipse(0, 0, w * 2.2, w, r() * 3, 0, 7); c.fill(); }); } }
+  c.globalAlpha = 1; grain(c, S, S, r, .34, .1, 4); return tex(cv, true, [1, 1], low ? 4 : 12);
+}
+/** Near-white plaster with a little unevenness, for painted walls. */
+export function grainTex(low: boolean) { const S = 256, r = rand(5), { cv, c } = canvas(S); c.fillStyle = "#f2f2f2"; c.fillRect(0, 0, S, S); grain(c, S, S, r, .05, .07); return tex(cv, true, [1, 1], low ? 2 : 6); }
+/** Timber grain in greys; the colour comes from the model. */
+export function woodTex(low: boolean) {
+  const W = 1024, H = 256, r = rand(57), { cv, c } = canvas(W, H); c.fillStyle = "#cfcfcf"; c.fillRect(0, 0, W, H);
+  for (let i = 0; i < 150; i++) { const y0 = r() * H, a = 2 + r() * 7, f = (1 + Math.floor(r() * 3)) * Math.PI * 2 / W, ph = r() * 6.3; c.strokeStyle = r() < .62 ? `rgba(30,20,14,${.06 + r() * .2})` : `rgba(255,250,240,${.05 + r() * .14})`; c.lineWidth = .6 + r() * 3.4; c.beginPath(); for (let x = 0; x <= W; x += 16) { const y = y0 + Math.sin(x * f + ph) * a + Math.sin(x * f * 3.1 + ph * 2) * a * .25; x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
+  grain(c, W, H, r, .08, .14); return tex(cv, true, [1, 1], low ? 2 : 6);
+}
+/** Vertex-coloured props: matt things, metal things and glass. */
+export function propMats() { return { solid: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .55 }), gold: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .26, metalness: .95, envMapIntensity: 3.4 }), glass: new THREE.MeshStandardMaterial({ color: "#e4f1f6", roughness: .06, metalness: .1, transparent: true, opacity: .34, envMapIntensity: 4.5, depthWrite: false }), team: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .5 }) }; }

@@ -6,7 +6,7 @@ export interface ChatLine { seq: number; pid: string; name: string; team?: Code;
 export interface Setup { season: number; format: Format; pace: Pace; bots: BotLevel }
 export type RoomAction = Action
   | { k: "create"; setup: Setup; name: string } | { k: "join"; name: string } | { k: "leave" } | { k: "kick"; pid: string }
-  | { k: "pick"; team: Code | null } | { k: "setup"; setup: Partial<Setup> } | { k: "start"; seed: number; rtm?: number; brain?: number; review?: boolean; intro?: number }
+  | { k: "pick"; team: Code | null } | { k: "setup"; setup: Partial<Setup> } | { k: "start"; seed: number; rtm?: number; brain?: number; review?: boolean; intro?: number; trade?: number }
   | { k: "ready"; yes: boolean } | { k: "go" } | { k: "nudge"; pid: string } | { k: "chat"; text: string } | { k: "react"; e: string } | { k: "again" }
   | { k: "handover"; team: Code; to: string | "bot" };
 export interface Entry { seq: number; ts: number; pid: string; a: RoomAction }
@@ -14,7 +14,7 @@ export interface RoomState {
   host: string; members: Member[]; setup: Setup; seats: Partial<Record<Code, string>>; chat: ChatLine[]; reacts: { seq: number; pid: string; e: string; ts: number }[]; kicked: string[];
   game: GameState | null; lastSeq: number; lastTs: number;
   /** Squad review before the auction: who has said they are ready. The game starts when every seated friend is, or the host says go. */
-  review: { seed: number; rtm?: number; brain?: number; intro?: number; ready: string[]; at: number } | null;
+  review: { seed: number; rtm?: number; brain?: number; intro?: number; trade?: number; ready: string[]; at: number } | null;
 }
 export const emptyRoom = (): RoomState => ({ host: "", members: [], setup: { season: 2025, format: "highlights", pace: "brisk", bots: "sharp" }, seats: {}, chat: [], reacts: [], kicked: [], game: null, lastSeq: 0, lastTs: 0, review: null });
 const clean = (s: unknown, n: number) => String(s ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
@@ -36,7 +36,7 @@ export function reduce(r: RoomState, e: Entry, data: DataSource): void {
       for (const c of Object.keys(r.seats) as Code[]) if (r.seats[c] === e.pid) delete r.seats[c]; if (a.team) r.seats[a.team] = e.pid; return; }
     case "setup": if (isHost && !r.game && !r.review) setup(r, a.setup); return;
     case "start": { if (!isHost || r.game || r.review) return; const d = data(r.setup.season); if (!d || !d.sets) return;
-      const go = { seed: (Number(a.seed) >>> 0) || 1, ...(a.rtm === RTM_SECONDS ? { rtm: a.rtm } : {}), ...(Number.isInteger(a.brain) && a.brain! >= 2 && a.brain! < 100 ? { brain: a.brain } : {}), ...(Number.isInteger(a.intro) && a.intro! >= 3000 && a.intro! <= 15000 ? { intro: a.intro } : {}) };
+      const go = { seed: (Number(a.seed) >>> 0) || 1, ...(a.rtm === RTM_SECONDS ? { rtm: a.rtm } : {}), ...(Number.isInteger(a.brain) && a.brain! >= 2 && a.brain! < 100 ? { brain: a.brain } : {}), ...(Number.isInteger(a.intro) && a.intro! >= 3000 && a.intro! <= 15000 ? { intro: a.intro } : {}), ...(a.trade === 1 ? { trade: 1 } : {}) };
       if (a.review) { r.review = { ...go, ready: [], at: e.ts }; return; }
       begin(r, d, go, e.ts); return; }
     case "ready": { const v = r.review; if (!v) return; v.ready = v.ready.filter(x => x !== e.pid); if (a.yes) v.ready.push(e.pid); settle(r, data, e.ts); return; }
@@ -48,15 +48,15 @@ export function reduce(r: RoomState, e: Entry, data: DataSource): void {
   }
   if (!r.game) return; const d = data(r.game.cfg.season); if (!d) return;
   if (a.k === "handover") { if (!isHost || !r.game.teams[a.team]) return; delete r.seats[a.team]; const m = r.members.find(x => x.pid === a.to); if (m && Object.values(r.seats).includes(m.pid)) return; if (m) r.seats[a.team] = m.pid; apply(d, r.game, { k: "seat", team: a.team, seat: m ? { kind: "human", pid: m.pid, name: m.name } : { kind: "bot" } }, e.ts); return; }
-  if (a.k === "pause" || a.k === "resume" || a.k === "speed" || a.k === "skipbreak") { if (isHost) apply(d, r.game, a, e.ts); return; }
+  if (a.k === "pause" || a.k === "resume" || a.k === "speed" || a.k === "skipbreak" || a.k === "closeWindow") { if (isHost) apply(d, r.game, a, e.ts); return; }
   if (a.k === "seat") return;
   if ("team" in a && r.seats[a.team as Code] === e.pid) apply(d, r.game, a as Action, e.ts);
 }
 /** Creates the game everyone will play. */
-function begin(r: RoomState, d: SeasonData, go: { seed: number; rtm?: number; brain?: number; intro?: number }, ts: number) {
+function begin(r: RoomState, d: SeasonData, go: { seed: number; rtm?: number; brain?: number; intro?: number; trade?: number }, ts: number) {
   const seats: GameConfig["seats"] = {};
   for (const c of Object.keys(d.teams) as Code[]) { const pid = r.seats[c]; const m = pid && r.members.find(x => x.pid === pid); seats[c] = m ? { kind: "human", pid: m.pid, name: m.name } : { kind: "bot" }; }
-  r.game = createGame(d, { season: r.setup.season, seed: go.seed, format: r.setup.format, pace: r.setup.pace, bots: r.setup.bots, online: true, seats, ...(go.rtm === RTM_SECONDS ? { rtmMs: RTM_SECONDS * 1000 } : {}), ...(go.brain ? { brain: go.brain } : {}), ...(go.intro ? { introMs: go.intro } : {}) }, ts);
+  r.game = createGame(d, { season: r.setup.season, seed: go.seed, format: r.setup.format, pace: r.setup.pace, bots: r.setup.bots, online: true, seats, ...(go.rtm === RTM_SECONDS ? { rtmMs: RTM_SECONDS * 1000 } : {}), ...(go.brain ? { brain: go.brain } : {}), ...(go.intro ? { introMs: go.intro } : {}), ...(go.trade ? { trade: go.trade } : {}) }, ts);
   r.review = null;
 }
 /** The friends at a table who still have to say they are ready. */

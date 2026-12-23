@@ -22,4 +22,6 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   if (!open) return null; return <div className="sheet-back" onClick={onClose}><div className="sheet" role="dialog" aria-modal="true" aria-label={title} onClick={e => e.stopPropagation()}><header><h2>{title}</h2><button className="icon" onClick={onClose} aria-label="Close">Close</button></header><div className="sheet-body">{children}</div></div></div>;
 }
 export function useWide(min = 1080) { const [w, set] = useState(true); useEffect(() => { const m = matchMedia(`(min-width:${min}px)`); const f = () => set(m.matches); f(); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, [min]); return w; }
+/** A part of a page that starts open on a computer and folded on a phone. */
+export function Fold({ title, children }: { title: string; children: ReactNode }) { const wide = useWide(860); return <details className="fold" open={wide}><summary>{title}</summary>{children}</details>; }
 export const byRating = (a: Player, b: Player) => b.r - a.r;

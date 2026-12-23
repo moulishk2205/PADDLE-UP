@@ -2,6 +2,42 @@
 
 An IPL auction game. Play against bots, or make a room and play with friends.
 
+## After the auction: trades and the season
+
+**The trading window** opens when the last player is sold. It follows the BCCI trade rules, cut down to the parts that make a good game (`src/engine/trade.ts`):
+
+- Swap players, or buy one for the contract fee. Up to two players from each side.
+- Same pay, a pay rise (up to half goes to the player, the rest to the selling team) or a pay cut (the selling team pays the gap for one season).
+- A transfer fee on top, outside the purse, paid by either team. Each team starts with ₹10 crore of cash for this.
+- Five steps: offer, 48 hours to answer (90 seconds here), the player signs or refuses, a medical, then the Governing Council checks the purse, 18 to 25 players, 8 overseas and that the trade is not far too one-sided.
+- Bots make offers, come back with changed ones, and trade with each other.
+- Left out on purpose: the ban on trading players bought at this auction, payments in later seasons, and refusals by overseas boards. Contract fees that are not known are estimated and shown as "about".
+
+**The season** is played ball by ball (`src/engine/season.ts`): 14 games each with 7 at home, then Qualifier 1, Eliminator, Qualifier 2 and Final. What decides a game:
+
+- The elevens, the batting order and who bowls which overs, in the powerplay, the middle and at the death.
+- The home ground: how it plays, how well the side suits it, and the crowd.
+- The toss and the dew, which helps the side batting second at night.
+- The captain, the dressing room after defeats, form that rises and falls, injuries, and nerves in knockouts. Winners of past titles settle a side.
+- Luck. The title chance shown beside each team comes from playing the same season 400 times. It is a forecast made before the first ball, so a 9% side still wins about one season in eleven.
+- How the champions did it. The screen shows how their chance grew through the season, what helped, and the passage of play that turned it. Win chances are worked out for every ball of the playoffs with the same ball odds the match was played with (`src/engine/story.ts`).
+- The Orange Cap and Purple Cap: the top five for runs and wickets over the full season, playoffs included, with their figures. Your own team gets the same tables, with each player's place in the IPL and what they make in a usual season (`src/engine/stats.ts`). Ties go to fewer balls faced, or the better economy rate.
+
+Simulate as often as you like. "Simulate again" draws new luck. Changing an XI keeps the same luck, so the difference you see is what the change did. In a room, everyone's season updates together, with a small card saying who changed what and what it did.
+
+`node scripts/season-report.ts` prints how realistic the seasons are: scores, points needed, home wins, and where champions finish.
+
+## Real auction rooms
+
+Each season is now held in a detailed 3D copy of its own room, built from photos of the real auctions: Chennai 2021, Bengaluru 2022, Kochi 2023, Dubai 2024, Jeddah 2025, Abu Dhabi 2026 and Goa 2027.
+
+- **The team tables.** Draped round tables, curved half-ring tables or Goa's ovals with a lit front, whichever that year used, set out in that year's rows. On them: laptops, papers, bottles, glasses, name cards, and in 2027 the gold gavel centrepiece.
+- **The people.** Sculpted figures in team polos, suits and blazers, each table with its paddle holder. You have your own character at your team's table, with your teammates beside you and your purse live on the laptop. The camera sits behind your shoulder. Raise your paddle and your character raises it; drag to look around and the camera swings around you while your character looks the same way.
+- **The auctioneer.** A man up to 2023 and a woman since, with a gavel, and an arm that points at the bidding table.
+- **The light.** Every hall's lamps, bounced light and soft shadows were worked out in Blender and saved with the room, so your computer does not have to.
+
+The models are made by the scripts in `art/`. See `art/NOTES.md`.
+
 ## What is new in version 1.2
 
 **A real playing XI.** After the auction, each team's best eleven is picked the way IPL teams pick one:
@@ -26,7 +62,7 @@ An IPL auction game. Play against bots, or make a room and play with friends.
 
 Games and rooms started on the older version still replay exactly as they were played.
 
-**IPL 2027 is ready to play.** The 2027 season now uses the official auction list from 3 December 2026: 282 players in 39 sets, with each player's base price, IPL matches and 2026 team. The real auction is on 16 December, so there are no real prices to compare with yet. The list lives in `data/season-2027-auction-list.json`.
+**IPL 2027 is ready to play.** The 2027 season now uses the official auction list from 3 December 2026: 282 players in 39 sets, with each player's base price, IPL matches and 2026 team. The real auction was held in Goa on 16 December 2026, but its prices are not in the game yet, so there is nothing to compare with. The list lives in `data/season-2027-auction-list.json`.
 
 The bots now think about the auction the way real teams do, and no two games go the same way.
 
@@ -73,6 +109,7 @@ Without Redis, playing against bots still works. Only rooms are switched off.
 | Pools, purses, squads | `data/IPL_Auction_Game_Metadata_2021-2026.md` | `npm run data` |
 | Player ratings | `data/players.txt` | `npm run data` |
 | Spelling variants | `data/aliases.txt` | `npm run data` |
+| Past champions and contract fees | `data/past.json` | `npm run data` |
 | Team logos | `data/logos/*.svg` | `npm run logos` |
 
 ## Check it

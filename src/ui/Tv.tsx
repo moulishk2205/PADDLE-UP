@@ -21,8 +21,9 @@ interface Page { label: string; items: { key: string; c?: Code; t: string; v?: s
 function pages(s: GameState, d: SeasonData): Page[] {
   const sold = sales(s, d), out: Page[] = []; if (sold.length) out.push({ label: "Latest sales", items: sold.slice(-6).reverse().map(x => ({ key: x.id, c: x.c, t: x.p.n, v: crore(x.price) })) });
   if (sold.length > 5) out.push({ label: "Top buys", items: [...sold].sort((a, b) => b.price - a.price).slice(0, 5).map(x => ({ key: x.id, c: x.c, t: x.p.n, v: crore(x.price) })) });
-  out.push({ label: "Most money left", items: [...s.codes].sort((a, b) => s.teams[b]!.purse - s.teams[a]!.purse).slice(0, 6).map(c => ({ key: c, c, t: c, v: crore(s.teams[c]!.purse) })) });
-  const up = s.queue.slice(s.qi, s.qi + 6); if (up.length) out.push({ label: "Coming up", items: up.map(x => ({ key: x.id, t: d.players[x.id].n, v: shortRole(d.players[x.id]) })) }); return out;
+  const up = s.queue.slice(s.qi, s.qi + 6); if (up.length) out.push({ label: "Coming up", items: up.map(x => ({ key: x.id, t: d.players[x.id].n, v: shortRole(d.players[x.id]) })) });
+  if (!out.length) out.push({ label: "Most money left", items: [...s.codes].sort((a, b) => s.teams[b]!.purse - s.teams[a]!.purse).slice(0, 6).map(c => ({ key: c, c, t: c, v: crore(s.teams[c]!.purse) })) });
+  return out;
 }
 export function Ticker({ s, d }: { s: GameState; d: SeasonData }) {
   const n = Object.keys(s.results).length; const list = useMemo(() => pages(s, d), [s, d, n, s.qi]); // eslint-disable-line react-hooks/exhaustive-deps

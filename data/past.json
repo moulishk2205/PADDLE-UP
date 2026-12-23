@@ -1,0 +1,20 @@
+{
+  "about": "Facts used after the auction. champions: IPL winners. before2021: titles a player had already won when our seasons begin (member of the winning squad). kept: real retention fees in lakh for the two mega auctions. revised: real fees that changed when a player was traded.",
+  "champions": { "2021": "CSK", "2022": "GT", "2023": "CSK", "2024": "KKR", "2025": "RCB", "2026": "RCB" },
+  "before2021": {
+    "Rohit Sharma": 6, "Kieron Pollard": 5, "Jasprit Bumrah": 5, "Hardik Pandya": 4, "Ambati Rayudu": 4, "MS Dhoni": 3, "Suresh Raina": 3, "Krunal Pandya": 3, "Suryakumar Yadav": 4, "Karn Sharma": 3, "Harbhajan Singh": 4,
+    "Ravindra Jadeja": 2, "Dwayne Bravo": 2, "Faf du Plessis": 2, "Ravichandran Ashwin": 2, "Sunil Narine": 2, "Quinton de Kock": 2, "Ishan Kishan": 2, "Rahul Chahar": 2, "Trent Boult": 2, "Jayant Yadav": 2, "Anmolpreet Singh": 2, "Anukul Roy": 2, "Nitish Rana": 2, "Shreyas Gopal": 2, "Nathan Coulter-Nile": 2, "Chris Lynn": 2, "Shakib Al Hasan": 2, "Murali Vijay": 3, "Saurabh Tiwary": 2, "Aditya Tare": 2,
+    "Andre Russell": 1, "Umesh Yadav": 1, "Manish Pandey": 1, "Robin Uthappa": 1, "Piyush Chawla": 1, "Pat Cummins": 1, "Kuldeep Yadav": 1, "David Warner": 1, "Shikhar Dhawan": 1, "Kane Williamson": 1, "Bhuvneshwar Kumar": 1, "Moises Henriques": 1, "Mustafizur Rahman": 1, "Deepak Hooda": 1, "Siddarth Kaul": 1, "Eoin Morgan": 1, "Ricky Bhui": 1, "Ben Cutting": 2,
+    "Jos Buttler": 1, "Tim Southee": 1, "Krishnappa Gowtham": 1, "Kulwant Khejroliya": 1, "Deepak Chahar": 1, "Shardul Thakur": 1, "Imran Tahir": 1, "Lungi Ngidi": 1, "N Jagadeesan": 1, "KM Asif": 1, "Sam Billings": 1, "Mitchell Santner": 1, "Mark Wood": 1, "David Willey": 1,
+    "Dinesh Karthik": 1, "Glenn Maxwell": 1, "Axar Patel": 1, "Yuzvendra Chahal": 1, "Rishi Dhawan": 1, "Aaron Finch": 1, "Wriddhiman Saha": 1, "Alzarri Joseph": 1, "Mayank Markande": 1, "Jason Behrendorff": 1, "Evin Lewis": 1, "Adam Milne": 1, "Rasikh Salam": 1, "Dhawal Kulkarni": 1, "Sherfane Rutherford": 1, "Mohsin Khan": 1, "Barinder Sran": 2
+  },
+  "kept": {
+    "2022": { "Ravindra Jadeja": 1600, "MS Dhoni": 1200, "Moeen Ali": 800, "Ruturaj Gaikwad": 600, "Rishabh Pant": 1600, "Axar Patel": 900, "Prithvi Shaw": 750, "Anrich Nortje": 650, "Rohit Sharma": 1600, "Jasprit Bumrah": 1200, "Suryakumar Yadav": 800, "Kieron Pollard": 600, "Virat Kohli": 1500, "Glenn Maxwell": 1100, "Mohammed Siraj": 700, "Andre Russell": 1200, "Varun Chakravarthy": 800, "Venkatesh Iyer": 800, "Sunil Narine": 600, "Mayank Agarwal": 1200, "Arshdeep Singh": 400, "Sanju Samson": 1400, "Jos Buttler": 1000, "Yashasvi Jaiswal": 400, "Kane Williamson": 1400, "Abdul Samad": 400, "Umran Malik": 400, "Hardik Pandya": 1500, "Rashid Khan": 1500, "Shubman Gill": 800, "KL Rahul": 1700, "Marcus Stoinis": 920, "Ravi Bishnoi": 400 },
+    "2025": { "Ruturaj Gaikwad": 1800, "Matheesha Pathirana": 1300, "Shivam Dube": 1200, "Ravindra Jadeja": 1800, "MS Dhoni": 400, "Axar Patel": 1650, "Kuldeep Yadav": 1325, "Tristan Stubbs": 1000, "Abhishek Porel": 400, "Rashid Khan": 1800, "Shubman Gill": 1650, "Sai Sudharsan": 850, "Rahul Tewatia": 400, "Shahrukh Khan": 400, "Rinku Singh": 1300, "Varun Chakravarthy": 1200, "Sunil Narine": 1200, "Andre Russell": 1200, "Harshit Rana": 400, "Ramandeep Singh": 400, "Nicholas Pooran": 2100, "Ravi Bishnoi": 1100, "Mayank Yadav": 1100, "Mohsin Khan": 400, "Ayush Badoni": 400, "Jasprit Bumrah": 1800, "Suryakumar Yadav": 1635, "Hardik Pandya": 1635, "Rohit Sharma": 1630, "Tilak Varma": 800, "Shashank Singh": 550, "Prabhsimran Singh": 400, "Sanju Samson": 1800, "Yashasvi Jaiswal": 1800, "Riyan Parag": 1400, "Dhruv Jurel": 1400, "Shimron Hetmyer": 1100, "Sandeep Sharma": 400, "Virat Kohli": 2100, "Rajat Patidar": 1100, "Yash Dayal": 500, "Pat Cummins": 1800, "Abhishek Sharma": 1400, "Nitish Kumar Reddy": 600, "Heinrich Klaasen": 2300, "Travis Head": 1400 }
+  },
+  "revised": {
+    "2024": { "Hardik Pandya": 1500 },
+    "2026": { "Ravindra Jadeja": 1400, "Sanju Samson": 1800 },
+    "2027": { "Rishabh Pant": 1500, "Kuldeep Yadav": 1350, "Hardik Pandya": 1800, "Liam Livingstone": 600, "Arshdeep Singh": 1800, "Harshal Patel": 400 }
+  }
+}

@@ -1,0 +1,32 @@
+"use client";
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import type { SeasonData } from "@/engine/types";
+import { type Entry, type Odds, type SeasonSim } from "@/engine/season";
+import { explain, foe, gain, pc, stageName, steady, swing, tossOf, turning, TURN, type Tale } from "@/engine/story";
+import { teamVars } from "./bits";
+import { SEASONS_RUN, useOdds, type Story as Told } from "./odds";
+import { pct } from "./Notices";
+
+/** "won it", or "won with a 9% title chance". */
+const heading = (c: string, base: number, top: boolean) => top ? `Why ${c} won it` : base < .01 ? `How ${c} won against all the odds` : `How ${c} won with ${pc(base)} title chance`;
+/** Why the champions won, next to the chance they started with, and the passage that decided the final. */
+export default function Story({ d, e, sim, odds, story }: { d: SeasonData; e: Entry; sim: SeasonSim; odds: Odds | null; story: Told | null }) {
+  const c = sim.champion, year = useOdds(e, sim.run), base = odds?.title[c]; const top = odds && base != null ? Object.values(odds.title).every(v => v! <= base) : false; if (!story || !odds || base == null) return <section className="tale" style={teamVars(c)}><h3>How {c} won it</h3><p className="hint">Going back through the final ball by ball.</p></section>;
+  const name = (i: string) => d.players[i].n, t = turning(story.tales, c), fin = t === story.tales[3], k = t.moment, big = swing(t) >= TURN, last = story.tales[3].m, some = (v: number) => pct(v || .0001); const f = year?.title[c]; const steps: [string, string][] = [["Before the season", some(base)], ["With this season's form and injuries", f == null ? "…" : some(f)], ["After the league games", some(story.league)], [`Before the final against ${foe(last, c)}`, some(story.final)]];
+  return <section className="tale" style={teamVars(c)}><div className="tale-text"><h3>{heading(c, base, top)}</h3>{explain(sim, odds.title, SEASONS_RUN, name, i => d.players[i].r).map(x => <p key={x}>{x}</p>)}</div>
+    <div className="tale-final"><div className="tale-key"><h4>{!fin ? `The moment that turned it: ${stageName(t.m).replace("the ", "")} against ${foe(t.m, c)}` : big ? "The moment that won the final" : "The biggest moment of the final"}</h4><p>{k.state}.</p><p className="tale-big">{k.text}.</p><p>{pct(k.p0) !== pct(k.p1) && <>{c}&apos;s chance of winning {fin ? "" : "the match "}went from <b>{pct(k.p0)}</b> to <b>{pct(k.p1)}</b>.</>}{swing(t) < .1 ? ` ${steady(t)}.` : ""}{!fin ? ` They went on to beat ${foe(last, c)} in the final ${last.text}.` : ""}</p></div><Line t={t} /><p className="hint tale-toss">{tossOf(t.m)}{fin && Math.abs(t.p[0] - story.final) >= .05 ? ` That took ${c}'s chance from ${some(story.final)} to ${pct(t.p[0])} before the first ball.` : ""}</p></div>
+    <div className="tale-more"><h4>{c}&apos;s title chance as the season went on</h4><ol className="tale-steps">{steps.map(([n, v]) => <li key={n}><b>{v}</b><span>{n}</span></li>)}</ol>
+      {story.why.length > 0 && <><h4>Along the way</h4><ul className="tale-why">{story.why.map(x => <li key={x}>{x}</li>)}</ul></>}</div></section>;
+}
+/** The champions' chance of winning the final, ball by ball. */
+function Line({ t }: { t: Tale }) {
+  const { m, p, half, moment: k } = t, B = m.trace!.balls, n = p.length - 1, box = useRef<HTMLDivElement>(null); const [seen, setAt] = useState<number | null>(null), at = seen == null ? null : Math.min(seen, n); const X = (i: number) => i / n * 100, Y = (v: number) => 100 - v * 100;
+  const move = (e: PointerEvent) => { const r = box.current!.getBoundingClientRect(); setAt(Math.max(0, Math.min(n, Math.round((e.clientX - r.left) / r.width * n)))); }; const key = (e: KeyboardEvent) => { const by = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (by) { e.preventDefault(); setAt(Math.max(0, Math.min(n, (at ?? k.from) + by))); } else if (e.key === "Escape") setAt(null); };
+  const say = (i: number) => { const q = B[Math.min(i, B.length - 1)], add = i >= B.length ? gain(q) : 0, out = i >= B.length && (q.n === -1 || q.n === -2) ? 1 : 0, b = q.b + (i >= B.length && q.n !== -3 ? 1 : 0); return `${m.inns[q.i].team} ${q.runs + add}/${q.wk + out} after ${Math.floor(b / 6)}.${b % 6}`; }; const rows = B.map((q, i) => ({ q, i })).filter(({ q, i }) => i > 0 && (q.b === 0 ? q.i === 1 && B[i - 1].i === 0 : q.b % 6 === 0 && B[i - 1].b !== q.b));
+  return <figure className="wl"><figcaption>{m.win}&apos;s chance of winning {stageName(m)}, ball by ball</figcaption><div className="wl-row"><div className="wl-y" aria-hidden><span>100%</span><span>50%</span><span>0%</span></div>
+    <div className="wl-box" ref={box} tabIndex={0} role="img" aria-label={`Win chance of ${m.win} through ${stageName(m)}. It started at ${pct(p[0])}, was lowest at ${pct(t.low.p)} when ${t.low.state}, and the key moment took it from ${pct(k.p0)} to ${pct(k.p1)}. Use the arrow keys to read each ball.`} onPointerMove={move} onPointerDown={move} onPointerLeave={e => { if (e.pointerType !== "touch") setAt(null); }} onBlur={() => setAt(null)} onKeyDown={key}>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden><line x1="0" x2="100" y1="50" y2="50" className="wl-grid" /><line x1={X(half)} x2={X(half)} y1="0" y2="100" className="wl-grid" /><rect x={X(k.from)} width={Math.max(.8, X(k.to) - X(k.from))} y="0" height="100" className="wl-key" /><polyline points={p.map((v, i) => `${X(i).toFixed(2)},${Y(v).toFixed(2)}`).join(" ")} className="wl-line" /></svg>
+      <i className="wl-dot" style={{ left: `${X(k.to)}%`, top: `${Y(k.p1)}%` }} />{at != null && <><i className="wl-cross" style={{ left: `${X(at)}%` }} /><i className="wl-dot" style={{ left: `${X(at)}%`, top: `${Y(p[at])}%` }} /><span className="wl-tip" style={at > n / 2 ? { right: `${100 - X(at) + 2}%` } : { left: `${X(at) + 2}%` }}><b>{pct(p[at])}</b>{say(at)}</span></>}</div></div>
+    <div className="wl-x" aria-hidden><span style={{ width: `${X(half)}%` }}>{m.inns[0].team} batting</span><span>{m.inns[1].team} batting</span></div>
+    <details className="wl-table"><summary>See it over by over</summary><table className="lt"><thead><tr><th>Score</th><th>{m.win}&apos;s chance</th></tr></thead><tbody>{rows.map(({ i }) => <tr key={i}><td>{B[i].b === 0 ? `${m.inns[0].team} finished on ${m.inns[0].runs}/${m.inns[0].wk}` : say(i)}</td><td>{pct(p[i])}</td></tr>)}<tr><td>{m.win} won {m.text}</td><td>100%</td></tr></tbody></table></details></figure>;
+}

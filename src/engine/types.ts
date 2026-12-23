@@ -34,8 +34,10 @@ export interface GameConfig {
   brain?: number;
   /** Length of the opening cinematic before the first set, in ms. Missing means the old 5.2 seconds. */
   introMs?: number;
+  /** Opens the trading window after the auction. Missing in games started before it existed, which go straight to the season. */
+  trade?: number;
 }
-export interface Bought { id: string; price: number | null; how: "kept" | "bid" | "rtm" | "desk" }
+export interface Bought { id: string; price: number | null; how: "kept" | "bid" | "rtm" | "desk" | "trade"; /** The table a traded player came from. */ from?: Code }
 export interface TeamState { code: Code; purse: number; squad: Bought[]; os: number; rtm: number; keptC: number; keptU: number }
 export interface Bid { team: Code; amt: number; t: number }
 export interface Lot {
@@ -69,6 +71,27 @@ export interface GameState {
   skipSet?: Partial<Record<Code, number>>;
   /** The speed to go back to once a set skipped by every person is over. */
   skipFrom?: number;
+  /** Everything after the last hammer: trades, chosen elevens and the season. */
+  post?: PostState;
+}
+/** An eleven somebody chose: batting order, Impact Player and captain. */
+export interface XiPick { xi: string[]; sub: string | null; cap: string | null }
+/** Where a trade has got to. `ask` is the 48-hour veto window. The last five are how it can end. */
+export type Step = "ask" | "consent" | "medical" | "council" | "done" | "no" | "late" | "off" | "refused" | "void";
+export interface Offer {
+  n: number; from: Code; to: Code; /** Players the asking table sends and wants. */ give: string[]; get: string[];
+  /** New yearly fee in lakh for each player whose pay changes. */ fee: Record<string, number>;
+  /** Transfer fee paid outside the purse by the asking table. Below zero when the asking table wants to be paid. */ cash: number; /** The players' cut of any extra money, 0 to 50 percent. */ share: number;
+  step: Step; at: number; until: number; /** The offer this one answers. */ re?: number; why?: string; /** Games a player misses after the medical. */ hurt?: Record<string, number>;
+  /** Runs a match each side gained, filled in when the trade is complete. */ gain?: [number, number];
+}
+export type Change = { t: number; run: number; team: Code } & ({ k: "xi"; was: XiPick | null; now: XiPick | null; /** Players traded away, which broke the chosen eleven. */ left?: string[] } | { k: "run" });
+export interface PostState {
+  v: number; open: boolean; openedAt: number; offers: Offer[]; n: number; /** Tables that have finished trading. */ done: Code[];
+  /** Money outside the purse, in lakh. */ cash: Partial<Record<Code, number>>; /** Games missed at the start of the season, by player. */ hurt: Record<string, number>;
+  next: number; thinks: number; talks: number;
+  picks: Partial<Record<Code, XiPick>>; /** How many times the season has been played. */ run: number; feed: Change[];
+  /** Teams as the auction left them, so the day's awards never move. */ sold: Partial<Record<Code, TeamState>>; people: Code[];
 }
 export type Action =
   | { k: "bid"; team: Code; lot: string; amt: number }
@@ -77,4 +100,8 @@ export type Action =
   | { k: "nom"; team: Code; ids: string[]; done?: boolean }
   | { k: "pause" } | { k: "resume" } | { k: "speed"; v: number } | { k: "skipbreak" }
   | { k: "passSet"; team: Code; on: boolean }
+  | { k: "offer"; team: Code; to: Code; give: string[]; get: string[]; fee?: Record<string, number>; cash?: number; share?: number }
+  | { k: "answer"; team: Code; n: number; yes: boolean } | { k: "withdraw"; team: Code; n: number }
+  | { k: "traded"; team: Code; on: boolean } | { k: "closeWindow"; /** Start the season straight away, for this table. */ play?: Code }
+  | { k: "xi"; team: Code; pick: XiPick | null } | { k: "season"; team: Code; run: number }
   | { k: "seat"; team: Code; seat: Seat };

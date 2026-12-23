@@ -14,7 +14,7 @@ abstract class Base {
   version = 0; data: SeasonData | null = null; private subs = new Set<() => void>(); private sig = ""; protected raf: ReturnType<typeof setInterval> | 0 = 0;
   subscribe = (f: () => void) => { this.subs.add(f); return () => { this.subs.delete(f); }; };
   protected bump() { this.version++; for (const f of this.subs) f(); }
-  protected check(s: GameState | null, extra = "") { const l = s?.lot; const k = s ? `${s.evId}|${s.phase}|${s.paused}|${s.speed}|${l?.id}|${l?.call}|${l?.ask}|${l?.passed.length}|${s.rtm?.stage}|${s.qi}|${s.nomDone.length}|${JSON.stringify(s.noms).length}|${extra}` : "none" + extra; if (k !== this.sig) { this.sig = k; this.bump(); } }
+  protected check(s: GameState | null, extra = "") { const l = s?.lot; const k = s ? `${s.evId}|${s.phase}|${s.paused}|${s.speed}|${l?.id}|${l?.call}|${l?.ask}|${l?.passed.length}|${s.rtm?.stage}|${s.qi}|${s.nomDone.length}|${JSON.stringify(s.noms).length}|${s.post?.v ?? 0}|${extra}` : "none" + extra; if (k !== this.sig) { this.sig = k; this.bump(); } }
 }
 /* ---------- Solo: everything runs in this browser and is saved after each action. ---------- */
 export interface SoloSave { cfg: GameConfig; me: Code; log: { ts: number; a: Action }[]; t: number }
@@ -27,7 +27,8 @@ export class SoloTable extends Base implements Table {
   reviewing: boolean;
   constructor(cfg: GameConfig, me: Code, resume?: SoloSave) { super(); this.cfg = cfg; this.me = me; this.reviewing = !resume; void this.boot(resume); }
   /** Leaves the squad review and starts the auction clock. */
-  enter() { if (!this.reviewing) return; this.reviewing = false; this.last = performance.now(); this.bump(); }
+  enter() { if (!this.reviewing) return; this.reviewing = false; this.last = performance.now(); const u = new URL(location.href); u.searchParams.set("g", String(this.cfg.seed)); history.replaceState(null, "", u); this.save(); this.bump(); }
+  get setup() { return this.cfg; }
   private async boot(resume?: SoloSave) {
     const d = await loadSeason(this.cfg.season); if (this.dead) return; this.data = d; this.game = createGame(d, structuredClone(this.cfg), 0);
     if (resume) { for (const e of resume.log) apply(d, this.game, e.a, e.ts); advance(d, this.game, resume.t); this.log = resume.log; this.vt = resume.t; if (!this.game.paused && this.game.phase !== "done") { this.push({ k: "pause" }); } }
@@ -48,7 +49,7 @@ export class SoloTable extends Base implements Table {
   skipTo(ids: Set<string>) { this.hunt = ids; this.push({ k: "speed", v: FAST }); }
   stopSkip() { this.hunt = null; if (this.game?.skipSet?.[this.me] != null) this.push({ k: "passSet", team: this.me, on: false }); if (this.game && this.game.speed !== 1) this.push({ k: "speed", v: 1 }); }
   get skipping() { return !!this.hunt; }
-  stop() { if (this.dead) return; this.dead = true; if (this.raf) clearInterval(this.raf); this.raf = 0; if (!this.game) return; if (this.game && this.game.phase !== "done") this.save(); else clearSolo(); }
+  stop() { if (this.dead) return; this.dead = true; if (this.raf) clearInterval(this.raf); this.raf = 0; if (!this.game) return; this.save(); }
 }
 /* ---------- Rooms: a shared, ordered action list replayed on every device. ---------- */
 export function mySecret() { let s = store.get("paddle-up:id"); if (!s) { s = Array.from(crypto.getRandomValues(new Uint8Array(18)), b => b.toString(16).padStart(2, "0")).join(""); store.set("paddle-up:id", s); if (!store.get("paddle-up:id")) { const w = window as unknown as { __pid?: string }; s = w.__pid ??= s; } } return s; }

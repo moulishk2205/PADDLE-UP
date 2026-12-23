@@ -64,7 +64,7 @@ export class Screens {
   };
   private dMid: Draw = (c, W, H) => {
     const w = this.wall, k = this.look, t = w.team ? TEAMS[w.team] : null, call = this.board.call ?? 0; const hot = w.kind === "lot" && call > 0 && this.board.bids.length;
-    if (w.kind === "sold" && t) { c.fillStyle = t.main; c.fillRect(0, 0, W, H); const im = w.team ? this.logos.get(w.team) : null; if (im) drawLogo(c, im, 30, 150, W - 60, 340); this.text(c, w.team!, W / 2, 590, 92, { a: "center", f: t.ink }); return; }
+    if (w.kind === "sold" && t) { c.fillStyle = t.main; c.fillRect(0, 0, W, H); const im = w.team ? this.logos.get(w.team) : null; if (im) drawLogo(c, im, 34, 190, W - 68, 300); this.text(c, w.team!, W / 2, 140, 104, { a: "center", f: t.ink }); return; }
     if (hot) { this.bg(c, W, H, call === 2 ? "#d0142f" : "#c98a1c", call === 2 ? "#5a0714" : "#5a3a06"); this.text(c, "Going", W / 2, 250, 96, { a: "center" }); this.text(c, call === 2 ? "twice" : "once", W / 2, 380, 124, { a: "center", max: W - 40 }); return; }
     this.bg(c, W, H); this.fan(c, W / 2, 330, 420, 11, .3); this.text(c, "IPL auction", W / 2, 96, 52, { a: "center", w: 650, f: k.soft }); this.text(c, String(this.board.season), W / 2, 186, 104, { a: "center" });
     c.save(); c.translate(W / 2, 400); c.rotate(-.22); c.fillStyle = k.trim; c.beginPath(); c.arc(0, -40, 112, 0, 7); c.fill(); c.beginPath(); c.roundRect(-15, 60, 30, 130, 14); c.fill(); c.fillStyle = k.led; c.beginPath(); c.arc(0, -40, 94, 0, 7); c.fill(); if (w.icon) { c.translate(0, -40); c.rotate(.22); kit(c, w.icon, 0, 0, 130, k.led); } else { c.fillStyle = k.trim; c.font = `850 84px ${F}`; c.textAlign = "center"; c.textBaseline = "middle"; c.rotate(.22); c.fillText("UP", -2, -36); } c.restore();

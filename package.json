@@ -7,7 +7,7 @@
     "dev": "next dev --port 3210",
     "build": "next build",
     "start": "next start --port 3210",
-    "data": "node scripts/build-data.mjs",
+    "data": "node scripts/build-data.mjs && node scripts/build-past.mjs",
     "test": "node --test tests/*.test.ts",
     "sim": "node scripts/simulate.ts",
     "logos": "node scripts/build-logos.mjs",

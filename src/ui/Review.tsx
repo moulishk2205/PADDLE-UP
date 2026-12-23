@@ -14,6 +14,7 @@ import { Flag, Paddle, teamVars, useTable, useWide } from "./bits";
 import { useStars } from "./stars";
 import Chat, { NudgeToast } from "./Chat";
 import TeamSheet from "./TeamSheet";
+import { preloadHall } from "./HallView";
 
 const KINDS: [Kind, string][] = [["BAT", "Batters"], ["WK", "Keepers"], ["AR", "All-rounders"], ["P", "Fast bowlers"], ["S", "Spinners"]];
 /** A team as it walks into the auction: the players it kept and the money it has. */
@@ -25,6 +26,7 @@ export default function Review({ table, onEnter }: { table: Table; onEnter?: () 
   useTable(table); const d = table.data; const me = table.me; const room = table.mode === "room" ? table.room : null; const wide = useWide(1180);
   const codes = useMemo(() => d ? TEAM_ORDER.filter(c => d.teams[c]) : [], [d]); const [view, setView] = useState<Code | null>(null); const [pane, setPane] = useState<"squads" | "list" | "chat">("squads");
   const [stars, flip] = useStars(d?.season ?? 0); const [, tick] = useState(0); useEffect(() => { const h = setInterval(() => tick(n => n + 1), 15000); return () => clearInterval(h); }, []);
+  const season = d?.season; useEffect(() => { if (season) void preloadHall(season); }, [season]); // the hall is ready by the time you walk in
   if (!d) return <main className="msg"><p className="wait">Opening the squads</p></main>;
   const team = view ?? me ?? codes[0]; const waiting = room ? stillReviewing(room) : []; const ready = !!room?.review?.ready.includes(table.pid); const seated = !!me;
   const name = (pid: string) => room?.members.find(m => m.pid === pid)?.name ?? "A friend";
@@ -55,8 +57,8 @@ export default function Review({ table, onEnter }: { table: Table; onEnter?: () 
 
 function TeamCard({ d, c, me }: { d: SeasonData; c: Code; me: Code | null }) {
   const t = useMemo(() => startOf(d, c), [d, c]); const k = kindCounts(d, t); const st = useMemo(() => strength(d, t.squad.map(b => b.id)), [d, t]); const ps = t.squad.map(b => d.players[b.id]);
-  const places = d.maxSquad - t.squad.length, osLeft = d.maxOverseas - t.os; const short = KINDS.filter(([x]) => k[x] < TARGET[x]).map(([x, n]) => `${TARGET[x] - k[x]} ${n.toLowerCase()}`);
-  return <section className="rv-team" style={teamVars(c)} aria-label={TEAMS[c].name}>
+  const places = d.maxSquad - t.squad.length, osLeft = d.maxOverseas - t.os; const short = KINDS.filter(([x]) => k[x] < TARGET[x]).map(([x, n]) => { const m = TARGET[x] - k[x]; return `${m} ${m === 1 ? n.toLowerCase().replace(/s$/, "") : n.toLowerCase()}`; });
+  return <section className={`rv-team${c === me ? " mine" : ""}`} style={teamVars(c)} aria-label={TEAMS[c].name}>
     <div className="rv-head"><Paddle code={c} size="l" /><div><h2>{TEAMS[c].name}{c === me ? ", your table" : ""}</h2><p>{money(t.purse)} to spend, up to {money(maxBid(d, t))} on one player.</p></div></div>
     <dl className="rv-facts"><div><dt>Kept</dt><dd>{t.squad.length}</dd></div><div><dt>Places left</dt><dd>{places}</dd></div><div><dt>Overseas places</dt><dd>{osLeft}</dd></div>{t.rtm > 0 && <div><dt>Right to Match</dt><dd>{t.rtm}</dd></div>}</dl>
     <div className="needs">{KINDS.map(([x, n]) => <div key={x}><span>{n}</span><i><u style={{ width: `${Math.min(100, k[x] / TARGET[x] * 100)}%` }} /></i><b>{k[x]}</b></div>)}</div>

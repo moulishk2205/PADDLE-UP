@@ -10,7 +10,7 @@ export const LOOKS: Record<number, Look> = {
   2024: L("swoop", "#16060f", "#4a1440", "#5f2051", "#ff8a6b", "#23091a", "#24101c", "#5a0f24", "#b01b3c", "#ff5874", "#ffc46b", "#f6cfd9", ["#1a0410", "#521026", "#7a1a36", "#a02a4a"]),
   2025: L("arcs", "#041413", "#0e3a38", "#15504c", "#e6dd74", "#06201f", "#0a1f1e", "#06302d", "#0f6a60", "#efe27c", "#ffdf8a", "#bfe5dc", ["#03110f", "#0a2f2a", "#14524a", "#1f7064"]),
   2026: L("gable", "#0a0820", "#3d2c78", "#52409a", "#ffd540", "#140f36", "#15122c", "#17165a", "#3c35b4", "#f4f1ff", "#ffb35c", "#d3d0f8", ["#0a0a24", "#1d1b57", "#2f2c80", "#4a46b0"]),
-  2027: L("house", "#06180f", "#17633f", "#217a50", "#bfe5d0", "#0a2017", "#0f3a29", "#0b3b2a", "#1f7050", "#bfe5d0", "#f1d58a", "#bfe5d0", ["#04170f", "#0b3b2a", "#15573d", "#1f7050"]),
+  2027: L("house", "#1a0a12", "#1f3a58", "#35587f", "#ffd3a0", "#3a0c1c", "#d8cbb4", "#5a1030", "#a51c48", "#ffc4d6", "#f1d58a", "#fbe6ea", ["#1f0712", "#561029", "#7d1a3d", "#a62c55"]),
 };
 export const lookOf = (season: number): Look => LOOKS[season] ?? LOOKS[2027];
 export const lookVars = (season: number): CSSProperties => { const k = lookOf(season); return { "--deep": k.ui[0], "--base": k.ui[1], "--lit": k.ui[2], "--line": k.ui[3], "--soft": k.soft, "--trim": k.trim } as CSSProperties; };

@@ -2,7 +2,8 @@ import test from "node:test"; import assert from "node:assert/strict"; import fs
 import { FAST, advance, apply, canBid, createGame, maxBid, nextAsk } from "../src/engine/engine.ts";
 import { emptyRoom, reduce, advanceRoom, type Entry, type RoomAction } from "../src/engine/room.ts";
 import { think } from "../src/engine/bots.ts";
-import { bestXI, grades, simulateSeason, strength } from "../src/engine/squad.ts";
+import { bestXI, grades, strength } from "../src/engine/squad.ts";
+import { entry, playSeason } from "../src/engine/season.ts";
 import type { Code, GameConfig, SeasonData } from "../src/engine/types.ts";
 const load = (y: number): SeasonData => JSON.parse(fs.readFileSync(new URL(`../public/data/${y}.json`, import.meta.url), "utf8"));
 const cfg = (o: Partial<GameConfig> = {}): GameConfig => ({ season: 2025, seed: 7, format: "full", pace: "brisk", bots: "sharp", online: false, seats: {}, ...o });
@@ -17,7 +18,7 @@ function check(data: SeasonData, s: ReturnType<typeof createGame>) {
 }
 for (const y of [2021, 2022, 2023, 2024, 2025, 2026, 2027]) for (const format of ["full", "highlights", "blitz"] as const) for (const bots of ["easy", "sharp", "shark"] as const)
   test(`${y} ${format} ${bots}: bots-only auction obeys every rule`, () => {
-    const data = load(y); for (let seed = 1; seed <= 3; seed++) { const s = createGame(data, cfg({ season: y, format, bots, seed }), 0); advance(data, s, 1e10); assert.equal(s.phase, "done"); check(data, s); const g = grades(data, s); assert.equal(g.length, s.codes.length); const sim = simulateSeason(data, s); for (const r of sim.table) assert.ok(r.p >= 13 && r.p <= 15, `${y} plays ${r.p}`); assert.equal(sim.playoffs.length, 4); }
+    const data = load(y); for (let seed = 1; seed <= 3; seed++) { const s = createGame(data, cfg({ season: y, format, bots, seed }), 0); advance(data, s, 1e10); assert.equal(s.phase, "done"); check(data, s); const g = grades(data, s); assert.equal(g.length, s.codes.length); const sim = playSeason(entry(data, s), seed); for (const r of sim.table) assert.equal(r.p, 14); assert.equal(sim.playoffs.length, 4); }
   });
 test("same seed gives the same auction; different seed differs", () => { const d = load(2025); const run = (seed: number) => { const s = createGame(d, cfg({ seed }), 1000); advance(d, s, 1e10); return JSON.stringify(s.results); }; assert.equal(run(3), run(3)); assert.notEqual(run(3), run(4)); });
 test("advancing in tiny steps equals one jump", () => { const d = load(2026); const a = createGame(d, cfg({ season: 2026 }), 0), b = createGame(d, cfg({ season: 2026 }), 0); for (let t = 0; t < 900000; t += 37) advance(d, a, t); advance(d, a, 900000); advance(d, b, 900000); assert.equal(JSON.stringify(a.results), JSON.stringify(b.results)); assert.equal(a.rng, b.rng); });

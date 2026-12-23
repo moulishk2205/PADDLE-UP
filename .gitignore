@@ -6,3 +6,7 @@ node_modules
 next-env.d.ts
 .DS_Store
 AGENTS.md
+*.blend
+*.blend1
+__pycache__
+art/wip
